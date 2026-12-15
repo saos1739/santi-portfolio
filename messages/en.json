@@ -108,7 +108,23 @@
       "automation": "Automation",
       "crm": "CRM"
     },
-    "title": "Trophy cabinet"
+    "title": "Trophy cabinet",
+    "intro": "Courses and certifications, newest first. The Google Cloud and AWS ones can be verified on Credly.",
+    "filterLabel": "Filter by area",
+    "all": "All",
+    "count": "{count, plural, one {# certificate} other {# certificates}}",
+    "listLabel": "Certificates",
+    "view": "View certificate",
+    "verify": "Verify on Credly",
+    "badges": "Badges, each one verifiable on Credly",
+    "hours": "{hours} h",
+    "close": "Close",
+    "openPdf": "Open PDF",
+    "issuer": "Issuer",
+    "date": "Date",
+    "duration": "Duration",
+    "imageAlt": "{title} certificate, issued by {issuer}. The ID number is covered.",
+    "viewLabel": "View certificate: {title}"
   },
   "education": {
     "milestones": {

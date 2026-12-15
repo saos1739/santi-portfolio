@@ -26,6 +26,11 @@
 }
 
 @layer base {
+  /* con el visor de certificados abierto, el fondo no scrollea */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   html {
     color-scheme: dark;
     background-color: var(--color-carbon);

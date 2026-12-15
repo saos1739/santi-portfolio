@@ -108,7 +108,23 @@
       "automation": "Automatización",
       "crm": "CRM"
     },
-    "title": "Vitrina de trofeos"
+    "title": "Vitrina de trofeos",
+    "intro": "Cursos y certificaciones, del más reciente al primero. Los de Google Cloud y AWS se pueden verificar en Credly.",
+    "filterLabel": "Filtrar por área",
+    "all": "Todas",
+    "count": "{count, plural, one {# certificado} other {# certificados}}",
+    "listLabel": "Certificados",
+    "view": "Ver certificado",
+    "verify": "Verificar en Credly",
+    "badges": "Insignias, cada una verificable en Credly",
+    "hours": "{hours} h",
+    "close": "Cerrar",
+    "openPdf": "Abrir PDF",
+    "issuer": "Emisor",
+    "date": "Fecha",
+    "duration": "Duración",
+    "imageAlt": "Certificado de {title}, emitido por {issuer}. El número de documento está tapado.",
+    "viewLabel": "Ver certificado: {title}"
   },
   "education": {
     "milestones": {

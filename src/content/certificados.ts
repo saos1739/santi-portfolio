@@ -71,8 +71,9 @@ export const CERTIFICATES: Certificate[] = [
     titleEn: 'Data Analytics with Python',
     issuer: 'Talento Tech',
     area: 'data',
-    date: '2025',
+    date: '2025-12',
     hours: 80,
+    image: '/certificados/data-analytics.webp',
     stack: ['python-data', 'pandas'],
   },
   {
@@ -80,8 +81,9 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Business Intelligence',
     issuer: 'Talento Tech',
     area: 'data',
-    date: '2025',
+    date: '2025-07',
     hours: 80,
+    image: '/certificados/bi.webp',
   },
   {
     id: 'n8n-mcp',
@@ -106,7 +108,8 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Salesforce Platform Developer',
     issuer: 'Talento Tech',
     area: 'crm',
-    date: '2024',
+    date: '2024-12',
+    image: '/certificados/salesforce.webp',
     stack: ['salesforce'],
   },
   {
@@ -117,6 +120,7 @@ export const CERTIFICATES: Certificate[] = [
     area: 'dev',
     date: '2023/2024',
     hours: 208,
+    image: '/certificados/fullstack-js.webp',
     stack: ['javascript', 'nodejs', 'html-css', 'mysql'],
   },
   {
@@ -126,6 +130,8 @@ export const CERTIFICATES: Certificate[] = [
     issuer: 'Codo a Codo 4.0',
     area: 'dev',
     date: '2023/2024',
+    hours: 198,
+    image: '/certificados/fullstack-python.webp',
     stack: ['python'],
   },
   {
@@ -141,7 +147,9 @@ export const CERTIFICATES: Certificate[] = [
     titleEn: 'Web Development',
     issuer: 'CoderHouse',
     area: 'dev',
-    date: '2022',
+    date: '2022-03',
+    hours: 38,
+    image: '/certificados/coderhouse-web.webp',
     stack: ['html-css'],
   },
 ];
