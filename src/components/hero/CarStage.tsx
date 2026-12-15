@@ -1,12 +1,36 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { CarSilhouette } from './CarSilhouette';
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
+import { Component, type ReactNode, useEffect, useRef, useState } from 'react';
+import { decideCarMode, readCarEnv } from '@/lib/car-mode';
 import { LIGHTS_OUT_EVENT } from './StartLights';
 
-/** Escenario del auto. Cuando se apagan las luces, el auto "larga" (avanza un poco). */
+// three + R3F en un chunk aparte, solo en el cliente
+const CarScene = dynamic(() => import('./car3d/CarScene').then((m) => m.CarScene), { ssr: false });
+
+/** Si el 3D falla al renderizar, no muestra nada: debajo queda la imagen. */
+class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+/** Escenario del auto: imagen estática siempre; el 3D se monta encima en un momento ocioso si el equipo lo banca. */
 export function CarStage({ alt }: { alt: string }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLElement | null>(null);
   const [launched, setLaunched] = useState(false);
+  const [mount3d, setMount3d] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const launch = () => setLaunched(true);
@@ -14,21 +38,61 @@ export function CarStage({ alt }: { alt: string }) {
     return () => window.removeEventListener(LIGHTS_OUT_EVENT, launch);
   }, []);
 
+  useEffect(() => {
+    if (decideCarMode(readCarEnv()) !== '3d') return;
+    hero.current = stage.current?.closest('section') ?? null;
+
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const start = () => setMount3d(true);
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(start, { timeout: 3000 });
+      else timer = window.setTimeout(start, 1500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+
+    return () => {
+      window.removeEventListener('load', schedule);
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  const show3d = mount3d && !failed;
+  const fail = () => {
+    setFailed(true);
+    setReady(false);
+  };
+
   return (
-    <div className="relative">
+    <div ref={stage} className="relative">
       {/* pista en diagonal */}
       <div aria-hidden="true" className="absolute inset-x-[-20%] bottom-[8%] h-[38%] -skew-y-6 border-y border-asphalt-2 bg-carbon-2">
         <div className="absolute inset-x-0 top-1/2 h-px border-t border-dashed border-asphalt-2" />
       </div>
-      <figure
-        role="img"
-        aria-label={alt}
-        className={`relative transition-transform duration-700 ease-launch motion-reduce:transition-none ${
+      <div
+        className={`relative aspect-[16/10] transition-transform duration-700 ease-launch motion-reduce:transition-none ${
           launched ? 'translate-x-6 md:translate-x-10' : ''
         }`}
       >
-        <CarSilhouette className="h-auto w-full" />
-      </figure>
+        <Image
+          src="/images/auto-3.webp"
+          alt={alt}
+          width={1600}
+          height={1000}
+          loading="eager"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${ready ? 'opacity-0' : 'opacity-100'}`}
+        />
+        {show3d && (
+          <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}>
+            <SceneBoundary onError={fail}>
+              <CarScene trackRef={hero} onReady={() => setReady(true)} onLost={fail} />
+            </SceneBoundary>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
