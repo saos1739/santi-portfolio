@@ -1,7 +1,7 @@
 # Portafolio de Santiago Rojas — Documento de diseño
 
 - **Fecha:** 2026-12-15
-- **Estado:** borrador para aprobación
+- **Estado:** aprobado por Santiago (2026-12-15: "Comienza, tienes rienda suelta a todo"); las preguntas del §10 las resolvió el diseñador por delegación
 - **Repo:** `github.com/saos1739/santi-portfolio` (nuevo, público) → Vercel (`santi-portfolio.vercel.app`)
 - **Fuentes de contenido:** brief del usuario (2026-12-15), CV enviado por el usuario (`SantiagoRojasCV_.pdf`, versión más reciente y fuente de verdad), carpeta Drive "Portfolio", perfil de Credly, repos de GitHub.
 
@@ -280,11 +280,14 @@ Los datos salen de los mismos `content/*.ts` cuando es posible (sin duplicar fec
 - **Commits:** uno por etapa del plan; el documento de diseño es el primer commit.
 - **Repo y deploy:** el builder crea `saos1739/santi-portfolio` **privado** con `gh` y hace push de cada etapa. Antes del deploy, Santiago revisa las imágenes de certificados con datos tapados; con su OK el repo pasa a **público** **[mía]**. Lo que entra a git queda en el historial, así que nada con datos personales se commitea antes de tapar. El README trae los pasos para que Santiago importe el repo en Vercel y (opcional) cargue `GITHUB_TOKEN`.
 
-## 10. Preguntas abiertas (para Santiago)
+## 10. Decisiones tomadas por delegación (antes preguntas abiertas)
 
-1. **CV en inglés:** solo existe el CV en español. ¿Lo traduzco yo al inglés con el mismo diseño para que lo revises, o en `/en` el botón ofrece el CV en español (marcado "Spanish") hasta que subas uno?
-2. **Ubicación:** el brief dice "Residencia: CABA"; el CV nuevo dice "Zona Sur GBA, Buenos Aires" (y "presencial en CABA, híbrido o remoto"). ¿Qué pongo en la ficha y en el hero?
-3. **AWS:** el CV dice "AWS Cloud Security & Fundamentals (2024)"; Credly muestra "AWS Academy Graduate – Cloud Foundations (jun. 2026)". ¿Son dos distintos (van los dos) o es el mismo con otro nombre?
+Santiago delegó estas decisiones ("tienes rienda suelta a todo"). Quedan marcadas para que las revise.
+
+1. **CV en inglés [mía]:** se traduce su CV al inglés recreando el mismo diseño en HTML y se exporta a PDF con Playwright (`public/cv/cv-en.pdf`, script `npm run cv:en`, fuente en `cv/cv-en.html`). Mismos hechos, sin agregar nada. Entra en la misma revisión que los certificados: el repo no se hace público hasta que Santiago lo apruebe.
+2. **Ubicación [mía]:** "Buenos Aires, Argentina" en el hero (es verdad tanto para CABA como para Zona Sur GBA); en la ficha, "Base: Buenos Aires · presencial en CABA, híbrido o remoto" (frase del CV).
+3. **AWS [mía]:** van como dos entradas separadas: "AWS Cloud Security & Fundamentals · Amazon Web Services · 2024" (del CV, sin archivo) y "AWS Academy Graduate – Cloud Foundations · jun. 2026" con link de Credly `0f2f0f2c-5f15-4c74-8dcc-58954030c51d`. Si eran el mismo, se borra una entrada de `content/certificados.ts`.
+4. **Ubicación del proyecto [usuario + mía]:** `C:\Users\santi\OneDrive\Escritorio\santi-portfolio` (Santiago pidió el Escritorio). Como está dentro de OneDrive, `node_modules` y `.next` se sincronizan; si el build falla por archivos bloqueados (EPERM) se reintenta, y se le recomienda a Santiago pausar OneDrive mientras desarrolla.
 
 ## 11. Lo que queda al criterio del builder
 
