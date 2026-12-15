@@ -4,6 +4,7 @@ import { Section } from '@/components/layout/Section';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Ficha } from '@/components/sections/Ficha';
+import { GithubLive } from '@/components/sections/GithubLive';
 import { Telemetria } from '@/components/sections/Telemetria';
 import { Parrilla } from '@/components/sections/Parrilla';
 import { Temporadas } from '@/components/sections/Temporadas';
@@ -31,7 +32,9 @@ export default async function HomePage({ params }: Props) {
         <Section id="proyectos" index="03" label={t('nav.projects')} title={t('projects.title')}>
           <Parrilla />
         </Section>
-        <Section id="github" index="04" label={t('nav.github')} title={t('github.title')} />
+        <Section id="github" index="04" label={t('nav.github')} title={t('github.title')}>
+          <GithubLive locale={locale} />
+        </Section>
         <Section id="certificados" index="05" label={t('nav.certs')} title={t('certs.title')} />
         <Section id="formacion" index="06" label={t('nav.education')} title={t('education.title')}>
           <Temporadas />

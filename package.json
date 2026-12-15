@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "snapshot:github": "tsx scripts/snapshot-github.mts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

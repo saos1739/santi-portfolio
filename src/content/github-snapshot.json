@@ -1,0 +1,80 @@
+{
+  "fetchedAt": "2026-12-15T14:25:23.166Z",
+  "source": "snapshot",
+  "repos": [
+    {
+      "name": "radar",
+      "description": null,
+      "language": "Python",
+      "pushedAt": "2026-12-12T14:23:28Z",
+      "url": "https://github.com/saos1739/radar"
+    },
+    {
+      "name": "tc-la-plata-2026",
+      "description": "Análisis de la final del Turismo Carretera en La Plata (6/12/2026) con cronometraje oficial de la ACTC: Fritzler vs. Canapino",
+      "language": "Jupyter Notebook",
+      "pushedAt": "2026-12-12T13:32:25Z",
+      "url": "https://github.com/saos1739/tc-la-plata-2026"
+    },
+    {
+      "name": "REDES-PFO3-ROJAS-SANTIAGO",
+      "description": null,
+      "language": "Python",
+      "pushedAt": "2026-11-01T00:02:22Z",
+      "url": "https://github.com/saos1739/REDES-PFO3-ROJAS-SANTIAGO"
+    },
+    {
+      "name": "PFO2-REDES",
+      "description": null,
+      "language": "Python",
+      "pushedAt": "2026-10-13T18:21:21Z",
+      "url": "https://github.com/saos1739/PFO2-REDES"
+    },
+    {
+      "name": "TP--Programacion-Sobre-Redes-1",
+      "description": "Trabajo practico de Programacion sobre redes de Santiago Rojas",
+      "language": "Python",
+      "pushedAt": "2026-09-17T17:35:03Z",
+      "url": "https://github.com/saos1739/TP--Programacion-Sobre-Redes-1"
+    },
+    {
+      "name": "01-Reforzamiento",
+      "description": null,
+      "language": "TypeScript",
+      "pushedAt": "2026-06-28T16:30:48Z",
+      "url": "https://github.com/saos1739/01-Reforzamiento"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Jupyter Notebook",
+      "percent": 66
+    },
+    {
+      "name": "Python",
+      "percent": 27
+    },
+    {
+      "name": "HTML",
+      "percent": 3
+    },
+    {
+      "name": "CSS",
+      "percent": 2
+    },
+    {
+      "name": "JavaScript",
+      "percent": 1
+    },
+    {
+      "name": "other",
+      "percent": 1
+    }
+  ],
+  "lastCommit": {
+    "repo": "saos1739/radar",
+    "message": "docs: perfil Soporte en README, spec (Fase 10), changelog, CLAUDE.md y capturas",
+    "date": "2026-12-12T14:23:28Z",
+    "url": "https://github.com/saos1739/radar/commit/992b92d7fd730d1cba11224f0737b32652ba0f28"
+  }
+}

@@ -159,7 +159,19 @@
     "course": "Curso de {issuer}, {year}"
   },
   "github": {
-    "title": "Telemetría en vivo"
+    "title": "Telemetría en vivo",
+    "intro": "Lo que estoy haciendo ahora, leído de mi GitHub. Se actualiza cada hora.",
+    "repos": "Repos con actividad reciente",
+    "languages": "Lenguajes, por bytes de código en los 10 repos más recientes",
+    "lastCommit": "Último commit público",
+    "noLanguage": "Sin lenguaje",
+    "other": "Otros",
+    "pushOnly": "Push sin mensaje disponible",
+    "noCommit": "No hay commits públicos recientes.",
+    "empty": "Todavía no hay datos para mostrar.",
+    "live": "Datos de la última hora",
+    "snapshot": "Datos de {ago}",
+    "profile": "Ver perfil en GitHub"
   },
   "contact": {
     "title": "Boxes",
