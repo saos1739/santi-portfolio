@@ -17,5 +17,77 @@
     "title": "Fuera de pista",
     "body": "Esta página no existe.",
     "back": "Volver al inicio"
+  },
+  "projects": {
+    "items": {
+      "rodando": {
+        "title": "Rodando X MZA",
+        "context": "Proyecto en equipo del IFTS N.º 29",
+        "problem": "Una app de rutas accesibles para personas en silla de ruedas en Mendoza, con app mobile, portal de moderación y API.",
+        "did": "Toda la autenticación en las tres partes: la API de registro, login, logout y perfil (Express 5 y TypeScript, datos validados con Zod, contraseñas con scrypt y tokens de sesión guardados solo como hash SHA-256); las pantallas de bienvenida, registro, login y modo invitado en React Native, con la sesión en expo-secure-store; y el login y registro del portal en Next.js con Server Actions y cookie de sesión.",
+        "result": "22 tests unitarios y de integración con Vitest y Supertest, y el módulo documentado."
+      },
+      "radar": {
+        "title": "Radar de Empleo",
+        "context": "Proyecto personal",
+        "problem": "Buscar ofertas IT junior a mano lleva horas, y muchas no encajan con mi perfil.",
+        "did": "Lo hice entero en Python y Flask: busca ofertas, las puntúa contra mi perfil con reglas testeables, las analiza con Gemini y me manda un resumen diario por mail y WhatsApp.",
+        "result": "Lo uso a diario. Corre solo en GitHub Actions, con tests en CI y un modo demo que funciona sin claves."
+      },
+      "innova": {
+        "title": "Innova Lab (GCBA)",
+        "context": "Frontend Developer (React Native) en la Agencia de Habilidades para el Futuro: 13 semanas con proyectos reales y mentores",
+        "problem": "Una app educativa de matemáticas, hecha por un equipo con UX/UI, Backend, Data Analytics y QA.",
+        "did": "Hice en React Native varias pantallas de la app, entre ellas el login, y trabajé todos los días con el resto de las áreas.",
+        "result": "Presentamos el producto en el Demo Day de agosto de 2026."
+      },
+      "cimientos": {
+        "title": "Cimientos Sustentables",
+        "context": "Proyecto final de Back End del IFTS N.º 29, en un equipo de 4",
+        "problem": "Una API para gestionar las obras de una constructora.",
+        "did": "Me ocupé del módulo de obras completo: modelo, rutas, controlador, servicio y validaciones. Pasé la persistencia de archivos JSON a MongoDB con Mongoose, hice las vistas en Pug (listado, detalle y alta de obras) y documenté los endpoints.",
+        "result": "Módulo entregado y documentado en el README."
+      },
+      "tc-la-plata": {
+        "title": "La final de La Plata, en datos",
+        "context": "Análisis de datos personal",
+        "problem": "¿En qué vuelta se definió la final de una categoría de turismo nacional y cuánto pesó en el campeonato?",
+        "did": "Analicé los datos oficiales de cronometraje en Jupyter con Pandas y armé 8 gráficos: brecha vuelta a vuelta, posiciones, tiempos de vuelta y puntos.",
+        "result": "Muestra la vuelta en que se separaron los punteros y su impacto en los puntos del campeonato."
+      },
+      "retail": {
+        "title": "Ventas, clientes y marketing de un retail",
+        "context": "Proyecto final de Data Analytics, Talento Tech",
+        "problem": "Entender qué productos y categorías mueven la facturación de un comercio, a partir de tres datasets desordenados.",
+        "did": "Limpié 3 datasets (unas 3.000 ventas, 567 clientes y 90 campañas), calculé el ingreso por producto y por categoría, analicé la distribución (media, mediana, IQR y outliers) e hice los gráficos con Matplotlib y Seaborn.",
+        "result": "Electrodomésticos fue la categoría que más facturó, y precio y unidades vendidas casi no se relacionan (r = 0,22)."
+      },
+      "flask-api": {
+        "title": "API de tareas en Flask",
+        "context": "Programación sobre Redes, IFTS N.º 29",
+        "did": "API REST con registro, login y consulta de tareas sobre SQLite, con contraseñas hasheadas (werkzeug), y un cliente de terminal con Requests."
+      },
+      "chat-sockets": {
+        "title": "Chat con sockets",
+        "context": "Programación sobre Redes, IFTS N.º 29",
+        "did": "Chat cliente-servidor con sockets en Python, con los mensajes guardados en SQLite."
+      }
+    }
+  },
+  "certs": {
+    "areas": {
+      "cloud": "Cloud",
+      "data": "Datos",
+      "dev": "Desarrollo",
+      "automation": "Automatización",
+      "crm": "CRM"
+    }
+  },
+  "education": {
+    "milestones": {
+      "graduation": "Me recibo de Técnico Superior en Desarrollo de Software (IFTS N.º 29)",
+      "gcp": "Google Cloud: Computing Foundations, 6 insignias de habilidad y Engineering Certificate",
+      "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
+    }
   }
 }

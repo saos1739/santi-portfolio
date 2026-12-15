@@ -17,5 +17,77 @@
     "title": "Off track",
     "body": "This page doesn't exist.",
     "back": "Back to home"
+  },
+  "projects": {
+    "items": {
+      "rodando": {
+        "title": "Rodando X MZA",
+        "context": "Team project at IFTS No. 29",
+        "problem": "An app with accessible routes for wheelchair users in Mendoza, Argentina, made of a mobile app, a moderation portal and an API.",
+        "did": "All the authentication across the three parts: the sign-up, login, logout and profile API (Express 5 and TypeScript, input validated with Zod, passwords hashed with scrypt and session tokens stored only as SHA-256 hashes); the welcome, sign-up, login and guest screens in React Native, with the session in expo-secure-store; and the portal's login and sign-up in Next.js with Server Actions and a session cookie.",
+        "result": "22 unit and integration tests with Vitest and Supertest, and the module documented."
+      },
+      "radar": {
+        "title": "Job Radar",
+        "context": "Personal project",
+        "problem": "Searching junior IT job posts by hand takes hours, and many don't fit my profile.",
+        "did": "I built all of it in Python and Flask: it finds job posts, scores them against my profile with testable rules, analyzes them with Gemini and sends me a daily summary by email and WhatsApp.",
+        "result": "I use it every day. It runs on its own in GitHub Actions, with tests in CI and a demo mode that works without API keys."
+      },
+      "innova": {
+        "title": "Innova Lab (Buenos Aires City Government)",
+        "context": "Frontend Developer (React Native) at the city's Future Skills Agency: 13 weeks with real projects and mentors",
+        "problem": "A math learning app, built by a team with UX/UI, Backend, Data Analytics and QA.",
+        "did": "I built several of the app's screens in React Native, including the login, and worked every day with the other areas.",
+        "result": "We presented the product at the August 2026 Demo Day."
+      },
+      "cimientos": {
+        "title": "Cimientos Sustentables",
+        "context": "Back End final project at IFTS No. 29, in a team of 4",
+        "problem": "An API to manage a construction company's building sites.",
+        "did": "I owned the whole building-sites module: model, routes, controller, service and validation. I moved its storage from JSON files to MongoDB with Mongoose, built the Pug views (list, detail and create) and documented the endpoints.",
+        "result": "Module delivered and documented in the README."
+      },
+      "tc-la-plata": {
+        "title": "The La Plata final, in data",
+        "context": "Personal data analysis",
+        "problem": "On which lap was the final of a national touring car series decided, and how much did it weigh in the championship?",
+        "did": "I analyzed the official timing data in Jupyter with Pandas and built 8 charts: lap-by-lap gap, positions, lap times and points.",
+        "result": "It shows the lap where the leaders split and its impact on the championship points."
+      },
+      "retail": {
+        "title": "Retail sales, customers and marketing",
+        "context": "Data Analytics final project, Talento Tech",
+        "problem": "Understanding which products and categories drive a store's revenue, from three messy datasets.",
+        "did": "I cleaned 3 datasets (about 3,000 sales, 567 customers and 90 campaigns), computed revenue by product and category, analyzed the distribution (mean, median, IQR and outliers) and made the charts with Matplotlib and Seaborn.",
+        "result": "Home appliances was the top-grossing category, and price and units sold are barely related (r = 0.22)."
+      },
+      "flask-api": {
+        "title": "Task API in Flask",
+        "context": "Network Programming, IFTS No. 29",
+        "did": "A REST API with sign-up, login and task queries on SQLite, with hashed passwords (werkzeug), and a terminal client built with Requests."
+      },
+      "chat-sockets": {
+        "title": "Socket chat",
+        "context": "Network Programming, IFTS No. 29",
+        "did": "A client-server chat with Python sockets, with messages stored in SQLite."
+      }
+    }
+  },
+  "certs": {
+    "areas": {
+      "cloud": "Cloud",
+      "data": "Data",
+      "dev": "Development",
+      "automation": "Automation",
+      "crm": "CRM"
+    }
+  },
+  "education": {
+    "milestones": {
+      "graduation": "Graduated as a Higher Technician in Software Development (IFTS No. 29)",
+      "gcp": "Google Cloud: Computing Foundations, 6 skill badges and the Engineering Certificate",
+      "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
+    }
   }
 }
