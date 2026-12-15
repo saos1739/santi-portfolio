@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "Santiago Rojas — Junior Full Stack Developer",
+    "description": "Portfolio of Santiago Rojas, software development technician. Full stack, mobile and data projects, certificates and résumé."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "stack": "Stack",
+    "projects": "Projects",
+    "github": "GitHub",
+    "certs": "Certificates",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "notFound": {
+    "title": "Off track",
+    "body": "This page doesn't exist.",
+    "back": "Back to home"
+  }
+}
