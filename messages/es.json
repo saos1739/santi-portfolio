@@ -82,7 +82,23 @@
         "did": "Chat cliente-servidor con sockets en Python, con los mensajes guardados en SQLite."
       }
     },
-    "title": "Parrilla de largada"
+    "title": "Parrilla de largada",
+    "intro": "Seis proyectos en orden de largada: qué problema resolvía cada uno, qué hice yo y qué salió.",
+    "labels": {
+      "problem": "El problema",
+      "did": "Qué hice",
+      "result": "Resultado",
+      "stack": "Stack"
+    },
+    "repo": "Repositorio",
+    "demo": "Demo en vivo",
+    "colab": "Abrir en Colab",
+    "local": "Demo local: ver el README",
+    "noRepo": "Sin repositorio público",
+    "experience": "Experiencia laboral",
+    "team": "Equipo {team}",
+    "more": "Más vueltas",
+    "moreIntro": "Trabajos más chicos de la tecnicatura."
   },
   "certs": {
     "areas": {
@@ -100,19 +116,63 @@
       "gcp": "Google Cloud: Computing Foundations, 6 insignias de habilidad y Engineering Certificate",
       "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
     },
-    "title": "Temporadas"
+    "title": "Temporadas",
+    "intro": "Formación, cursos y proyectos, de lo más reciente a lo primero."
   },
   "about": {
-    "title": "Ficha del piloto"
+    "title": "Ficha del piloto",
+    "bio": "Me recibí de Técnico Superior en Desarrollo de Software en el IFTS N.º 29 en noviembre de 2026. Estuve 13 semanas en Innova Lab (GCBA) haciendo pantallas en React Native para una app educativa, y en Rodando X MZA, un proyecto en equipo del IFTS, me encargué de toda la autenticación: la API, la app y el portal web.",
+    "photoAlt": "Foto de Santiago Rojas en blanco y negro",
+    "fields": {
+      "driver": "Piloto",
+      "number": "Número",
+      "role": "Rol",
+      "base": "Base",
+      "degree": "Título",
+      "english": "Inglés",
+      "seeking": "Busca",
+      "availability": "Disponibilidad"
+    },
+    "values": {
+      "driver": "Santiago “Santi” Rojas",
+      "number": "3",
+      "role": "Desarrollador Full Stack Jr.",
+      "base": "Buenos Aires, Argentina",
+      "degree": "Técnico Superior en Desarrollo de Software, IFTS N.º 29 (egresado en noviembre de 2026)",
+      "english": "B2",
+      "seeking": "Puesto de Full Stack Developer. También Data Analyst Jr. o Cloud Jr.",
+      "availability": "Full time: presencial en CABA, híbrido o remoto"
+    }
   },
   "stack": {
-    "title": "Telemetría"
+    "title": "Telemetría",
+    "intro": "Sin porcentajes: cada tecnología muestra dónde la usé. P1 es el primer proyecto de la parrilla; tocá la posición para ir a la card.",
+    "groups": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend y bases de datos",
+      "data": "Datos",
+      "cloud": "Cloud y automatización"
+    },
+    "site": "Este sitio",
+    "goTo": "Ir al proyecto {position}: {title}",
+    "course": "Curso de {issuer}, {year}"
   },
   "github": {
     "title": "Telemetría en vivo"
   },
   "contact": {
-    "title": "Boxes"
+    "title": "Boxes",
+    "intro": "¿Buscás un desarrollador full stack junior? Escribime y te respondo.",
+    "emailLabel": "Email",
+    "mail": "Escribir un mail",
+    "copy": "Copiar email",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. El email es {email}",
+    "elsewhere": "También en",
+    "cvEs": "CV en español (PDF)",
+    "cvEn": "CV en inglés (PDF)",
+    "finish": "Fin de la carrera #3"
   },
   "footer": {
     "built": "Hecho con Next.js, TypeScript y Three.js.",

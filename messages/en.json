@@ -82,7 +82,23 @@
         "did": "A client-server chat with Python sockets, with messages stored in SQLite."
       }
     },
-    "title": "Starting grid"
+    "title": "Starting grid",
+    "intro": "Six projects in grid order: the problem each one solved, what I did and what came out of it.",
+    "labels": {
+      "problem": "The problem",
+      "did": "What I did",
+      "result": "Result",
+      "stack": "Stack"
+    },
+    "repo": "Repository",
+    "demo": "Live demo",
+    "colab": "Open in Colab",
+    "local": "Local demo: see the README",
+    "noRepo": "No public repository",
+    "experience": "Work experience",
+    "team": "Team {team}",
+    "more": "More laps",
+    "moreIntro": "Smaller projects from my degree."
   },
   "certs": {
     "areas": {
@@ -100,19 +116,63 @@
       "gcp": "Google Cloud: Computing Foundations, 6 skill badges and the Engineering Certificate",
       "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
     },
-    "title": "Seasons"
+    "title": "Seasons",
+    "intro": "Education, courses and projects, from the most recent to the first."
   },
   "about": {
-    "title": "Driver profile"
+    "title": "Driver profile",
+    "bio": "I graduated as a Higher Technician in Software Development from IFTS No. 29 in November 2026. I spent 13 weeks at Innova Lab (Buenos Aires City Government) building React Native screens for a learning app, and on Rodando X MZA, a team project at IFTS, I owned all the authentication: the API, the app and the web portal.",
+    "photoAlt": "Black and white photo of Santiago Rojas",
+    "fields": {
+      "driver": "Driver",
+      "number": "Number",
+      "role": "Role",
+      "base": "Based in",
+      "degree": "Degree",
+      "english": "English",
+      "seeking": "Looking for",
+      "availability": "Availability"
+    },
+    "values": {
+      "driver": "Santiago “Santi” Rojas",
+      "number": "3",
+      "role": "Junior Full Stack Developer",
+      "base": "Buenos Aires, Argentina",
+      "degree": "Higher Technician in Software Development, IFTS No. 29 (graduated November 2026)",
+      "english": "B2",
+      "seeking": "A Full Stack Developer role. Also Junior Data Analyst or Junior Cloud roles.",
+      "availability": "Full time: on-site in Buenos Aires City, hybrid or remote"
+    }
   },
   "stack": {
-    "title": "Telemetry"
+    "title": "Telemetry",
+    "intro": "No percentages: each technology shows where I used it. P1 is the first project on the grid; tap the position to jump to its card.",
+    "groups": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend and databases",
+      "data": "Data",
+      "cloud": "Cloud and automation"
+    },
+    "site": "This site",
+    "goTo": "Go to project {position}: {title}",
+    "course": "{issuer} course, {year}"
   },
   "github": {
     "title": "Live telemetry"
   },
   "contact": {
-    "title": "Pit lane"
+    "title": "Pit lane",
+    "intro": "Looking for a junior full stack developer? Write to me and I'll get back to you.",
+    "emailLabel": "Email",
+    "mail": "Send an email",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. The email is {email}",
+    "elsewhere": "Also on",
+    "cvEs": "CV in Spanish (PDF)",
+    "cvEn": "CV in English (PDF)",
+    "finish": "Chequered flag #3"
   },
   "footer": {
     "built": "Built with Next.js, TypeScript and Three.js.",

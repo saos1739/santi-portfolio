@@ -33,3 +33,8 @@ export function buildTechIndex(
   }
   return index;
 }
+
+/** Nombre de la tecnología en el idioma pedido. */
+export function techLabel(tech: TechDef, locale: 'es' | 'en'): string {
+  return typeof tech.label === 'string' ? tech.label : tech.label[locale];
+}
