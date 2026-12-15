@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Hero } from '@/components/hero/Hero';
 import { Section } from '@/components/layout/Section';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -15,11 +16,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <SiteHeader locale={locale} />
       <main id="contenido" tabIndex={-1} className="outline-none">
-        <section id="inicio" aria-labelledby="inicio-title" className="wrap py-24">
-          <h1 id="inicio-title" className="text-6xl font-extrabold uppercase">
-            Santiago Rojas
-          </h1>
-        </section>
+        <Hero locale={locale} />
         <Section id="sobre-mi" index="01" label={t('nav.about')} title={t('about.title')} />
         <Section id="stack" index="02" label={t('nav.stack')} title={t('stack.title')} />
         <Section id="proyectos" index="03" label={t('nav.projects')} title={t('projects.title')} />

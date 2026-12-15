@@ -1,20 +1,20 @@
-import { useId } from 'react';
+import { type SVGProps, useId } from 'react';
 
-type Props = {
+type Props = Pick<SVGProps<SVGSVGElement>, 'x' | 'y' | 'width' | 'height'> & {
   className?: string;
   /** Si se pasa, el SVG se anuncia como imagen con ese nombre; si no, es decorativo. */
   title?: string;
 };
 
 /** El número 3 propio (variante A · Piano): itálica condensada con un corte de piano en diagonal. */
-export function Number3({ className, title }: Props) {
+export function Number3({ className, title, ...box }: Props) {
   const id = useId().replace(/:/g, '');
   const maskId = `n3-mask-${id}`;
   const kerbId = `n3-kerb-${id}`;
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true };
 
   return (
-    <svg viewBox="0 0 210 244" className={className} focusable="false" {...a11y}>
+    <svg viewBox="0 0 210 244" className={className} focusable="false" {...box} {...a11y}>
       <defs>
         <pattern id={kerbId} width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
           <rect width="8" height="16" fill="#E10600" />
