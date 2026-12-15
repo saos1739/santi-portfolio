@@ -11,7 +11,16 @@
     "github": "GitHub",
     "certs": "Certificados",
     "education": "Formación",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "main": "Secciones",
+    "menu": "Menú",
+    "cv": "Descargar CV",
+    "language": "Idioma",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "skip": "Saltar al contenido"
   },
   "notFound": {
     "title": "Fuera de pista",
@@ -72,7 +81,8 @@
         "context": "Programación sobre Redes, IFTS N.º 29",
         "did": "Chat cliente-servidor con sockets en Python, con los mensajes guardados en SQLite."
       }
-    }
+    },
+    "title": "Parrilla de largada"
   },
   "certs": {
     "areas": {
@@ -81,13 +91,31 @@
       "dev": "Desarrollo",
       "automation": "Automatización",
       "crm": "CRM"
-    }
+    },
+    "title": "Vitrina de trofeos"
   },
   "education": {
     "milestones": {
       "graduation": "Me recibo de Técnico Superior en Desarrollo de Software (IFTS N.º 29)",
       "gcp": "Google Cloud: Computing Foundations, 6 insignias de habilidad y Engineering Certificate",
       "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
-    }
+    },
+    "title": "Temporadas"
+  },
+  "about": {
+    "title": "Ficha del piloto"
+  },
+  "stack": {
+    "title": "Telemetría"
+  },
+  "github": {
+    "title": "Telemetría en vivo"
+  },
+  "contact": {
+    "title": "Boxes"
+  },
+  "footer": {
+    "built": "Hecho con Next.js, TypeScript y Three.js.",
+    "top": "Volver arriba"
   }
 }

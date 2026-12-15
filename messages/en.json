@@ -11,7 +11,16 @@
     "github": "GitHub",
     "certs": "Certificates",
     "education": "Education",
-    "contact": "Contact"
+    "contact": "Contact",
+    "main": "Sections",
+    "menu": "Menu",
+    "cv": "Download CV",
+    "language": "Language",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "skip": "Skip to content"
   },
   "notFound": {
     "title": "Off track",
@@ -72,7 +81,8 @@
         "context": "Network Programming, IFTS No. 29",
         "did": "A client-server chat with Python sockets, with messages stored in SQLite."
       }
-    }
+    },
+    "title": "Starting grid"
   },
   "certs": {
     "areas": {
@@ -81,13 +91,31 @@
       "dev": "Development",
       "automation": "Automation",
       "crm": "CRM"
-    }
+    },
+    "title": "Trophy cabinet"
   },
   "education": {
     "milestones": {
       "graduation": "Graduated as a Higher Technician in Software Development (IFTS No. 29)",
       "gcp": "Google Cloud: Computing Foundations, 6 skill badges and the Engineering Certificate",
       "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
-    }
+    },
+    "title": "Seasons"
+  },
+  "about": {
+    "title": "Driver profile"
+  },
+  "stack": {
+    "title": "Telemetry"
+  },
+  "github": {
+    "title": "Live telemetry"
+  },
+  "contact": {
+    "title": "Pit lane"
+  },
+  "footer": {
+    "built": "Built with Next.js, TypeScript and Three.js.",
+    "top": "Back to top"
   }
 }
