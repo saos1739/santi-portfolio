@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Santiago Rojas — Junior Full Stack Developer",
+    "description": "Santiago Rojas, junior full stack developer in Buenos Aires: TypeScript, React, React Native, Node.js and PostgreSQL. Projects, certificates and résumé.",
+    "ogRole": "Junior Full Stack Developer",
+    "ogStack": "TypeScript / React / React Native / Node.js / PostgreSQL",
+    "siteName": "Santiago Rojas"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "stack": "Stack",
+    "projects": "Projects",
+    "github": "GitHub",
+    "certs": "Certificates",
+    "education": "Education",
+    "contact": "Contact",
+    "main": "Sections",
+    "menu": "Menu",
+    "cv": "Download CV",
+    "language": "Language",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "skip": "Skip to content"
+  },
+  "notFound": {
+    "title": "Off track",
+    "body": "This page doesn't exist.",
+    "back": "Back to home"
+  },
+  "projects": {
+    "items": {
+      "rodando": {
+        "title": "Rodando X MZA",
+        "context": "Team project at IFTS No. 29",
+        "problem": "An app with accessible routes for wheelchair users in Mendoza, Argentina, made of a mobile app, a moderation portal and an API.",
+        "did": "All the authentication across the three parts: the sign-up, login, logout and profile API (Express 5 and TypeScript, input validated with Zod, passwords hashed with scrypt and session tokens stored only as SHA-256 hashes); the welcome, sign-up, login and guest screens in React Native, with the session in expo-secure-store; and the portal's login and sign-up in Next.js with Server Actions and a session cookie.",
+        "result": "22 unit and integration tests with Vitest and Supertest, and the module documented."
+      },
+      "innova": {
+        "title": "Innova Lab (Buenos Aires City Government)",
+        "context": "Frontend Developer (React Native) at the city's Future Skills Agency: 13 weeks with real projects and mentors",
+        "problem": "A math learning app, built by a team with UX/UI, Backend, Data Analytics and QA.",
+        "did": "I built several of the app's screens in React Native, including the login, and worked every day with the other areas.",
+        "result": "We presented the product at the August 2026 Demo Day."
+      },
+      "cimientos": {
+        "title": "Cimientos Sustentables",
+        "context": "Back End final project at IFTS No. 29, in a team of 4",
+        "problem": "An API to manage a construction company's building sites.",
+        "did": "I owned the whole building-sites module: model, routes, controller, service and validation. I moved its storage from JSON files to MongoDB with Mongoose, built the Pug views (list, detail and create) and documented the endpoints.",
+        "result": "Module delivered and documented in the README."
+      },
+      "tc-la-plata": {
+        "title": "The La Plata final, in data",
+        "context": "Personal data analysis",
+        "problem": "On which lap was the final of a national touring car series decided, and how much did it weigh in the championship?",
+        "did": "I analyzed the official timing data in Jupyter with Pandas and built 8 charts: lap-by-lap gap, positions, lap times and points.",
+        "result": "It shows the lap where the leaders split and its impact on the championship points."
+      },
+      "retail": {
+        "title": "Retail sales, customers and marketing",
+        "context": "Data Analytics final project, Talento Tech",
+        "problem": "Understanding which products and categories drive a store's revenue, from three messy datasets.",
+        "did": "I cleaned 3 datasets (about 3,000 sales, 567 customers and 90 campaigns), computed revenue by product and category, analyzed the distribution (mean, median, IQR and outliers) and made the charts with Matplotlib and Seaborn.",
+        "result": "Home appliances was the top-grossing category, and price and units sold are barely related (r = 0.22)."
+      },
+      "flask-api": {
+        "title": "Task API in Flask",
+        "context": "Network Programming, IFTS No. 29",
+        "did": "A REST API with sign-up, login and task queries on SQLite, with hashed passwords (werkzeug), and a terminal client built with Requests."
+      },
+      "chat-sockets": {
+        "title": "Socket chat",
+        "context": "Network Programming, IFTS No. 29",
+        "did": "A client-server chat with Python sockets, with messages stored in SQLite."
+      }
+    },
+    "title": "Starting grid",
+    "intro": "Six projects in grid order: the problem each one solved, what I did and what came out of it.",
+    "labels": {
+      "problem": "The problem",
+      "did": "What I did",
+      "result": "Result",
+      "stack": "Stack"
+    },
+    "repo": "Repository",
+    "demo": "Live demo",
+    "colab": "Open in Colab",
+    "local": "Local demo: see the README",
+    "noRepo": "No public repository",
+    "experience": "Work experience",
+    "team": "Team {team}",
+    "more": "More laps",
+    "moreIntro": "Smaller projects from my degree."
+  },
+  "certs": {
+    "areas": {
+      "cloud": "Cloud",
+      "data": "Data",
+      "dev": "Development",
+      "automation": "Automation",
+      "crm": "CRM"
+    },
+    "title": "Trophy cabinet",
+    "intro": "Courses and certifications, newest first. The Google Cloud and AWS ones can be verified on Credly.",
+    "filterLabel": "Filter by area",
+    "all": "All",
+    "count": "{count, plural, one {# certificate} other {# certificates}}",
+    "listLabel": "Certificates",
+    "view": "View certificate",
+    "verify": "Verify on Credly",
+    "badges": "Badges, each one verifiable on Credly",
+    "hours": "{hours} h",
+    "close": "Close",
+    "openPdf": "Open PDF",
+    "issuer": "Issuer",
+    "date": "Date",
+    "duration": "Duration",
+    "imageAlt": "{title} certificate, issued by {issuer}. The ID number is covered.",
+    "viewLabel": "View certificate: {title}"
+  },
+  "education": {
+    "milestones": {
+      "graduation": "Graduated as a Higher Technician in Software Development (IFTS No. 29)",
+      "gcp": "Google Cloud: Computing Foundations, 6 skill badges and the Engineering Certificate",
+      "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
+    },
+    "title": "Seasons",
+    "intro": "Studies, work and projects, from the most recent to the first. The detail of each course is in Certificates.",
+    "certsSummary": "{count, plural, one {# course and certificate} other {# courses and certificates}}"
+  },
+  "about": {
+    "title": "Driver profile",
+    "bio": "I graduated as a Higher Technician in Software Development from IFTS No. 29 in November 2026. I spent 13 weeks at Innova Lab (Buenos Aires City Government) building React Native screens for a learning app, and on Rodando X MZA, a team project at IFTS, I owned all the authentication: the API, the app and the web portal.",
+    "photoAlt": "Black and white photo of Santiago Rojas",
+    "fields": {
+      "driver": "Driver",
+      "role": "Role",
+      "base": "Based in",
+      "degree": "Degree",
+      "english": "English",
+      "seeking": "Looking for",
+      "availability": "Availability"
+    },
+    "values": {
+      "driver": "Santiago “Santi” Rojas",
+      "role": "Junior Full Stack Developer",
+      "base": "Buenos Aires, Argentina",
+      "degree": "Higher Technician in Software Development, IFTS No. 29 (graduated November 2026)",
+      "english": "B2",
+      "seeking": "A Full Stack Developer role. Also Junior Data Analyst or Junior Cloud roles.",
+      "availability": "Full time: on-site in Buenos Aires City, hybrid or remote"
+    }
+  },
+  "stack": {
+    "title": "Telemetry",
+    "intro": "No percentages: each technology shows where I used it. P1 is the first project on the grid; tap the position to jump to its card.",
+    "groups": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend and databases",
+      "data": "Data",
+      "cloud": "Cloud and automation"
+    },
+    "site": "This site",
+    "goTo": "Go to project {position}: {title}",
+    "course": "{issuer} course, {year}"
+  },
+  "github": {
+    "title": "Live telemetry",
+    "intro": "What I'm working on right now, read from my GitHub. Updated every hour.",
+    "repos": "Recently active repositories",
+    "languages": "Languages, by bytes of code in the 10 most recent repositories",
+    "lastCommit": "Latest public commit",
+    "noLanguage": "No language",
+    "other": "Other",
+    "pushOnly": "Push without an available message",
+    "noCommit": "No recent public commits.",
+    "empty": "Nothing to show yet.",
+    "live": "Data from the last hour",
+    "snapshot": "Data from {ago}",
+    "profile": "See profile on GitHub"
+  },
+  "contact": {
+    "title": "Pit lane",
+    "intro": "Looking for a junior full stack developer? Write to me and I'll get back to you.",
+    "emailLabel": "Email",
+    "mail": "Send an email",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. The email is {email}",
+    "elsewhere": "Also on",
+    "cvEs": "CV in Spanish (PDF)",
+    "cvEn": "CV in English (PDF)",
+    "finish": "Chequered flag #3"
+  },
+  "footer": {
+    "built": "Built with Next.js, TypeScript and Tailwind CSS.",
+    "top": "Back to top"
+  },
+  "hero": {
+    "role": "Junior Full Stack Developer",
+    "summary": "I work mainly with TypeScript, React and React Native, Node.js and PostgreSQL. I also do data analysis with Python and automations with n8n.",
+    "facts": {
+      "number": "#3",
+      "degree": "Higher Technician in Software Development",
+      "school": "IFTS No. 29",
+      "english": "English B2",
+      "location": "Buenos Aires, Argentina"
+    },
+    "cv": "Download CV",
+    "projects": "See projects",
+    "skip": "Skip start",
+    "carAlt": "Black race car with red stripes and the number 3"
+  }
+}

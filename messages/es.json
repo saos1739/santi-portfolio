@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Santiago Rojas — Desarrollador Full Stack Jr.",
+    "description": "Santiago Rojas, desarrollador full stack jr. en Buenos Aires: TypeScript, React, React Native, Node.js y PostgreSQL. Proyectos, certificados y CV.",
+    "ogRole": "Desarrollador Full Stack Jr.",
+    "ogStack": "TypeScript / React / React Native / Node.js / PostgreSQL",
+    "siteName": "Santiago Rojas"
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "stack": "Stack",
+    "projects": "Proyectos",
+    "github": "GitHub",
+    "certs": "Certificados",
+    "education": "Formación",
+    "contact": "Contacto",
+    "main": "Secciones",
+    "menu": "Menú",
+    "cv": "Descargar CV",
+    "language": "Idioma",
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "skip": "Saltar al contenido"
+  },
+  "notFound": {
+    "title": "Fuera de pista",
+    "body": "Esta página no existe.",
+    "back": "Volver al inicio"
+  },
+  "projects": {
+    "items": {
+      "rodando": {
+        "title": "Rodando X MZA",
+        "context": "Proyecto en equipo del IFTS N.º 29",
+        "problem": "Una app de rutas accesibles para personas en silla de ruedas en Mendoza, con app mobile, portal de moderación y API.",
+        "did": "Toda la autenticación en las tres partes: la API de registro, login, logout y perfil (Express 5 y TypeScript, datos validados con Zod, contraseñas con scrypt y tokens de sesión guardados solo como hash SHA-256); las pantallas de bienvenida, registro, login y modo invitado en React Native, con la sesión en expo-secure-store; y el login y registro del portal en Next.js con Server Actions y cookie de sesión.",
+        "result": "22 tests unitarios y de integración con Vitest y Supertest, y el módulo documentado."
+      },
+      "innova": {
+        "title": "Innova Lab (GCBA)",
+        "context": "Frontend Developer (React Native) en la Agencia de Habilidades para el Futuro: 13 semanas con proyectos reales y mentores",
+        "problem": "Una app educativa de matemáticas, hecha por un equipo con UX/UI, Backend, Data Analytics y QA.",
+        "did": "Hice en React Native varias pantallas de la app, entre ellas el login, y trabajé todos los días con el resto de las áreas.",
+        "result": "Presentamos el producto en el Demo Day de agosto de 2026."
+      },
+      "cimientos": {
+        "title": "Cimientos Sustentables",
+        "context": "Proyecto final de Back End del IFTS N.º 29, en un equipo de 4",
+        "problem": "Una API para gestionar las obras de una constructora.",
+        "did": "Me ocupé del módulo de obras completo: modelo, rutas, controlador, servicio y validaciones. Pasé la persistencia de archivos JSON a MongoDB con Mongoose, hice las vistas en Pug (listado, detalle y alta de obras) y documenté los endpoints.",
+        "result": "Módulo entregado y documentado en el README."
+      },
+      "tc-la-plata": {
+        "title": "La final de La Plata, en datos",
+        "context": "Análisis de datos personal",
+        "problem": "¿En qué vuelta se definió la final de una categoría de turismo nacional y cuánto pesó en el campeonato?",
+        "did": "Analicé los datos oficiales de cronometraje en Jupyter con Pandas y armé 8 gráficos: brecha vuelta a vuelta, posiciones, tiempos de vuelta y puntos.",
+        "result": "Muestra la vuelta en que se separaron los punteros y su impacto en los puntos del campeonato."
+      },
+      "retail": {
+        "title": "Ventas, clientes y marketing de un retail",
+        "context": "Proyecto final de Data Analytics, Talento Tech",
+        "problem": "Entender qué productos y categorías mueven la facturación de un comercio, a partir de tres datasets desordenados.",
+        "did": "Limpié 3 datasets (unas 3.000 ventas, 567 clientes y 90 campañas), calculé el ingreso por producto y por categoría, analicé la distribución (media, mediana, IQR y outliers) e hice los gráficos con Matplotlib y Seaborn.",
+        "result": "Electrodomésticos fue la categoría que más facturó, y precio y unidades vendidas casi no se relacionan (r = 0,22)."
+      },
+      "flask-api": {
+        "title": "API de tareas en Flask",
+        "context": "Programación sobre Redes, IFTS N.º 29",
+        "did": "API REST con registro, login y consulta de tareas sobre SQLite, con contraseñas hasheadas (werkzeug), y un cliente de terminal con Requests."
+      },
+      "chat-sockets": {
+        "title": "Chat con sockets",
+        "context": "Programación sobre Redes, IFTS N.º 29",
+        "did": "Chat cliente-servidor con sockets en Python, con los mensajes guardados en SQLite."
+      }
+    },
+    "title": "Parrilla de largada",
+    "intro": "Seis proyectos en orden de largada: qué problema resolvía cada uno, qué hice yo y qué salió.",
+    "labels": {
+      "problem": "El problema",
+      "did": "Qué hice",
+      "result": "Resultado",
+      "stack": "Stack"
+    },
+    "repo": "Repositorio",
+    "demo": "Demo en vivo",
+    "colab": "Abrir en Colab",
+    "local": "Demo local: ver el README",
+    "noRepo": "Sin repositorio público",
+    "experience": "Experiencia laboral",
+    "team": "Equipo {team}",
+    "more": "Más vueltas",
+    "moreIntro": "Trabajos más chicos de la tecnicatura."
+  },
+  "certs": {
+    "areas": {
+      "cloud": "Cloud",
+      "data": "Datos",
+      "dev": "Desarrollo",
+      "automation": "Automatización",
+      "crm": "CRM"
+    },
+    "title": "Vitrina de trofeos",
+    "intro": "Cursos y certificaciones, del más reciente al primero. Los de Google Cloud y AWS se pueden verificar en Credly.",
+    "filterLabel": "Filtrar por área",
+    "all": "Todas",
+    "count": "{count, plural, one {# certificado} other {# certificados}}",
+    "listLabel": "Certificados",
+    "view": "Ver certificado",
+    "verify": "Verificar en Credly",
+    "badges": "Insignias, cada una verificable en Credly",
+    "hours": "{hours} h",
+    "close": "Cerrar",
+    "openPdf": "Abrir PDF",
+    "issuer": "Emisor",
+    "date": "Fecha",
+    "duration": "Duración",
+    "imageAlt": "Certificado de {title}, emitido por {issuer}. El número de documento está tapado.",
+    "viewLabel": "Ver certificado: {title}"
+  },
+  "education": {
+    "milestones": {
+      "graduation": "Me recibo de Técnico Superior en Desarrollo de Software (IFTS N.º 29)",
+      "gcp": "Google Cloud: Computing Foundations, 6 insignias de habilidad y Engineering Certificate",
+      "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
+    },
+    "title": "Temporadas",
+    "intro": "Estudios, trabajo y proyectos, de lo más reciente a lo primero. El detalle de cada curso está en Certificados.",
+    "certsSummary": "{count, plural, one {# curso y certificado} other {# cursos y certificados}}"
+  },
+  "about": {
+    "title": "Ficha del piloto",
+    "bio": "Me recibí de Técnico Superior en Desarrollo de Software en el IFTS N.º 29 en noviembre de 2026. Estuve 13 semanas en Innova Lab (GCBA) haciendo pantallas en React Native para una app educativa, y en Rodando X MZA, un proyecto en equipo del IFTS, me encargué de toda la autenticación: la API, la app y el portal web.",
+    "photoAlt": "Foto de Santiago Rojas en blanco y negro",
+    "fields": {
+      "driver": "Piloto",
+      "role": "Rol",
+      "base": "Base",
+      "degree": "Título",
+      "english": "Inglés",
+      "seeking": "Busca",
+      "availability": "Disponibilidad"
+    },
+    "values": {
+      "driver": "Santiago “Santi” Rojas",
+      "role": "Desarrollador Full Stack Jr.",
+      "base": "Buenos Aires, Argentina",
+      "degree": "Técnico Superior en Desarrollo de Software, IFTS N.º 29 (egresado en noviembre de 2026)",
+      "english": "B2",
+      "seeking": "Puesto de Full Stack Developer. También Data Analyst Jr. o Cloud Jr.",
+      "availability": "Full time: presencial en CABA, híbrido o remoto"
+    }
+  },
+  "stack": {
+    "title": "Telemetría",
+    "intro": "Sin porcentajes: cada tecnología muestra dónde la usé. P1 es el primer proyecto de la parrilla; tocá la posición para ir a la card.",
+    "groups": {
+      "frontend": "Frontend",
+      "mobile": "Mobile",
+      "backend": "Backend y bases de datos",
+      "data": "Datos",
+      "cloud": "Cloud y automatización"
+    },
+    "site": "Este sitio",
+    "goTo": "Ir al proyecto {position}: {title}",
+    "course": "Curso de {issuer}, {year}"
+  },
+  "github": {
+    "title": "Telemetría en vivo",
+    "intro": "Lo que estoy haciendo ahora, leído de mi GitHub. Se actualiza cada hora.",
+    "repos": "Repos con actividad reciente",
+    "languages": "Lenguajes, por bytes de código en los 10 repos más recientes",
+    "lastCommit": "Último commit público",
+    "noLanguage": "Sin lenguaje",
+    "other": "Otros",
+    "pushOnly": "Push sin mensaje disponible",
+    "noCommit": "No hay commits públicos recientes.",
+    "empty": "Todavía no hay datos para mostrar.",
+    "live": "Datos de la última hora",
+    "snapshot": "Datos de {ago}",
+    "profile": "Ver perfil en GitHub"
+  },
+  "contact": {
+    "title": "Boxes",
+    "intro": "¿Buscás un desarrollador full stack junior? Escribime y te respondo.",
+    "emailLabel": "Email",
+    "mail": "Escribir un mail",
+    "copy": "Copiar email",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. El email es {email}",
+    "elsewhere": "También en",
+    "cvEs": "CV en español (PDF)",
+    "cvEn": "CV en inglés (PDF)",
+    "finish": "Fin de la carrera #3"
+  },
+  "footer": {
+    "built": "Hecho con Next.js, TypeScript y Tailwind CSS.",
+    "top": "Volver arriba"
+  },
+  "hero": {
+    "role": "Desarrollador Full Stack Jr.",
+    "summary": "Trabajo principalmente con TypeScript, React y React Native, Node.js y PostgreSQL. También hago análisis de datos con Python y automatizaciones con n8n.",
+    "facts": {
+      "number": "#3",
+      "degree": "Técnico Superior en Desarrollo de Software",
+      "school": "IFTS N.º 29",
+      "english": "Inglés B2",
+      "location": "Buenos Aires, Argentina"
+    },
+    "cv": "Descargar CV",
+    "projects": "Ver proyectos",
+    "skip": "Saltar largada",
+    "carAlt": "Auto de carrera negro con franjas rojas y el número 3"
+  }
+}

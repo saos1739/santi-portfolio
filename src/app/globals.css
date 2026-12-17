@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Paleta propia (sin la paleta por defecto de Tailwind, para no usar colores fuera de marca). */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-carbon: #0b0b0c;
+  --color-carbon-2: #141416;
+  --color-carbon-3: #1c1c1f;
+  --color-asphalt: #2a2a2e;
+  --color-asphalt-2: #3a3a3f;
+  --color-bone: #f2eee6;
+  --color-grey: #a9a49b;
+  --color-red: #e10600;
+  --color-red-text: #ff3b30;
+
+  --ease-launch: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  /* con el visor de certificados abierto, el fondo no scrollea */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--color-carbon);
+    color: var(--color-bone);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* suave solo al usar un ancla de la página (el link queda enfocado);
+     entrar con /es#proyectos salta directo, sin un scroll de 2 s */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-red-text);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-white);
+  }
+}
+
+/* Fibra de carbono sutil: sarga 2×2 hecha con gradientes, sin imágenes. */
+@utility carbon-texture {
+  background-color: var(--color-carbon-2);
+  background-image:
+    linear-gradient(45deg, rgb(255 255 255 / 0.022) 25%, transparent 25% 50%, rgb(255 255 255 / 0.022) 50% 75%, transparent 75%),
+    linear-gradient(-45deg, rgb(0 0 0 / 0.28) 25%, transparent 25% 50%, rgb(0 0 0 / 0.28) 50% 75%, transparent 75%);
+  background-size: 6px 6px;
+}
+
+/* Piano (kerb) rojo y blanco hueso. */
+@utility kerb-stripes {
+  background-image: repeating-linear-gradient(
+    -64deg,
+    var(--color-red) 0 14px,
+    var(--color-bone) 14px 28px
+  );
+}
+
+/* Bandera a cuadros, solo para el cierre. */
+@utility checkered {
+  background-color: var(--color-bone);
+  background-image: conic-gradient(
+    var(--color-carbon) 25%,
+    transparent 0 50%,
+    var(--color-carbon) 0 75%,
+    transparent 0
+  );
+  background-size: 20px 20px;
+}
+
+/* Contenedor de página. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Línea roja de progreso: animación ligada al scroll, sin JavaScript (mejora progresiva). */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: left center;
+    animation: scroll-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}
