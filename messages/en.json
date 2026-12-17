@@ -204,13 +204,7 @@
   "hero": {
     "role": "Junior Full Stack Developer",
     "summary": "I work mainly with TypeScript, React and React Native, Node.js and PostgreSQL. I also do data analysis with Python and automations with n8n.",
-    "facts": {
-      "number": "#3",
-      "degree": "Higher Technician in Software Development",
-      "school": "IFTS No. 29",
-      "english": "English B2",
-      "location": "Buenos Aires, Argentina"
-    },
+    "credentials": "Higher Technician in Software Development, IFTS No. 29. English B2. Buenos Aires, Argentina.",
     "cv": "Download CV",
     "projects": "See projects",
     "skip": "Skip start",

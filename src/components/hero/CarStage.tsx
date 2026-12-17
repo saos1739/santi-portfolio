@@ -18,8 +18,9 @@ export function CarStage({ alt }: { alt: string }) {
     <div
       data-car
       data-launched={launched}
-      className={`relative transition-transform duration-700 ease-launch motion-reduce:transition-none ${
-        launched ? 'translate-x-4 md:translate-x-8' : ''
+      // máscara radial: el rectángulo de la imagen se funde con el fondo negro
+      className={`relative transition-transform duration-700 ease-launch [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_60%,transparent_100%)] motion-reduce:transition-none ${
+        launched ? 'translate-x-2 md:translate-x-8' : ''
       }`}
     >
       <Image
