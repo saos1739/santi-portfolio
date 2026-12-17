@@ -29,7 +29,7 @@ export async function GithubLive({ locale }: { locale: Locale }) {
                       {repo.language ?? t('noLanguage')} / {ago(repo.pushedAt)}
                     </span>
                   </div>
-                  {repo.description && <p className="mt-1 text-sm text-grey">{repo.description}</p>}
+                  {repo.description && <p className="mt-1 text-sm text-grey [overflow-wrap:anywhere]">{repo.description}</p>}
                 </li>
               ))}
             </ol>
@@ -60,10 +60,10 @@ export async function GithubLive({ locale }: { locale: Locale }) {
             <h3 className="font-mono text-sm font-normal text-grey">{t('lastCommit')}</h3>
             {data.lastCommit ? (
               <div className="mt-3">
-                <a href={data.lastCommit.url} {...EXTERNAL} className="font-mono text-[0.95rem] underline decoration-asphalt-2 underline-offset-4 hover:decoration-red">
+                <a href={data.lastCommit.url} {...EXTERNAL} className="font-mono text-[0.95rem] underline decoration-asphalt-2 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-red">
                   {data.lastCommit.message ?? t('pushOnly')}
                 </a>
-                <p className="mt-2 font-mono text-xs text-grey">
+                <p className="mt-2 font-mono text-xs text-grey [overflow-wrap:anywhere]">
                   {data.lastCommit.repo} / {ago(data.lastCommit.date)}
                 </p>
               </div>

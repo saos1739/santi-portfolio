@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { BANNED_TERMS } from '@/lib/brand-guard';
 import { describe, expect, it } from 'vitest';
 import en from '../../messages/en.json';
 import es from '../../messages/es.json';
@@ -70,7 +71,7 @@ describe('contenido', () => {
         .filter((f) => f.endsWith('.ts'))
         .map((f) => readFileSync(join(contentDir, f), 'utf8')),
     ].join('\n');
-    for (const banned of [/\b86\b/, /Canapino/i, /Chevrolet/i, /\bACTC\b/, /Camaro/i]) {
+    for (const banned of BANNED_TERMS) {
       expect(sources, String(banned)).not.toMatch(banned);
     }
   });

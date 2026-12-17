@@ -184,4 +184,32 @@ describe('getGithubTelemetry', () => {
     expect(result.lastCommit?.message).toBeNull();
     expect(result.lastCommit?.repo).toBe('saos1739/radar');
   });
+
+  it('esconde descripciones y mensajes que nombran marcas o pilotos (en vivo)', async () => {
+    const fetchImpl = fakeGithub({
+      '/users/saos1739/repos': () =>
+        Response.json([repo('radar', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { description: 'Final del Turismo Carretera: Canapino' })]),
+      '/repos/saos1739/radar/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'datos de la ACTC' } }),
+    });
+    const data = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, token: '' });
+    expect(data.repos.find((r) => r.name === 'tc')?.description).toBeNull();
+    expect(data.repos.find((r) => r.name === 'radar')?.description).toBe('desc radar');
+    expect(data.lastCommit?.message).toBeNull();
+  });
+
+  it('el snapshot también pasa por el filtro de marcas', async () => {
+    const snapshot: GithubTelemetry = {
+      ...SNAPSHOT,
+      repos: [{ ...SNAPSHOT.repos[0], description: 'cronometraje oficial de la ACTC' }],
+    };
+    const data = await getGithubTelemetry({ fetchImpl: vi.fn(async () => { throw new Error('sin red'); }), snapshot, token: '' });
+    expect(data.repos[0].description).toBeNull();
+  });
+
+  it('cada pedido a GitHub tiene un timeout (una API colgada no frena el build)', async () => {
+    const fetchImpl = fakeGithub();
+    await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, token: '' });
+    for (const [, init] of fetchImpl.mock.calls) expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
 });
+

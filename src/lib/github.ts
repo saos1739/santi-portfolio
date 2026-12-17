@@ -1,4 +1,5 @@
 import snapshotData from '@/content/github-snapshot.json';
+import { brandSafeOrNull } from './brand-guard';
 
 export const GITHUB_USER = 'saos1739';
 const API = 'https://api.github.com';
@@ -111,6 +112,17 @@ type Options = {
 };
 
 /** Datos de GitHub para la sección "Telemetría en vivo". Nunca lanza: ante cualquier falla devuelve el snapshot. */
+/** Pasa los textos que vienen de GitHub por la regla de marca del sitio. */
+function brandSafe(data: GithubTelemetry): GithubTelemetry {
+  return {
+    ...data,
+    repos: data.repos.map((r) => ({ ...r, description: brandSafeOrNull(r.description) })),
+    lastCommit: data.lastCommit && { ...data.lastCommit, message: brandSafeOrNull(data.lastCommit.message) },
+  };
+}
+
+const TIMEOUT_MS = 5000;
+
 export async function getGithubTelemetry({
   fetchImpl = fetch,
   token = process.env.GITHUB_TOKEN,
@@ -125,7 +137,11 @@ export async function getGithubTelemetry({
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const get = async (path: string): Promise<unknown> => {
-    const response = await fetchImpl(`${API}${path}`, { headers, next: { revalidate: REVALIDATE_SECONDS } } as RequestInit);
+    const response = await fetchImpl(`${API}${path}`, {
+      headers,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      next: { revalidate: REVALIDATE_SECONDS },
+    } as RequestInit);
     if (!response.ok) throw new Error(`GitHub ${response.status} en ${path}`);
     return response.json();
   };
@@ -152,14 +168,14 @@ export async function getGithubTelemetry({
       lastCommit = { repo: push.repo, message, date: push.date, url: `https://github.com/${push.repo}/commit/${push.sha}` };
     }
 
-    return {
+    return brandSafe({
       fetchedAt: now().toISOString(),
       source: 'live',
       repos: all.slice(0, 6),
       languages: aggregateLanguages(perRepo),
       lastCommit,
-    };
+    });
   } catch {
-    return snapshot;
+    return brandSafe(snapshot);
   }
 }

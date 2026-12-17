@@ -81,6 +81,8 @@ export function CarStage({ alt }: { alt: string }) {
   }, []);
 
   const show3d = mount3d && !failed;
+  // la imagen solo se esconde mientras el 3D esté montado y listo: un "listo" tardío tras una falla no la oculta
+  const showingScene = show3d && ready;
   const fail = () => {
     setFailed(true);
     setReady(false);
@@ -104,10 +106,10 @@ export function CarStage({ alt }: { alt: string }) {
           height={1000}
           loading="eager"
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${ready ? 'opacity-0' : 'opacity-100'}`}
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${showingScene ? 'opacity-0' : 'opacity-100'}`}
         />
         {show3d && (
-          <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}>
+          <div aria-hidden="true" className={`absolute inset-0 transition-opacity duration-500 ${showingScene ? 'opacity-100' : 'opacity-0'}`}>
             <SceneBoundary onError={fail}>
               <CarScene trackRef={hero} onReady={() => setReady(true)} onLost={fail} />
             </SceneBoundary>

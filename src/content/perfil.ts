@@ -15,5 +15,21 @@ export const perfil = {
   photo: '/images/santi.jpg',
 } as const;
 
-/** URL pública del sitio (metadata, sitemap, Open Graph). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://santi-portfolio.vercel.app').replace(/\/$/, '');
+type SiteEnv = { NEXT_PUBLIC_SITE_URL?: string; VERCEL_PROJECT_PRODUCTION_URL?: string };
+
+/**
+ * URL pública del sitio (metadata, sitemap, Open Graph). Orden: dominio propio configurado,
+ * el dominio de producción que Vercel le asignó al proyecto, y por último el previsto.
+ */
+export function resolveSiteUrl(env: SiteEnv): string {
+  const url =
+    env.NEXT_PUBLIC_SITE_URL ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    'https://santi-portfolio.vercel.app';
+  return url.replace(/\/$/, '');
+}
+
+export const SITE_URL = resolveSiteUrl({
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+});
