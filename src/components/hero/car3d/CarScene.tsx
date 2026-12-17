@@ -49,9 +49,9 @@ export function CarScene({ trackRef, onReady, onLost }: CarSceneProps) {
       dpr={[1, 1.75]}
       flat
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      camera={{ fov: 24, position: [0, 2.3, 11], near: 0.1, far: 60 }}
+      camera={{ fov: 26, position: [0, 1.45, 10.5], near: 0.1, far: 60 }}
       onCreated={({ gl, camera, invalidate }) => {
-        camera.lookAt(0, 0.62, 0);
+        camera.lookAt(0, 0.55, 0);
         invalidate();
         gl.domElement.addEventListener('webglcontextlost', (event) => {
           event.preventDefault();
@@ -60,9 +60,11 @@ export function CarScene({ trackRef, onReady, onLost }: CarSceneProps) {
         requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()));
       }}
     >
-      <hemisphereLight args={['#f2eee6', '#0b0b0c', 1.5]} />
-      <directionalLight position={[4, 7, 6]} intensity={2.5} />
-      <directionalLight position={[-6, 3, -4]} intensity={0.8} />
+      <hemisphereLight args={['#f2eee6', '#2a2a2e', 1.1]} />
+      <directionalLight position={[5, 3.6, 7.5]} color="#fff7ee" intensity={2.8} />
+      {/* contraluz: dibuja el filo de la silueta contra el fondo oscuro */}
+      <directionalLight position={[-5, 4.2, -7]} color="#f2eee6" intensity={3.2} />
+      <directionalLight position={[-6, 1.4, 5]} color="#d9dde6" intensity={0.85} />
       <Rig progress={scrollYProgress} />
     </Canvas>
   );

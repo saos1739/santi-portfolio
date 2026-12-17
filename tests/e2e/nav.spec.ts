@@ -19,6 +19,13 @@ test.describe('navegación', () => {
     }
   });
 
+  test('entrar con #proyectos deja la sección arriba sin esperar un scroll animado', async ({ page }) => {
+    await page.goto('/es#proyectos');
+    await page.waitForTimeout(150);
+    const top = await page.locator('#proyectos').evaluate((el) => el.getBoundingClientRect().top);
+    expect(Math.abs(top - 80)).toBeLessThan(48);
+  });
+
   test('cambiar de idioma conserva la sección', async ({ page }) => {
     await page.goto('/es#proyectos');
     await page.getByRole('link', { name: 'English' }).click();

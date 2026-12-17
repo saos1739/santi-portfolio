@@ -86,10 +86,10 @@ export function createKerbTexture(repeat: number) {
 }
 
 /** Sombra suave bajo el auto (sin sombras reales: más barato). */
-export function createShadowTexture() {
+export function createShadowTexture(center = 'rgba(0,0,0,0.6)') {
   const [element, ctx] = canvas(256, 128);
   const gradient = ctx.createRadialGradient(128, 64, 8, 128, 64, 124);
-  gradient.addColorStop(0, 'rgba(0,0,0,0.6)');
+  gradient.addColorStop(0, center);
   gradient.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.setTransform(1, 0, 0, 0.5, 0, 32);
   ctx.fillStyle = gradient;
