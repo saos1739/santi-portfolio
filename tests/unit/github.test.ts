@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  HIDDEN_REPOS,
   aggregateLanguages,
   extractLastPush,
   getGithubTelemetry,
+  hideFromSnapshot,
   normalizeRepos,
   type GithubTelemetry,
 } from '@/lib/github';
@@ -20,7 +22,7 @@ const repo = (name: string, pushed: string, extra: Record<string, unknown> = {})
 const SNAPSHOT: GithubTelemetry = {
   fetchedAt: '2026-12-01T00:00:00Z',
   source: 'snapshot',
-  repos: [{ name: 'radar', description: null, language: 'Python', pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/radar' }],
+  repos: [{ name: 'rodando', description: null, language: 'Python', pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/rodando' }],
   languages: [{ name: 'Python', percent: 100 }],
   lastCommit: null,
 };
@@ -52,6 +54,17 @@ describe('normalizeRepos', () => {
   });
 });
 
+describe('repos ocultos', () => {
+  it('HIDDEN_REPOS incluye radar', () => {
+    expect(HIDDEN_REPOS).toContain('radar');
+  });
+
+  it('normalizeRepos no devuelve los repos ocultos', () => {
+    const raw = [repo('radar', '2026-12-12T00:00:00Z'), repo('x', '2026-01-01T00:00:00Z')];
+    expect(normalizeRepos(raw).map((r) => r.name)).toEqual(['x']);
+  });
+});
+
 describe('aggregateLanguages', () => {
   it('suma bytes de todos los repos y da enteros que suman 100', () => {
     const result = aggregateLanguages({
@@ -79,22 +92,22 @@ describe('extractLastPush', () => {
   it('toma el PushEvent más reciente (formato actual, sin commits)', () => {
     const events = [
       { type: 'CreateEvent', repo: { name: 'saos1739/x' }, created_at: '2026-12-13T00:00:00Z', payload: {} },
-      { type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-12T14:23:28Z', payload: { head: 'abc123' } },
+      { type: 'PushEvent', repo: { name: 'saos1739/rodando' }, created_at: '2026-12-12T14:23:28Z', payload: { head: 'abc123' } },
       { type: 'PushEvent', repo: { name: 'saos1739/old' }, created_at: '2026-12-01T00:00:00Z', payload: { head: 'def456' } },
     ];
-    expect(extractLastPush(events)).toEqual({ repo: 'saos1739/radar', sha: 'abc123', date: '2026-12-12T14:23:28Z' });
+    expect(extractLastPush(events)).toEqual({ repo: 'saos1739/rodando', sha: 'abc123', date: '2026-12-12T14:23:28Z' });
   });
 
   it('si el evento trae commits (formato viejo), usa el mensaje del último', () => {
     const events = [
       {
         type: 'PushEvent',
-        repo: { name: 'saos1739/radar' },
+        repo: { name: 'saos1739/rodando' },
         created_at: '2026-12-12T00:00:00Z',
-        payload: { head: 'zzz', commits: [{ sha: 'aaa', message: 'primero' }, { sha: 'zzz', message: 'feat: radar diario\n\ncuerpo' }] },
+        payload: { head: 'zzz', commits: [{ sha: 'aaa', message: 'primero' }, { sha: 'zzz', message: 'feat: rodando diario\n\ncuerpo' }] },
       },
     ];
-    expect(extractLastPush(events)).toEqual({ repo: 'saos1739/radar', sha: 'zzz', date: '2026-12-12T00:00:00Z', message: 'feat: radar diario' });
+    expect(extractLastPush(events)).toEqual({ repo: 'saos1739/rodando', sha: 'zzz', date: '2026-12-12T00:00:00Z', message: 'feat: rodando diario' });
   });
 
   it('sin PushEvent o con datos raros devuelve null', () => {
@@ -104,14 +117,53 @@ describe('extractLastPush', () => {
   });
 });
 
+describe('extractLastPush con repos ocultos', () => {
+  it('saltea los pushes a repos ocultos y toma el siguiente', () => {
+    const events = [
+      { type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-13T00:00:00Z', payload: { head: 'h1' } },
+      { type: 'PushEvent', repo: { name: 'saos1739/tc' }, created_at: '2026-12-12T00:00:00Z', payload: { head: 'h2' } },
+    ];
+    expect(extractLastPush(events)).toEqual({ repo: 'saos1739/tc', sha: 'h2', date: '2026-12-12T00:00:00Z' });
+  });
+
+  it('si todos los pushes son a repos ocultos, devuelve null', () => {
+    const events = [{ type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-13T00:00:00Z', payload: { head: 'h1' } }];
+    expect(extractLastPush(events)).toBeNull();
+  });
+});
+
+describe('hideFromSnapshot', () => {
+  const base: GithubTelemetry = {
+    fetchedAt: '2026-12-01T00:00:00Z',
+    source: 'snapshot',
+    repos: [
+      { name: 'radar', description: null, language: 'Python', pushedAt: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar' },
+      { name: 'tc', description: null, language: null, pushedAt: '2026-12-10T00:00:00Z', url: 'https://github.com/saos1739/tc' },
+    ],
+    languages: [{ name: 'Python', percent: 100 }],
+    lastCommit: { repo: 'saos1739/radar', message: 'x', date: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar/commit/a' },
+  };
+
+  it('saca los repos ocultos y anula un lastCommit de repo oculto', () => {
+    const out = hideFromSnapshot(base);
+    expect(out.repos.map((r) => r.name)).toEqual(['tc']);
+    expect(out.lastCommit).toBeNull();
+  });
+
+  it('conserva un lastCommit de un repo visible', () => {
+    const lastCommit = { repo: 'saos1739/tc', message: 'y', date: '2026-12-10T00:00:00Z', url: 'https://github.com/saos1739/tc/commit/b' };
+    expect(hideFromSnapshot({ ...base, lastCommit }).lastCommit).toEqual(lastCommit);
+  });
+});
+
 function fakeGithub(overrides: Record<string, () => Response> = {}) {
   const routes: Record<string, () => Response> = {
-    '/users/saos1739/repos': () => Response.json([repo('radar', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { language: 'Jupyter Notebook' })]),
-    '/repos/saos1739/radar/languages': () => Response.json({ Python: 900, HTML: 100 }),
+    '/users/saos1739/repos': () => Response.json([repo('rodando', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { language: 'Jupyter Notebook' })]),
+    '/repos/saos1739/rodando/languages': () => Response.json({ Python: 900, HTML: 100 }),
     '/repos/saos1739/tc/languages': () => Response.json({ 'Jupyter Notebook': 1000 }),
     '/users/saos1739/events/public': () =>
-      Response.json([{ type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-12T14:00:00Z', payload: { head: 'abc' } }]),
-    '/repos/saos1739/radar/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'fix: puntajes\n\ndetalle' } }),
+      Response.json([{ type: 'PushEvent', repo: { name: 'saos1739/rodando' }, created_at: '2026-12-12T14:00:00Z', payload: { head: 'abc' } }]),
+    '/repos/saos1739/rodando/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'fix: puntajes\n\ndetalle' } }),
     ...overrides,
   };
   return vi.fn(async (input: string | URL | Request, _init?: RequestInit) => {
@@ -128,18 +180,59 @@ describe('getGithubTelemetry', () => {
     const result = await getGithubTelemetry({ fetchImpl: fakeGithub(), snapshot: SNAPSHOT, now });
     expect(result.source).toBe('live');
     expect(result.fetchedAt).toBe('2026-12-15T12:00:00.000Z');
-    expect(result.repos.map((r) => r.name)).toEqual(['radar', 'tc']);
+    expect(result.repos.map((r) => r.name)).toEqual(['rodando', 'tc']);
     expect(result.languages).toEqual([
       { name: 'Jupyter Notebook', percent: 50 },
       { name: 'Python', percent: 45 },
       { name: 'HTML', percent: 5 },
     ]);
     expect(result.lastCommit).toEqual({
-      repo: 'saos1739/radar',
+      repo: 'saos1739/rodando',
       message: 'fix: puntajes',
       date: '2026-12-12T14:00:00Z',
-      url: 'https://github.com/saos1739/radar/commit/abc',
+      url: 'https://github.com/saos1739/rodando/commit/abc',
     });
+  });
+
+  it('excluye los repos ocultos de repos, lenguajes y último commit (en vivo)', async () => {
+    const fetchImpl = fakeGithub({
+      '/users/saos1739/repos': () =>
+        Response.json([repo('radar', '2026-12-13T00:00:00Z'), repo('rodando', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { language: 'Jupyter Notebook' })]),
+      '/repos/saos1739/radar/languages': () => Response.json({ Ruby: 100000 }),
+      '/users/saos1739/events/public': () =>
+        Response.json([
+          { type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-13T14:00:00Z', payload: { head: 'zzz' } },
+          { type: 'PushEvent', repo: { name: 'saos1739/rodando' }, created_at: '2026-12-12T14:00:00Z', payload: { head: 'abc' } },
+        ]),
+    });
+    const result = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, now });
+    expect(result.repos.map((r) => r.name)).toEqual(['rodando', 'tc']);
+    expect(result.languages.map((l) => l.name)).not.toContain('Ruby');
+    expect(result.lastCommit?.repo).toBe('saos1739/rodando');
+    expect(fetchImpl.mock.calls.some(([url]) => String(url).includes('/repos/saos1739/radar'))).toBe(false);
+  });
+
+  it('si el único push reciente es a un repo oculto, lastCommit es null', async () => {
+    const fetchImpl = fakeGithub({
+      '/users/saos1739/repos': () => Response.json([repo('radar', '2026-12-13T00:00:00Z'), repo('rodando', '2026-12-12T00:00:00Z')]),
+      '/users/saos1739/events/public': () =>
+        Response.json([{ type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-13T14:00:00Z', payload: { head: 'zzz' } }]),
+    });
+    const result = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, now });
+    expect(result.source).toBe('live');
+    expect(result.lastCommit).toBeNull();
+  });
+
+  it('el snapshot también esconde los repos ocultos y su commit', async () => {
+    const snapshot: GithubTelemetry = {
+      ...SNAPSHOT,
+      repos: [{ ...SNAPSHOT.repos[0], name: 'radar', url: 'https://github.com/saos1739/radar' }, ...SNAPSHOT.repos],
+      lastCommit: { repo: 'saos1739/radar', message: 'x', date: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar/commit/a' },
+    };
+    const data = await getGithubTelemetry({ fetchImpl: vi.fn(async () => { throw new Error('sin red'); }), snapshot, token: '' });
+    expect(data.source).toBe('snapshot');
+    expect(data.repos.map((r) => r.name)).toEqual(['rodando']);
+    expect(data.lastCommit).toBeNull();
   });
 
   it('manda el token solo si existe y nunca lo devuelve', async () => {
@@ -179,21 +272,21 @@ describe('getGithubTelemetry', () => {
   });
 
   it('si falla solo el mensaje del commit, muestra el push sin mensaje', async () => {
-    const fetchImpl = fakeGithub({ '/repos/saos1739/radar/commits/abc': () => new Response('x', { status: 404 }) });
+    const fetchImpl = fakeGithub({ '/repos/saos1739/rodando/commits/abc': () => new Response('x', { status: 404 }) });
     const result = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, now });
     expect(result.lastCommit?.message).toBeNull();
-    expect(result.lastCommit?.repo).toBe('saos1739/radar');
+    expect(result.lastCommit?.repo).toBe('saos1739/rodando');
   });
 
   it('esconde descripciones y mensajes que nombran marcas o pilotos (en vivo)', async () => {
     const fetchImpl = fakeGithub({
       '/users/saos1739/repos': () =>
-        Response.json([repo('radar', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { description: 'Final del Turismo Carretera: Canapino' })]),
-      '/repos/saos1739/radar/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'datos de la ACTC' } }),
+        Response.json([repo('rodando', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { description: 'Final del Turismo Carretera: Canapino' })]),
+      '/repos/saos1739/rodando/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'datos de la ACTC' } }),
     });
     const data = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, token: '' });
     expect(data.repos.find((r) => r.name === 'tc')?.description).toBeNull();
-    expect(data.repos.find((r) => r.name === 'radar')?.description).toBe('desc radar');
+    expect(data.repos.find((r) => r.name === 'rodando')?.description).toBe('desc rodando');
     expect(data.lastCommit?.message).toBeNull();
   });
 

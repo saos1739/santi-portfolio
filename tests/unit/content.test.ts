@@ -25,9 +25,16 @@ describe('contenido', () => {
     }
   });
 
-  it('las posiciones de la grilla son 1..6 y las compactas 7..8, sin repetir', () => {
-    expect(PROJECTS.filter((p) => p.tier === 'grid').map((p) => p.position)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(PROJECTS.filter((p) => p.tier === 'compact').map((p) => p.position)).toEqual([7, 8]);
+  it('las posiciones de la grilla son 1..5 y las compactas 6..7, sin repetir', () => {
+    expect(PROJECTS.filter((p) => p.tier === 'grid').map((p) => p.position)).toEqual([1, 2, 3, 4, 5]);
+    expect(PROJECTS.filter((p) => p.tier === 'compact').map((p) => p.position)).toEqual([6, 7]);
+  });
+
+  it('el sitio no menciona el proyecto Radar', () => {
+    expect(PROJECTS.map((p) => p.id as string)).not.toContain('radar');
+    expect(JSON.stringify(es)).not.toMatch(/radar/i);
+    expect(JSON.stringify(en)).not.toMatch(/radar/i);
+    expect(TECHS.map((t) => t.id)).not.toContain('github-actions');
   });
 
   it('cada área de certificados tiene su nombre en ES y EN', () => {

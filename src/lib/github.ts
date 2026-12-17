@@ -28,6 +28,11 @@ export interface GithubTelemetry {
   lastCommit: { repo: string; message: string | null; date: string; url: string } | null;
 }
 
+/** Repos que no se muestran en el panel (ni en repos, ni en lenguajes, ni como último commit). */
+export const HIDDEN_REPOS: string[] = ['radar'];
+
+const isHidden = (name: string) => HIDDEN_REPOS.includes((name.split('/').pop() ?? name).toLowerCase());
+
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const str = (value: unknown) => (typeof value === 'string' ? value : null);
 
@@ -36,7 +41,7 @@ function parseRepos(raw: unknown): RepoSummary[] {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter(isRecord)
-    .filter((r) => r.fork !== true && str(r.name) && str(r.pushed_at) && str(r.html_url))
+    .filter((r) => r.fork !== true && str(r.name) && str(r.pushed_at) && str(r.html_url) && !isHidden(r.name as string))
     .map((r) => ({
       name: r.name as string,
       description: str(r.description),
@@ -87,7 +92,7 @@ export function extractLastPush(events: unknown): LastPush | null {
   if (!Array.isArray(events)) return null;
   const pushes = events
     .filter(isRecord)
-    .filter((e) => e.type === 'PushEvent' && isRecord(e.repo) && str(e.repo.name) && isRecord(e.payload) && str(e.created_at))
+    .filter((e) => e.type === 'PushEvent' && isRecord(e.repo) && str(e.repo.name) && !isHidden(e.repo.name as string) && isRecord(e.payload) && str(e.created_at))
     .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
 
   for (const event of pushes) {
@@ -118,6 +123,15 @@ function brandSafe(data: GithubTelemetry): GithubTelemetry {
     ...data,
     repos: data.repos.map((r) => ({ ...r, description: brandSafeOrNull(r.description) })),
     lastCommit: data.lastCommit && { ...data.lastCommit, message: brandSafeOrNull(data.lastCommit.message) },
+  };
+}
+
+/** Saca de un snapshot los repos ocultos. Si su último commit es de un repo oculto, queda en null. */
+export function hideFromSnapshot(data: GithubTelemetry): GithubTelemetry {
+  return {
+    ...data,
+    repos: data.repos.filter((r) => !isHidden(r.name)),
+    lastCommit: data.lastCommit && !isHidden(data.lastCommit.repo) ? data.lastCommit : null,
   };
 }
 
@@ -176,6 +190,6 @@ export async function getGithubTelemetry({
       lastCommit,
     });
   } catch {
-    return brandSafe(snapshot);
+    return brandSafe(hideFromSnapshot(snapshot));
   }
 }

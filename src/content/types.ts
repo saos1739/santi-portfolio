@@ -2,7 +2,6 @@ export type Locale = 'es' | 'en';
 
 export type ProjectId =
   | 'rodando'
-  | 'radar'
   | 'innova'
   | 'cimientos'
   | 'tc-la-plata'
@@ -12,7 +11,7 @@ export type ProjectId =
 
 export interface Project {
   id: ProjectId;
-  /** 1..6 en la grilla, 7..8 en "Más vueltas". */
+  /** 1..5 en la grilla, 6..7 en "Más vueltas". */
   position: number;
   tier: 'grid' | 'compact';
   kind: 'project' | 'experience';

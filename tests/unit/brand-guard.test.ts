@@ -16,7 +16,7 @@ describe('isBrandSafe', () => {
   });
 
   it('deja pasar texto común (y números que no son el 86)', () => {
-    for (const text of ['Radar de empleos con IA', 'Análisis de datos de carreras en La Plata', 'versión 1.86.0', 'P3 del 2026']) {
+    for (const text of ['App de rutas accesibles con IA', 'Análisis de datos de carreras en La Plata', 'versión 1.86.0', 'P3 del 2026']) {
       expect(isBrandSafe(text), text).toBe(true);
     }
   });

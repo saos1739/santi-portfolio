@@ -39,13 +39,6 @@
         "did": "All the authentication across the three parts: the sign-up, login, logout and profile API (Express 5 and TypeScript, input validated with Zod, passwords hashed with scrypt and session tokens stored only as SHA-256 hashes); the welcome, sign-up, login and guest screens in React Native, with the session in expo-secure-store; and the portal's login and sign-up in Next.js with Server Actions and a session cookie.",
         "result": "22 unit and integration tests with Vitest and Supertest, and the module documented."
       },
-      "radar": {
-        "title": "Job Radar",
-        "context": "Personal project",
-        "problem": "Searching junior IT job posts by hand takes hours, and many don't fit my profile.",
-        "did": "I built all of it in Python and Flask: it finds job posts, scores them against my profile with testable rules, analyzes them with Gemini and sends me a daily summary by email and WhatsApp.",
-        "result": "I use it every day. It runs on its own in GitHub Actions, with tests in CI and a demo mode that works without API keys."
-      },
       "innova": {
         "title": "Innova Lab (Buenos Aires City Government)",
         "context": "Frontend Developer (React Native) at the city's Future Skills Agency: 13 weeks with real projects and mentors",

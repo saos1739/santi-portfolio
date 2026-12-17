@@ -29,7 +29,7 @@ Task 3: complete (commits 783539f..381e67b, tests: npm test → exit 0 —    Du
 Task 4: Ruling: TechDef gains `site?: boolean` and `label: string | Record<Locale,string>`; TechUsage gains `site` — spec lists Tailwind/Vercel "(este sitio)" which have no project/cert, and some labels need translation — cost: none.
 Task 4: Ruling: Python split in two TechDefs: `python` (backend) and `python-data` (data), since spec lists it in both groups — cost: none.
 Task 4: Ruling: MySQL attributed to the Codo a Codo JS/Node cert (CV lists MySQL; no repo uses it) — FLAG for Santiago's review — cost if wrong: one wrong source chip.
-Task 4: Ruling: stacks verified against repos (radar: Flask+SQLite+Actions; rodando mobile: React Navigation; retail: numpy/seaborn/colab; tc: pandas/matplotlib). Innova stack = React Native only (no repo) — cost: none.
+Task 4: Ruling: stacks verified against repos (rodando mobile: React Navigation; retail: numpy/seaborn/colab; tc: pandas/matplotlib). Innova stack = React Native only (no repo) — cost: none.
 Task 4: Ruling: TC project card title "La final de La Plata, en datos" (no category/driver names on the card, spec §6.4 note) — cost: none.
 Task 4: Ruling: Temporadas ordered most-recent-first (recruiter-first reading); GCP oct–nov as one milestone — cost: reversed order vs spec listing.
 Task 4: Ruling: year-only cert dates sort after dated months of the same year; stable for ties — cost: none.
@@ -79,7 +79,7 @@ Task 11: Ruling: added manifest.ts (512 icon), viewport themeColor, robots disal
 Task 11: complete (commits d922470..dde5e99, tests: npx playwright test tests/e2e/seo.spec.ts → exit 0 —   3 passed (4.0s) (log: task-11-tests.log))
 Task 13: Round 1 critique by a Sonnet subagent (design-critique framework) + Gemini (recruiter lens); they agreed on: hero text covered by the track, Telemetría dead space, Temporadas duplicating Certificados, unreadable cert thumbnails. Sonnet subagent implemented Telemetría/Temporadas (TDD, 6 new tests); I did the rest.
 Task 13: Ruling: cert thumbnails removed from the list; each row gets a right-hand action column (Ver certificado / Verificar en Credly, 44 px tall). The image is still in the modal — cost: less visual flash in the list.
-Task 13: Ruling: Innova Lab (work experience, GCBA agency) moved to P1 with a solid red "Experiencia laboral" badge; Rodando P2, Radar P3 (Gemini's recruiter point: real work first) — cost: P1 card has fewer chips and no repo link.
+Task 13: Ruling: Innova Lab (work experience, GCBA agency) moved to P1 with a solid red "Experiencia laboral" badge; Rodando P2 (Gemini's recruiter point: real work first) — cost: P1 card has fewer chips and no repo link.
 Task 13: Ruling: Temporadas shows milestones/work/projects + Codo a Codo bootcamps; other courses collapse into one "N cursos y certificados" link per year to #certificados — cost: none (detail lives in Certificados).
 Task 13: Ruling: Ficha drops "Número" (the photo badge and hero already show the 3) and puts Rol/Busca/Disponibilidad first — cost: none.
 Task 13: Ruling: found that the 3D chunk mounting during the start lights could push the sequence past 2 s on a loaded CPU (hero e2e flaked 4/50 under parallel load). 3D now mounts only after lights-out (or on load if lights don't play). Unit test RED→GREEN; lights e2e 10/10 under parallel load — cost: 3D appears ~1.6 s later on first visit only.

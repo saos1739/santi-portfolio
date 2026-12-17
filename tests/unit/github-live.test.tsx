@@ -25,11 +25,11 @@ describe('GithubLive', () => {
     await renderPanel({
       fetchedAt: '2026-12-01T00:00:00Z',
       source: 'live',
-      repos: [{ name: 'radar', description: null, language: null, pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/radar' }],
+      repos: [{ name: 'rodando', description: null, language: null, pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/rodando' }],
       languages: [],
       lastCommit: null,
     });
-    expect(screen.getByRole('link', { name: 'radar' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'rodando' })).toBeInTheDocument();
     expect(screen.getByText(/noLanguage/)).toBeInTheDocument();
     expect(screen.getByText('noCommit')).toBeInTheDocument();
   });

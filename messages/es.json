@@ -39,13 +39,6 @@
         "did": "Toda la autenticación en las tres partes: la API de registro, login, logout y perfil (Express 5 y TypeScript, datos validados con Zod, contraseñas con scrypt y tokens de sesión guardados solo como hash SHA-256); las pantallas de bienvenida, registro, login y modo invitado en React Native, con la sesión en expo-secure-store; y el login y registro del portal en Next.js con Server Actions y cookie de sesión.",
         "result": "22 tests unitarios y de integración con Vitest y Supertest, y el módulo documentado."
       },
-      "radar": {
-        "title": "Radar de Empleo",
-        "context": "Proyecto personal",
-        "problem": "Buscar ofertas IT junior a mano lleva horas, y muchas no encajan con mi perfil.",
-        "did": "Lo hice entero en Python y Flask: busca ofertas, las puntúa contra mi perfil con reglas testeables, las analiza con Gemini y me manda un resumen diario por mail y WhatsApp.",
-        "result": "Lo uso a diario. Corre solo en GitHub Actions, con tests en CI y un modo demo que funciona sin claves."
-      },
       "innova": {
         "title": "Innova Lab (GCBA)",
         "context": "Frontend Developer (React Native) en la Agencia de Habilidades para el Futuro: 13 semanas con proyectos reales y mentores",

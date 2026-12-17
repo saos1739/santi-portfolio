@@ -64,7 +64,7 @@ public/cv/{cv-es,cv-en}.pdf, public/certificados/*.webp, public/images/{santi.jp
 ```ts
 // src/content/types.ts
 export type Locale = 'es' | 'en';
-export type ProjectId = 'rodando' | 'radar' | 'innova' | 'cimientos' | 'tc-la-plata' | 'retail' | 'flask-api' | 'chat-sockets';
+export type ProjectId = 'rodando' | 'innova' | 'cimientos' | 'tc-la-plata' | 'retail' | 'flask-api' | 'chat-sockets';
 export interface Project {
   id: ProjectId; position: number;              // 1..6 grilla, 7..8 "más vueltas"
   tier: 'grid' | 'compact'; kind: 'project' | 'experience';

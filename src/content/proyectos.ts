@@ -29,17 +29,8 @@ export const PROJECTS: Project[] = [
     links: { repo: 'https://github.com/BLP-Technologies/rodando-x-mza' },
   },
   {
-    id: 'radar',
-    position: 3,
-    tier: 'grid',
-    kind: 'project',
-    period: '2026',
-    stack: ['python', 'flask', 'sqlite', 'github-actions'],
-    links: { repo: 'https://github.com/saos1739/radar', demoKind: 'local' },
-  },
-  {
     id: 'cimientos',
-    position: 4,
+    position: 3,
     tier: 'grid',
     kind: 'project',
     period: '2026-04/2026-05',
@@ -48,7 +39,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'tc-la-plata',
-    position: 5,
+    position: 4,
     tier: 'grid',
     kind: 'project',
     period: '2026-12',
@@ -61,7 +52,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'retail',
-    position: 6,
+    position: 5,
     tier: 'grid',
     kind: 'project',
     period: '2025-12',
@@ -70,7 +61,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'flask-api',
-    position: 7,
+    position: 6,
     tier: 'compact',
     kind: 'project',
     period: '2026-10',
@@ -83,7 +74,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'chat-sockets',
-    position: 8,
+    position: 7,
     tier: 'compact',
     kind: 'project',
     period: '2026',

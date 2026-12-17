@@ -53,7 +53,6 @@ export const TECHS: TechDef[] = [
   { id: 'terraform', label: 'Terraform', group: 'cloud' },
   { id: 'gke', label: 'GKE', group: 'cloud' },
   { id: 'aws', label: 'AWS', group: 'cloud' },
-  { id: 'github-actions', label: 'GitHub Actions', group: 'cloud' },
   { id: 'vercel', label: 'Vercel', group: 'cloud', site: true },
   { id: 'n8n', label: 'n8n', group: 'cloud' },
   { id: 'mcp-agents', label: { es: 'Agentes de IA con MCP', en: 'AI agents with MCP' }, group: 'cloud' },

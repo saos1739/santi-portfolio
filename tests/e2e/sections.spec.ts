@@ -11,9 +11,10 @@ test.describe('secciones', () => {
     await expect(page.locator('#p1')).toBeInViewport();
   });
 
-  test('la parrilla tiene 6 proyectos y 2 filas de "Más vueltas"', async ({ page }) => {
+  test('la parrilla tiene 5 proyectos y 2 filas de "Más vueltas"', async ({ page }) => {
     await page.goto('/es');
-    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) await expect(page.locator(`#p${n}`)).toHaveCount(1);
+    for (const n of [1, 2, 3, 4, 5, 6, 7]) await expect(page.locator(`#p${n}`)).toHaveCount(1);
+    await expect(page.locator('#p8')).toHaveCount(0);
   });
 
   test('copiar el email avisa "Copiado"', async ({ page, context, browserName }) => {

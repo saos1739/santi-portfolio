@@ -182,7 +182,7 @@ Layout de ficha técnica (tabla de especificaciones), no párrafo largo:
   - **Mobile:** React Native, Expo, React Navigation, expo-secure-store.
   - **Backend:** Node.js, Express, Python, Flask, APIs REST, Zod, PostgreSQL (+PostGIS), MongoDB/Mongoose, MySQL, SQLite, Kysely, sockets, Vitest, Supertest, Pug.
   - **Data:** Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter, Google Colab, EDA, SQL.
-  - **Cloud:** Google Cloud, Terraform, GKE, AWS, GitHub Actions, Vercel, Salesforce, n8n, agentes de IA con MCP.
+  - **Cloud:** Google Cloud, Terraform, GKE, AWS, Vercel, Salesforce, n8n, agentes de IA con MCP.
 - Visual: cada grupo como un "canal" de telemetría (encabezado mono, filas con nombre + chips). Nada de barras de nivel.
 
 ### 6.4 Parrilla de largada (Proyectos)
@@ -193,7 +193,6 @@ Layout de ficha técnica (tabla de especificaciones), no párrafo largo:
 | Pos. | Proyecto | Contexto | Qué hice yo | Resultado (solo hechos) | Links |
 |---|---|---|---|---|---|
 | P1 | **Rodando X MZA** — rutas accesibles para personas en silla de ruedas en Mendoza | IFTS N.º 29 · equipo BLP Technologies · oct.–nov. 2026 | Toda la autenticación en las tres partes: API (Express 5 + TS, Zod, scrypt, tokens como hash SHA-256), pantallas de bienvenida/registro/login/modo invitado en React Native (expo-secure-store), login/registro del portal Next.js (Server Actions + cookie) | 22 tests unitarios y de integración (Vitest + Supertest); módulo documentado | [repo](https://github.com/BLP-Technologies/rodando-x-mza) |
-| P2 | **Radar de Empleo** — rastrea ofertas IT junior y las puntúa contra mi perfil | Personal · 2026 | Todo: Python/Flask, reglas de puntaje testeables, análisis con Gemini, resumen diario por mail y WhatsApp | Lo uso a diario; corre solo en GitHub Actions; tests en CI; modo demo sin claves | [repo](https://github.com/saos1739/radar) (demo local) |
 | P3 | **Innova Lab (GCBA)** — app educativa de matemáticas | Experiencia · Agencia de Habilidades para el Futuro · equipo Modus · may.–ago. 2026 (13 semanas) | Frontend Developer: varias pantallas en React Native, entre ellas el login; trabajo diario con UX/UI, Backend, Data Analytics y QA | Producto presentado en el Demo Day (ago. 2026) | sin repo público |
 | P4 | **Cimientos Sustentables** — API de gestión de obras de una constructora | Proyecto final de Back End, IFTS N.º 29 · equipo de 4 · abr.–may. 2026 | Módulo de obras completo (modelo, rutas, controlador, servicio, validaciones); migración de JSON a MongoDB/Mongoose; vistas Pug; documentación de endpoints | Módulo entregado y documentado | [repo](https://github.com/Lean-R/cimientos-sustentables-api) |
 | P5 | **Final del TC en La Plata** — ¿dónde se definió la carrera y cuánto costó en el campeonato? | Análisis de datos · dic. 2026 | Análisis con los datos oficiales de cronometraje en Jupyter/Pandas; 8 gráficos | Identifica la vuelta en que se separaron los punteros y el impacto en puntos | [repo](https://github.com/saos1739/tc-la-plata-2026) · [Colab](https://colab.research.google.com/github/saos1739/tc-la-plata-2026/blob/main/analisis_final_tc_la_plata.ipynb) |

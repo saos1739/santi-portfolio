@@ -3,13 +3,6 @@
   "source": "snapshot",
   "repos": [
     {
-      "name": "radar",
-      "description": null,
-      "language": "Python",
-      "pushedAt": "2026-12-12T14:23:28Z",
-      "url": "https://github.com/saos1739/radar"
-    },
-    {
       "name": "tc-la-plata-2026",
       "description": "Análisis de la final del Turismo Carretera en La Plata (6/12/2026) con cronometraje oficial de la ACTC: Fritzler vs. Canapino",
       "language": "Jupyter Notebook",
@@ -71,10 +64,5 @@
       "percent": 1
     }
   ],
-  "lastCommit": {
-    "repo": "saos1739/radar",
-    "message": "docs: perfil Soporte en README, spec (Fase 10), changelog, CLAUDE.md y capturas",
-    "date": "2026-12-12T14:23:28Z",
-    "url": "https://github.com/saos1739/radar/commit/992b92d7fd730d1cba11224f0737b32652ba0f28"
-  }
+  "lastCommit": null
 }
