@@ -238,10 +238,10 @@ Usuario fijo `saos1739`; endpoints `/users/saos1739/repos?per_page=100&sort=push
 
 ### Task 12: CV en inglés
 
-**Files:** Create `cv/cv-en.html`, `scripts/build-cv-en.mjs`; Modify `public/cv/cv-en.pdf`, `package.json` (`cv:en`).
+**Files:** Create `cv/cv-en.html`, `scripts/build-cv.mjs`; Modify `public/cv/cv-en.pdf`, `package.json` (`cv:en`).
 
 - [ ] **Step 1:** Traducir el CV (2 páginas) al inglés con el mismo orden, secciones y datos; recrear el diseño (encabezado oscuro, títulos con cuadrado, chips de skills, fechas en pastilla) en `cv/cv-en.html` con CSS de impresión A4. Sin hechos nuevos.
-- [ ] **Step 2:** `build-cv-en.mjs` (Playwright `page.pdf({ format: 'A4', printBackground: true })`) → `public/cv/cv-en.pdf`. Verificar: 2 páginas, links clicables (Credly, repos, LinkedIn), texto extraíble.
+- [ ] **Step 2:** `build-cv.mjs` (Playwright `page.pdf({ format: 'A4', printBackground: true })`) → `public/cv/cv-en.pdf`. Verificar: 2 páginas, links clicables (Credly, repos, LinkedIn), texto extraíble.
 - [ ] **Step 3:** Commit `feat(cv): versión en inglés del CV (pendiente de revisión de Santiago)`.
 
 ### Task 13: Iteración visual (mínimo 2 rondas por sección)

@@ -26,7 +26,7 @@ npm run dev          # http://localhost:3000
 | `npm run lighthouse` | Lighthouse de `/es` y `/en`, mobile y desktop, contra `npm run start` en el puerto 3100 (guarda JSON en `.lighthouse/`) |
 | `npm run snapshot:github` | Actualiza `src/content/github-snapshot.json`, el respaldo del panel de GitHub |
 | `npm run snapshot:car` | Regenera `public/images/auto-3-negro.webp` desde el modelo 3D |
-| `npm run cv:en` | Regenera `public/cv/cv-en.pdf` desde `cv/cv-en.html` |
+| `npm run cv` | Regenera `public/cv/cv-es.pdf` y `public/cv/cv-en.pdf` desde `cv/cv-es.html` y `cv/cv-en.html` |
 
 Para que el canonical y el sitemap usen tu URL local al medir con Lighthouse: `NEXT_PUBLIC_SITE_URL=http://localhost:3100 npm run build`.
 
