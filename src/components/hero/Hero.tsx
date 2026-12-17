@@ -9,7 +9,7 @@ export async function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section id="inicio" aria-labelledby="inicio-title" className="relative overflow-hidden border-b border-asphalt">
-      <div className="wrap grid gap-10 pb-16 pt-8 md:pt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-4 lg:pb-20">
+      <div className="wrap grid gap-10 pb-16 pt-8 md:pt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14 lg:pb-20">
         <div className="relative z-10">
           <StartLights skipLabel={t('skip')} />
           <h1
@@ -21,7 +21,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           </h1>
           <p className="mt-6 font-display text-3xl font-bold uppercase text-red md:text-4xl">{t('role')}</p>
           <p className="mt-4 max-w-xl text-lg text-grey">{t('summary')}</p>
-          <p className="mt-4 max-w-xl text-sm text-grey">{t('credentials')}</p>
+          <p className="mt-4 max-w-xl text-sm text-bone/80">{t('credentials')}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#proyectos"

@@ -78,8 +78,8 @@
         "did": "A client-server chat with Python sockets, with messages stored in SQLite."
       }
     },
-    "title": "Starting grid",
-    "intro": "Six projects in grid order: the problem each one solved, what I did and what came out of it.",
+    "title": "Projects",
+    "intro": "Seven projects in grid order: the problem each one solved, what I did and what came out of it.",
     "labels": {
       "problem": "The problem",
       "did": "What I did",
@@ -104,7 +104,7 @@
       "automation": "Automation",
       "crm": "CRM"
     },
-    "title": "Trophy cabinet",
+    "title": "Certificates",
     "intro": "Courses and certifications, newest first. The Google Cloud and AWS ones can be verified on Credly.",
     "filterLabel": "Filter by area",
     "all": "All",
@@ -120,7 +120,9 @@
     "date": "Date",
     "duration": "Duration",
     "imageAlt": "{title} certificate, issued by {issuer}. The ID number is covered.",
-    "viewLabel": "View certificate: {title}"
+    "viewLabel": "View certificate: {title}",
+    "showAll": "See all ({count})",
+    "showLess": "See less"
   },
   "education": {
     "milestones": {
@@ -128,12 +130,12 @@
       "gcp": "Google Cloud: Computing Foundations, 6 skill badges and the Engineering Certificate",
       "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
     },
-    "title": "Seasons",
+    "title": "Education & Experience",
     "intro": "Studies, work and projects, from the most recent to the first. The detail of each course is in Certificates.",
     "certsSummary": "{count, plural, one {# course and certificate} other {# courses and certificates}}"
   },
   "about": {
-    "title": "Driver profile",
+    "title": "About",
     "bio": "I graduated as a Higher Technician in Software Development from IFTS No. 29 in November 2026. I spent 13 weeks at Innova Lab (Buenos Aires City Government) building React Native screens for a learning app, and on Rodando X MZA, a team project at IFTS, I owned all the authentication: the API, the app and the web portal.",
     "photoAlt": "Black and white photo of Santiago Rojas",
     "fields": {
@@ -156,7 +158,7 @@
     }
   },
   "stack": {
-    "title": "Telemetry",
+    "title": "Stack",
     "intro": "No percentages: each technology shows where I used it. P1 is the first project on the grid; tap the position to jump to its card.",
     "groups": {
       "frontend": "Frontend",
@@ -170,7 +172,7 @@
     "course": "{issuer} course, {year}"
   },
   "github": {
-    "title": "Live telemetry",
+    "title": "GitHub",
     "intro": "What I'm working on right now, read from my GitHub. Updated every hour.",
     "repos": "Recently active repositories",
     "languages": "Languages, by bytes of code in the 10 most recent repositories",
@@ -185,7 +187,7 @@
     "profile": "See profile on GitHub"
   },
   "contact": {
-    "title": "Pit lane",
+    "title": "Contact",
     "intro": "Looking for a junior full stack developer? Write to me and I'll get back to you.",
     "emailLabel": "Email",
     "mail": "Send an email",

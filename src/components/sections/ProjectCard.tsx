@@ -8,7 +8,7 @@ import { EXTERNAL } from './ext';
 const linkClass =
   'inline-flex min-h-11 items-center gap-2 border border-asphalt-2 px-4 font-medium transition-colors hover:border-bone';
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const t = useTranslations('projects');
   const locale = useLocale() as Locale;
   const item = (field: string) => t(`items.${project.id}.${field}`);
@@ -33,9 +33,9 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
         </div>
       </div>
-      <div className="mt-5 space-y-5 px-1 sm:px-5">
-        <p className="text-grey">{item('context')}</p>
-        <dl className="space-y-4">
+      <div className={`mt-5 px-1 sm:px-5 ${featured ? 'space-y-5 md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-5 md:space-y-0' : 'space-y-5'}`}>
+        <p className={`text-grey ${featured ? 'md:col-start-1' : ''}`}>{item('context')}</p>
+        <dl className={`space-y-4 ${featured ? 'md:col-start-2 md:row-span-2 md:row-start-1' : ''}`}>
           {(['problem', 'did', 'result'] as const).map((field) => (
             <div key={field}>
               <dt className="font-mono text-sm text-red-text">{t(`labels.${field}`)}</dt>
@@ -55,7 +55,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </dd>
           </div>
         </dl>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={`flex flex-wrap items-center gap-2 ${featured ? 'md:col-start-1 md:self-start' : ''}`}>
           {repo ? (
             <a href={repo} {...EXTERNAL} className={linkClass}>
               {t('repo')}

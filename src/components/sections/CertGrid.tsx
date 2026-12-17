@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { CertArea, Certificate, Locale } from '@/content/types';
 import { availableAreas, filterCertificates } from '@/lib/cert-filter';
 import { formatPeriod } from '@/lib/format';
@@ -12,14 +12,20 @@ import { EXTERNAL } from './ext';
 const ACTION =
   'inline-flex min-h-11 items-center justify-center border border-asphalt-2 px-4 text-sm font-medium transition-colors hover:border-bone focus-visible:border-bone';
 
+const INITIAL = 6;
+
 export function CertGrid({ certificates }: { certificates: Certificate[] }) {
   const t = useTranslations('certs');
   const locale = useLocale() as Locale;
   const [area, setArea] = useState<CertArea | 'all'>('all');
   const [open, setOpen] = useState<Certificate | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const listId = useId();
 
-  const visible = filterCertificates(certificates, area);
+  const filtered = filterCertificates(certificates, area);
+  const collapsible = area === 'all' && filtered.length > INITIAL;
+  const visible = collapsible && !expanded ? filtered.slice(0, INITIAL) : filtered;
   const options: (CertArea | 'all')[] = ['all', ...availableAreas(certificates)];
 
   const close = () => {
@@ -44,11 +50,11 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
           ))}
         </div>
         <p role="status" className="font-mono text-sm text-grey">
-          {t('count', { count: visible.length })}
+          {t('count', { count: filtered.length })}
         </p>
       </div>
 
-      <ul aria-label={t('listLabel')} className="mt-6 divide-y divide-asphalt border-y border-asphalt">
+      <ul id={listId} aria-label={t('listLabel')} className="mt-6 divide-y divide-asphalt border-y border-asphalt">
         {visible.map((cert) => {
           const title = certTitle(cert, locale);
           const viewable = Boolean(cert.image || cert.file);
@@ -105,6 +111,18 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
           );
         })}
       </ul>
+
+      {collapsible && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((value) => !value)}
+          className={`${ACTION} mt-6`}
+        >
+          {expanded ? t('showLess') : t('showAll', { count: filtered.length })}
+        </button>
+      )}
 
       <CertModal cert={open} onClose={close} />
     </>

@@ -34,7 +34,7 @@ Para que el canonical y el sitemap usen tu URL local al medir con Lighthouse: `N
 | Variable | Obligatoria | Para qué |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Solo con dominio propio | URL pública: canonical, hreflang, sitemap, robots y Open Graph. Sin ella, en Vercel se usa el dominio de producción que Vercel le asigna al proyecto (`VERCEL_PROJECT_PRODUCTION_URL`), y fuera de Vercel `https://santi-portfolio.vercel.app`. |
-| `GITHUB_TOKEN` | No | Token de GitHub de solo lectura para el panel "Telemetría en vivo" (sube el límite de la API). Sin token también funciona; si la API falla, se muestra el último snapshot. Nunca lo subas al repo. |
+| `GITHUB_TOKEN` | No | Token de GitHub de solo lectura para la sección GitHub (sube el límite de la API). Sin token también funciona; si la API falla, se muestra el último snapshot. Nunca lo subas al repo. |
 
 ## Contenido
 

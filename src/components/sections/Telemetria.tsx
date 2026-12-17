@@ -42,7 +42,7 @@ export function Telemetria() {
                         key={project.id}
                         href={`#p${project.position}`}
                         aria-label={t('goTo', { position: `P${project.position}`, title: tp(`items.${project.id}.title`) })}
-                        className="inline-flex min-h-7 min-w-9 items-center justify-center bg-red px-1.5 font-medium text-white hover:bg-[#c00500]"
+                        className="inline-flex min-h-7 min-w-9 items-center justify-center border border-asphalt-2 px-1.5 text-grey transition-colors hover:border-red hover:text-bone focus-visible:border-red focus-visible:text-bone"
                       >
                         P{project.position}
                       </a>

@@ -6,6 +6,7 @@ import { EXTERNAL } from './ext';
 
 export function Boxes() {
   const t = useTranslations('contact');
+  const [user, domain] = perfil.email.split('@');
   const others = [
     { href: perfil.links.linkedin, label: 'LinkedIn', external: true },
     { href: perfil.links.github, label: 'GitHub', external: true },
@@ -16,22 +17,23 @@ export function Boxes() {
 
   return (
     <>
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
-        <div>
-          <p className="max-w-xl text-lg text-grey">{t('intro')}</p>
-          <p className="mt-6 font-mono text-sm text-grey">{t('emailLabel')}</p>
-          <a
-            href={`mailto:${perfil.email}`}
-            className="mt-1 inline-block font-display text-[clamp(1.5rem,6.8vw,4.25rem)] font-bold leading-none [overflow-wrap:anywhere] underline decoration-red decoration-2 underline-offset-[0.2em] hover:text-red-text"
-          >
-            {perfil.email}
+      <p className="max-w-xl text-lg text-grey">{t('intro')}</p>
+      <p className="mt-10 font-mono text-sm text-grey">{t('emailLabel')}</p>
+      {/* todo el ancho y en una línea; en pantallas muy chicas solo puede partirse antes de la @ */}
+      <a
+        href={`mailto:${perfil.email}`}
+        data-email
+        className="mt-2 inline-block max-w-full font-display text-[clamp(1.5rem,7vw,4.5rem)] font-bold leading-tight underline decoration-red decoration-2 underline-offset-[0.2em] hover:text-red-text"
+      >
+        {user}
+        <wbr />@{domain}
+      </a>
+      <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
+        <div className="flex flex-wrap items-start gap-3">
+          <a href={`mailto:${perfil.email}`} className="inline-flex h-12 items-center bg-red px-6 font-medium text-white hover:bg-[#c00500]">
+            {t('mail')}
           </a>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${perfil.email}`} className="inline-flex h-12 items-center bg-red px-6 font-medium text-white hover:bg-[#c00500]">
-              {t('mail')}
-            </a>
-            <CopyEmail email={perfil.email} label={t('copy')} copied={t('copied')} failed={t('copyFailed', { email: perfil.email })} />
-          </div>
+          <CopyEmail email={perfil.email} label={t('copy')} copied={t('copied')} failed={t('copyFailed', { email: perfil.email })} />
         </div>
         <div>
           <h3 className="font-mono text-sm font-normal text-grey">{t('elsewhere')}</h3>

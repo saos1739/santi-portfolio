@@ -116,7 +116,7 @@ type Options = {
   now?: () => Date;
 };
 
-/** Datos de GitHub para la sección "Telemetría en vivo". Nunca lanza: ante cualquier falla devuelve el snapshot. */
+/** Datos de GitHub para la sección GitHub. Nunca lanza: ante cualquier falla devuelve el snapshot. */
 /** Pasa los textos que vienen de GitHub por la regla de marca del sitio. */
 function brandSafe(data: GithubTelemetry): GithubTelemetry {
   return {

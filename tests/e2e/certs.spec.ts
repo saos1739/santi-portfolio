@@ -5,7 +5,20 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/es#certificados');
 });
 
+const showAll = (page: import('@playwright/test').Page) => page.getByRole('button', { name: /^Ver todos \(\d+\)$/ }).click();
+
+test('por defecto se ven 6 certificados y "Ver todos" despliega el resto', async ({ page }) => {
+  const list = page.getByRole('list', { name: 'Certificados' });
+  await expect(list.getByRole('heading', { level: 3 })).toHaveCount(6);
+  const button = page.getByRole('button', { name: /^Ver todos \(14\)$/ });
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  await expect(list.getByRole('heading', { level: 3 })).toHaveCount(14);
+  await expect(page.getByRole('button', { name: 'Ver menos' })).toBeFocused();
+});
+
 test('el visor abre con Enter, Esc lo cierra y el foco vuelve al botón', async ({ page }) => {
+  await showAll(page);
   const trigger = page.getByRole('button', { name: 'Ver certificado: Business Intelligence' });
   await trigger.focus();
   await page.keyboard.press('Enter');
@@ -24,6 +37,7 @@ test('el visor abre con Enter, Esc lo cierra y el foco vuelve al botón', async 
 });
 
 test('el botón Cerrar también cierra y devuelve el foco', async ({ page }) => {
+  await showAll(page);
   const trigger = page.getByRole('button', { name: 'Ver certificado: Desarrollo Web', exact: true });
   await trigger.click();
   await page.getByRole('dialog').getByRole('button', { name: 'Cerrar' }).click();
