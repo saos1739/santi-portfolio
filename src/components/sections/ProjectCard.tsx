@@ -26,10 +26,10 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 id={`${anchor}-title`} className="text-3xl font-extrabold uppercase sm:text-4xl">
             {item('title')}
           </h3>
-          <p className="mt-2 font-mono text-sm text-grey">
-            {project.kind === 'experience' && <span className="mr-2 bg-red px-1.5 py-0.5 text-white">{t('experience')}</span>}
-            {formatPeriod(project.period, locale)}
-            {project.team && <> / {t('team', { team: project.team })}</>}
+          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm text-grey">
+            {project.kind === 'experience' && <span className="bg-red px-1.5 py-0.5 text-white">{t('experience')}</span>}
+            <span className="whitespace-nowrap">{formatPeriod(project.period, locale)}</span>
+            {project.team && <span className="whitespace-nowrap">{t('team', { team: project.team })}</span>}
           </p>
         </div>
       </div>
