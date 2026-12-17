@@ -99,6 +99,9 @@ El visor igual acepta entradas con `file` PDF (sin datos sensibles): en desktop 
 - Descartado: generar los CV desde el contenido del sitio (el usuario prefirió su CV).
 
 ### 4.4 Número 3 — elegida: variante A · Piano **[usuario]**
+
+> **Cambio del 2026-12-17 [usuario, vía otra sesión]:** el número 3 pasa a ser un 3 angular de **doble contorno** (relleno rojo `#E10600` y, detrás, el mismo 3 un poco más grande y corrido arriba a la izquierda, solo con contorno hueso `#F2EEE6`; itálica de 14°). Geometría única en `src/components/brand/number3-shape.ts`. Debajo de 48 px (favicon, logo del header) va solo el relleno rojo. La livery del auto pasa a **negro brillante** con franja roja diagonal de cintura, filete rojo en el techo, bloque rojo bajo en la puerta, piano en el zócalo y en las placas del alerón, llantas negras con aro rojo y contraluz cálida; frente genérico, sin textos ni sponsors. Donde este documento dice "variante A · Piano" o "carrocería roja", rige este cambio.
+
 Las tres variantes (A Piano, B Trazado, C Ápice) se mostraron; A es la única legible a 16 px.
 
 ### 4.5 Datos de GitHub — una sola forma sensata

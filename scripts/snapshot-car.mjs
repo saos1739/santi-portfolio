@@ -1,4 +1,4 @@
-// Genera public/images/auto-3.webp: levanta /es/car-preview en dev y captura el canvas con fondo transparente.
+// Genera public/images/auto-3-negro.webp: levanta /es/car-preview en dev y captura el canvas con fondo transparente.
 // Uso: npm run snapshot:car
 import { spawn, execSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
@@ -6,7 +6,8 @@ import sharp from 'sharp';
 
 const PORT = 3200;
 const URL = `http://localhost:${PORT}/es/car-preview`;
-const OUT = 'public/images/auto-3.webp';
+// Si cambia el auto, cambiá también el nombre (y el src en CarStage): el optimizador de imágenes cachea por URL.
+const OUT = 'public/images/auto-3-negro.webp';
 
 const server = spawn('npx', ['next', 'dev', '-p', String(PORT)], { shell: true, stdio: 'ignore' });
 const stop = () => {

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
-import { createKerbTexture, createNumberTexture, createShadowTexture } from './livery';
+import { createKerbTexture, createRoofTexture, createShadowTexture, createSideTexture, SIDE_DECAL } from './livery';
 
 const WIDTH = 1.7;
 const BEVEL = 0.06;
@@ -58,20 +58,29 @@ export function TcCar() {
       windowShape([[-0.08, 0.95], [-0.08, 1.21], [0.29, 1.22], [0.88, 0.96]]),
     ].map((shape) => new THREE.ExtrudeGeometry(shape, { depth: glassDepth, bevelEnabled: false }).translate(0, 0, -glassDepth / 2));
 
-    // sin HDRI: un poco de emisivo evita que el rojo y el hueso caigan a bordó y gris
-    const paint = new THREE.MeshStandardMaterial({ color: '#e10600', roughness: 0.36, metalness: 0.08, emissive: '#4a0300', emissiveIntensity: 0.38, flatShading: true });
-    const carbon = new THREE.MeshStandardMaterial({ color: '#222227', roughness: 0.42, metalness: 0.15, flatShading: true });
-    const glassMat = new THREE.MeshStandardMaterial({ color: '#16161a', roughness: 0.12, metalness: 0.35, flatShading: true });
-    const tire = new THREE.MeshStandardMaterial({ color: '#1c1c20', roughness: 0.75, flatShading: true });
+    // negro brillante; un poco de emisivo en rojo y hueso para que no caigan a bordó y gris sin HDRI
+    const paint = new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.3, metalness: 0.25, flatShading: true });
+    const red = new THREE.MeshStandardMaterial({ color: '#e10600', roughness: 0.36, metalness: 0.08, emissive: '#4a0300', emissiveIntensity: 0.38, flatShading: true });
+    const carbon = new THREE.MeshStandardMaterial({ color: '#0b0b0c', roughness: 0.6, metalness: 0.1, flatShading: true });
+    const metal = new THREE.MeshStandardMaterial({ color: '#6a6a70', roughness: 0.35, metalness: 0.7, flatShading: true });
+    const glassMat = new THREE.MeshStandardMaterial({ color: '#1e1f24', roughness: 0.08, metalness: 0.5, flatShading: true });
+    const tire = new THREE.MeshStandardMaterial({ color: '#1a1a1d', roughness: 0.8, flatShading: true });
     const bone = new THREE.MeshStandardMaterial({ color: '#f2eee6', roughness: 0.6, emissive: '#f2eee6', emissiveIntensity: 0.25 });
-    const number = new THREE.MeshStandardMaterial({ map: createNumberTexture(), roughness: 0.65, emissive: '#ffffff', emissiveMap: null, emissiveIntensity: 0 });
-    number.emissiveMap = number.map;
-    number.emissiveIntensity = 0.22;
+    const profile = bodyShape().getPoints(10).map((v) => [v.x, v.y] as const);
+    const decal = (map: THREE.Texture) => {
+      const material = new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.34, metalness: 0.1, emissive: '#ffffff', emissiveIntensity: 0.16, polygonOffset: true, polygonOffsetFactor: -2 });
+      material.emissiveMap = map;
+      return material;
+    };
+    const sideRight = decal(createSideTexture(profile));
+    const sideLeft = decal(createSideTexture(profile, true));
+    const roof = decal(createRoofTexture());
     const halo = new THREE.MeshBasicMaterial({ map: createShadowTexture('rgba(42,42,46,0.38)'), transparent: true, depthWrite: false });
-    const kerb = new THREE.MeshStandardMaterial({ map: createKerbTexture(10), roughness: 0.55 });
+    const kerb = new THREE.MeshStandardMaterial({ map: createKerbTexture(3), roughness: 0.55, emissive: '#ffffff', emissiveIntensity: 0.12 });
+    kerb.emissiveMap = kerb.map;
     const shadow = new THREE.MeshBasicMaterial({ map: createShadowTexture(), transparent: true, depthWrite: false });
 
-    return { body, glass, paint, carbon, glassMat, tire, bone, number, kerb, shadow, halo };
+    return { body, glass, paint, red, carbon, metal, glassMat, tire, bone, sideRight, sideLeft, roof, kerb, shadow, halo };
   }, []);
 
   useEffect(
@@ -86,92 +95,89 @@ export function TcCar() {
     [parts],
   );
 
-  const { body, glass, paint, carbon, glassMat, tire, bone, number, kerb, shadow, halo } = parts;
+  const { body, glass, paint, red, carbon, metal, glassMat, tire, bone, sideRight, sideLeft, roof, kerb, shadow, halo } = parts;
+
+  const decalWidth = SIDE_DECAL.x1 - SIDE_DECAL.x0;
+  const decalHeight = SIDE_DECAL.y1 - SIDE_DECAL.y0;
+  const decalCenter: [number, number] = [(SIDE_DECAL.x0 + SIDE_DECAL.x1) / 2, (SIDE_DECAL.y0 + SIDE_DECAL.y1) / 2];
 
   return (
     <group>
-      {/* carrocería roja; negro en techo, zócalos, toma del capó y splitter */}
+      {/* carrocería negra brillante con la livery roja pintada en los laterales y el techo */}
       <mesh geometry={body} material={paint} />
-      <mesh position={[-0.12, 1.335, 0]} rotation={[0, 0, 0.022]} material={carbon}>
-        <boxGeometry args={[0.92, 0.02, SIDE * 2 - 0.16]} />
-      </mesh>
       {[1, -1].map((side) => (
-        <mesh key={side} position={[0.05, 0.25, side * (SIDE - 0.02)]} material={carbon}>
-          <boxGeometry args={[1.96, 0.1, 0.06]} />
+        <mesh
+          key={side}
+          position={[decalCenter[0], decalCenter[1], side * (SIDE + 0.003)]}
+          rotation={[0, side === 1 ? 0 : Math.PI, 0]}
+          material={side === 1 ? sideRight : sideLeft}
+        >
+          <planeGeometry args={[decalWidth, decalHeight]} />
         </mesh>
       ))}
-      {/* toma de aire en el capó */}
+      <mesh position={[-0.12, 1.352, 0]} rotation={[-Math.PI / 2, 0, 0.022]} material={roof}>
+        <planeGeometry args={[1.0, SIDE * 2 - 0.2]} />
+      </mesh>
+      {/* toma de aire del capó, negro mate */}
       <mesh position={[1.62, 0.86, 0]} rotation={[0, 0, -0.14]} material={carbon}>
         <boxGeometry args={[0.7, 0.08, 0.62]} />
-      </mesh>
-      <mesh position={[1.96, 0.82, 0]} rotation={[0, 0, -0.14]} material={bone}>
-        <boxGeometry args={[0.03, 0.08, 0.62]} />
       </mesh>
       {glass.map((geometry, i) => (
         <mesh key={i} geometry={geometry} material={glassMat} />
       ))}
 
-      {/* el 3 en las dos puertas y en el techo */}
-      {[1, -1].map((side) => (
-        <mesh key={side} position={[0.12, 0.6, side * (SIDE + 0.004)]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} material={number}>
-          <planeGeometry args={[0.58, 0.58]} />
-        </mesh>
-      ))}
-      <mesh position={[-0.12, 1.352, 0]} rotation={[-Math.PI / 2, 0.022, 0]} material={number}>
-        <planeGeometry args={[0.5, 0.5]} />
-      </mesh>
-
-      {/* zócalos con tira de piano */}
-      {[1, -1].map((side) => (
-        <mesh key={side} position={[0.05, 0.3, side * (SIDE + 0.004)]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} material={kerb}>
-          <planeGeometry args={[1.86, 0.1]} />
-        </mesh>
-      ))}
-
-      {/* ruedas: cubierta negra, llanta roja */}
+      {/* ruedas: cubierta y llanta negras, aro rojo fino */}
       {WHEELS.flatMap(([x, y]) =>
         [1, -1].map((side) => (
           <group key={`${x}${side}`} position={[x, y, side * 0.76]} rotation={[Math.PI / 2, 0, 0]}>
             <mesh material={tire}>
               <cylinderGeometry args={[0.36, 0.36, 0.3, 12]} />
             </mesh>
-            <mesh material={paint}>
-              <cylinderGeometry args={[0.2, 0.2, 0.32, 8]} />
+            <mesh material={carbon}>
+              <cylinderGeometry args={[0.23, 0.23, 0.32, 10]} />
             </mesh>
           </group>
         )),
       )}
-      {/* aro claro en el flanco de las cubiertas: separa la goma del paso de rueda */}
       {WHEELS.flatMap(([x, y]) =>
         [1, -1].map((side) => (
-          <mesh key={`r${x}${side}`} position={[x, y, side * 0.912]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} material={bone}>
-            <ringGeometry args={[0.27, 0.295, 12]} />
+          <mesh key={`r${x}${side}`} position={[x, y, side * 0.922]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} material={red}>
+            <ringGeometry args={[0.22, 0.245, 14]} />
           </mesh>
         )),
       )}
 
-      {/* alerón sobre soportes */}
-      <mesh position={[-2.14, 1.17, 0]} rotation={[0, 0, -0.07]} material={carbon}>
-        <boxGeometry args={[0.48, 0.05, SIDE * 2 + 0.02]} />
+      {/* alerón alto: perfil negro con filete rojo, soportes metálicos, placas con piano */}
+      <mesh position={[-2.16, 1.42, 0]} rotation={[0, 0, -0.07]} material={carbon}>
+        <boxGeometry args={[0.5, 0.05, SIDE * 2 + 0.02]} />
+      </mesh>
+      <mesh position={[-2.41, 1.437, 0]} rotation={[0, 0, -0.07]} material={red}>
+        <boxGeometry args={[0.03, 0.055, SIDE * 2 + 0.03]} />
       </mesh>
       {[1, -1].map((side) => (
         <group key={side}>
-          <mesh position={[-2.06, 1.0, side * 0.55]} material={carbon}>
-            <boxGeometry args={[0.07, 0.3, 0.05]} />
+          <mesh position={[-2.0, 1.1, side * 0.5]} rotation={[0, 0, 0.35]} material={metal}>
+            <boxGeometry args={[0.07, 0.62, 0.05]} />
           </mesh>
-          <mesh position={[-2.14, 1.13, side * (SIDE + 0.02)]} material={paint}>
-            <boxGeometry args={[0.52, 0.2, 0.03]} />
+          <mesh position={[-2.16, 1.36, side * (SIDE + 0.02)]} material={carbon}>
+            <boxGeometry args={[0.56, 0.26, 0.025]} />
+          </mesh>
+          <mesh position={[-2.16, 1.36, side * (SIDE + 0.034)]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} material={kerb}>
+            <planeGeometry args={[0.5, 0.07]} />
           </mesh>
         </group>
       ))}
 
-      {/* splitter y faros */}
+      {/* splitter, difusor y faros (frente genérico) */}
       <mesh position={[2.36, 0.21, 0]} material={carbon}>
         <boxGeometry args={[0.42, 0.04, SIDE * 2 + 0.04]} />
       </mesh>
+      <mesh position={[-2.36, 0.24, 0]} material={carbon}>
+        <boxGeometry args={[0.24, 0.06, SIDE * 2 - 0.1]} />
+      </mesh>
       {[1, -1].map((side) => (
         <mesh key={side} position={[2.43, 0.56, side * 0.55]} rotation={[0, 0, -0.6]} material={bone}>
-          <boxGeometry args={[0.04, 0.12, 0.46]} />
+          <boxGeometry args={[0.04, 0.1, 0.46]} />
         </mesh>
       ))}
 

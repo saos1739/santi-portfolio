@@ -60,10 +60,12 @@ export function CarScene({ trackRef, onReady, onLost }: CarSceneProps) {
         requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()));
       }}
     >
-      <hemisphereLight args={['#f2eee6', '#2a2a2e', 1.1]} />
-      <directionalLight position={[5, 3.6, 7.5]} color="#fff7ee" intensity={2.8} />
+      <hemisphereLight args={['#f2eee6', '#2a2a2e', 1.5]} />
+      <directionalLight position={[5, 3.6, 7.5]} color="#fff7ee" intensity={3.4} />
       {/* contraluz: dibuja el filo de la silueta contra el fondo oscuro */}
-      <directionalLight position={[-5, 4.2, -7]} color="#f2eee6" intensity={3.2} />
+      <directionalLight position={[-5, 4.2, -7]} color="#ffd2a1" intensity={4.2} />
+      {/* luz cenital: separa capó y techo negros del fondo */}
+      <directionalLight position={[1, 8, 2]} color="#e8ecf4" intensity={1.6} />
       <directionalLight position={[-6, 1.4, 5]} color="#d9dde6" intensity={0.85} />
       <Rig progress={scrollYProgress} />
     </Canvas>

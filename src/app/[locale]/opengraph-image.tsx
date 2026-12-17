@@ -25,7 +25,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#0B0B0C', color: '#F2EEE6' }}>
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', padding: '0 80px', gap: 56 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={svg} width={300} height={349} alt="" />
+          <img src={svg} width={328} height={350} alt="" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontFamily: 'Big Shoulders', fontSize: 132, lineHeight: 0.9, textTransform: 'uppercase', display: 'flex', flexDirection: 'column' }}>
               <span>Santiago</span>
