@@ -1,7 +1,10 @@
 {
   "meta": {
     "title": "Santiago Rojas — Desarrollador Full Stack Jr.",
-    "description": "Portafolio de Santiago Rojas, Técnico Superior en Desarrollo de Software. Proyectos full stack, mobile y de datos, certificados y CV."
+    "description": "Portafolio de Santiago Rojas, Técnico Superior en Desarrollo de Software. Proyectos full stack, mobile y de datos, certificados y CV.",
+    "ogRole": "Desarrollador Full Stack Jr.",
+    "ogStack": "TypeScript / React / React Native / Node.js / PostgreSQL",
+    "siteName": "Santiago Rojas"
   },
   "nav": {
     "home": "Inicio",
