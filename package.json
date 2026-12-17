@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "snapshot:github": "tsx scripts/snapshot-github.mts",
-    "snapshot:car": "node scripts/snapshot-car.mjs"
+    "snapshot:car": "node scripts/snapshot-car.mjs",
+    "cv:en": "node scripts/build-cv-en.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
