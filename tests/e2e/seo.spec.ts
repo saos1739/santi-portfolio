@@ -36,7 +36,7 @@ test.describe('SEO', () => {
     expect(sitemap).toMatch(/<loc>[^<]*\/en<\/loc>/);
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toMatch(/Sitemap: \S+\/sitemap\.xml/);
-    expect(robots).toMatch(/Disallow: \/\*\/car-preview/);
+    expect(robots).not.toMatch(/car-preview/);
     const manifest = await (await request.get('/manifest.webmanifest')).json();
     expect(manifest.icons.some((icon: { sizes: string }) => icon.sizes === '512x512')).toBe(true);
   });

@@ -5,9 +5,9 @@ Portafolio de Santiago Rojas, desarrollador full stack jr. Sitio bilingüe (`/es
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript
-- Tailwind CSS 4, Motion
+- Tailwind CSS 4
 - next-intl (rutas `/es` y `/en`, textos en `messages/*.json`)
-- three.js + React Three Fiber + drei para el auto 3D (se carga con la primera interacción; con movimiento reducido o en equipos modestos queda la imagen estática)
+- El auto del hero es un render hecho con Gemini (`public/images/auto-3-gemini-v2.webp`); el semáforo y la largada son CSS
 - Vitest + Testing Library (unit), Playwright + axe-core (e2e y accesibilidad), Lighthouse
 
 ## Cómo correrlo
@@ -25,7 +25,6 @@ npm run dev          # http://localhost:3000
 | `npm run build` / `npm run start` | Build y servidor de producción |
 | `npm run lighthouse` | Lighthouse de `/es` y `/en`, mobile y desktop, contra `npm run start` en el puerto 3100 (guarda JSON en `.lighthouse/`) |
 | `npm run snapshot:github` | Actualiza `src/content/github-snapshot.json`, el respaldo del panel de GitHub |
-| `npm run snapshot:car` | Regenera `public/images/auto-3-negro.webp` desde el modelo 3D |
 | `npm run cv` | Regenera `public/cv/cv-es.pdf` y `public/cv/cv-en.pdf` desde `cv/cv-es.html` y `cv/cv-en.html` |
 
 Para que el canonical y el sitemap usen tu URL local al medir con Lighthouse: `NEXT_PUBLIC_SITE_URL=http://localhost:3100 npm run build`.

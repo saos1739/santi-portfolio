@@ -3,7 +3,7 @@ import { SITE_URL } from '@/content/perfil';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: '/*/car-preview' },
+    rules: { userAgent: '*', allow: '/' },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

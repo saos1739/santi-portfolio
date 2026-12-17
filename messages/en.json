@@ -198,7 +198,7 @@
     "finish": "Chequered flag #3"
   },
   "footer": {
-    "built": "Built with Next.js, TypeScript and Three.js.",
+    "built": "Built with Next.js, TypeScript and Tailwind CSS.",
     "top": "Back to top"
   },
   "hero": {
@@ -214,6 +214,6 @@
     "cv": "Download CV",
     "projects": "See projects",
     "skip": "Skip start",
-    "carAlt": "Red and black race car with the number 3"
+    "carAlt": "Black race car with red stripes and the number 3"
   }
 }

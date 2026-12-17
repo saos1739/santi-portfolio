@@ -22,7 +22,7 @@ test.describe('idiomas', () => {
   });
 
   test('un archivo inexistente en la raíz (con punto) responde 404, no 500', async ({ request }) => {
-    for (const path of ['/llms.txt', '/favicon.ico', '/wp-login.php']) {
+    for (const path of ['/llms.txt', '/favicon.ico', '/wp-login.php', '/es/car-preview']) {
       expect((await request.get(path)).status(), path).toBe(404);
     }
   });

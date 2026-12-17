@@ -198,7 +198,7 @@
     "finish": "Fin de la carrera #3"
   },
   "footer": {
-    "built": "Hecho con Next.js, TypeScript y Three.js.",
+    "built": "Hecho con Next.js, TypeScript y Tailwind CSS.",
     "top": "Volver arriba"
   },
   "hero": {
@@ -214,6 +214,6 @@
     "cv": "Descargar CV",
     "projects": "Ver proyectos",
     "skip": "Saltar largada",
-    "carAlt": "Auto de carrera rojo y negro con el número 3"
+    "carAlt": "Auto de carrera negro con franjas rojas y el número 3"
   }
 }

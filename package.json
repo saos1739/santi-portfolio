@@ -11,19 +11,14 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "snapshot:github": "tsx scripts/snapshot-github.mts",
-    "snapshot:car": "node scripts/snapshot-car.mjs",
     "cv": "node scripts/build-cv.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "motion": "^15.0.3",
     "next": "16.5.1",
     "next-intl": "^4.17.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -35,7 +30,6 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",

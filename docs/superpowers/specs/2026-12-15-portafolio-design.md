@@ -102,6 +102,8 @@ El visor igual acepta entradas con `file` PDF (sin datos sensibles): en desktop 
 
 > **Cambio del 2026-12-17 [usuario, vía otra sesión]:** el número 3 pasa a ser un 3 angular de **doble contorno** (relleno rojo `#E10600` y, detrás, el mismo 3 un poco más grande y corrido arriba a la izquierda, solo con contorno hueso `#F2EEE6`; itálica de 14°). Geometría única en `src/components/brand/number3-shape.ts`. Debajo de 48 px (favicon, logo del header) va solo el relleno rojo. La livery del auto pasa a **negro brillante** con franja roja diagonal de cintura, filete rojo en el techo, bloque rojo bajo en la puerta, piano en el zócalo y en las placas del alerón, llantas negras con aro rojo y contraluz cálida; frente genérico, sin textos ni sponsors. Donde este documento dice "variante A · Piano" o "carrocería roja", rige este cambio.
 
+> **Cambio del 2026-12-17 [usuario]:** el auto 3D (three.js / React Three Fiber) se reemplaza por el render de Gemini que eligió Santiago (`public/images/auto-3-gemini-v2.webp`, vista de costado, bordes fundidos a `#0B0B0C`). Se quitan el modelo, la página `/car-preview` y las dependencias three, R3F, drei y motion. La largada sigue: el auto avanza con CSS al apagarse el semáforo. Donde este documento habla del auto 3D, rige este cambio.
+
 Las tres variantes (A Piano, B Trazado, C Ápice) se mostraron; A es la única legible a 16 px.
 
 ### 4.5 Datos de GitHub — una sola forma sensata
