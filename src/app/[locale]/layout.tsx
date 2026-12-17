@@ -14,6 +14,10 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
+// Solo /es y /en existen: cualquier otro primer segmento (p. ej. /llms.txt, que no pasa
+// por el proxy por tener punto) es 404 antes de renderizar nada con un idioma inválido.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

@@ -31,6 +31,9 @@ describe('CarStage', () => {
     localStorage.setItem(LIGHTS_KEY, '1');
     const { CarStage } = await import('@/components/hero/CarStage');
     render(<CarStage alt="Auto de carrera rojo y negro con el número 3" />);
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
 
     await waitFor(() => expect(sceneRenders).toHaveBeenCalled());
     const image = screen.getByRole('img', { name: 'Auto de carrera rojo y negro con el número 3' });
@@ -39,16 +42,33 @@ describe('CarStage', () => {
     expect(image.getAttribute('src')).toContain('auto-3');
   });
 
-  it('no carga el 3D mientras corre el semáforo; lo carga cuando se apaga', async () => {
+  it('sin interacción no carga el 3D: la imagen estática alcanza para mirar', async () => {
+    localStorage.setItem(LIGHTS_KEY, '1');
+    const { CarStage } = await import('@/components/hero/CarStage');
+    render(<CarStage alt="Auto" />);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(sceneRenders).not.toHaveBeenCalled();
+  });
+
+  it('con el semáforo: espera a que se apague y a la primera interacción', async () => {
     const { CarStage } = await import('@/components/hero/CarStage');
     const { LIGHTS_OUT_EVENT } = await import('@/components/hero/StartLights');
     render(<CarStage alt="Auto" />);
 
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
     await new Promise((r) => setTimeout(r, 50));
     expect(sceneRenders).not.toHaveBeenCalled();
 
     act(() => {
       window.dispatchEvent(new Event(LIGHTS_OUT_EVENT));
+    });
+    await new Promise((r) => setTimeout(r, 50));
+    expect(sceneRenders).not.toHaveBeenCalled();
+
+    act(() => {
+      window.dispatchEvent(new Event('pointerdown'));
     });
     await waitFor(() => expect(sceneRenders).toHaveBeenCalled());
   });

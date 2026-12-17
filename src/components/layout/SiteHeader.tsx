@@ -16,8 +16,10 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-40 border-b border-asphalt bg-carbon/92 backdrop-blur-md">
       <div className="wrap flex h-16 items-center gap-4 lg:gap-8">
         <a href="#inicio" className="flex shrink-0 items-center gap-3">
-          <Number3 className="h-8 w-auto" />
-          <span className="font-display text-xl font-extrabold uppercase tracking-wide">{perfil.name}</span>
+          <Number3 className="h-8 w-auto" outline={false} />
+          <span className="font-display text-xl font-extrabold uppercase tracking-wide max-[400px]:text-lg max-[400px]:tracking-normal max-[359px]:sr-only">
+            {perfil.name}
+          </span>
         </a>
         <nav aria-label={t('main')} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-6 text-[0.95rem]">

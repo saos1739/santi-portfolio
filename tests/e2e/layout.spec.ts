@@ -41,3 +41,19 @@ test('hero: el auto y la pista no tapan los datos ni los links', async ({ page }
   });
   expect(covered).toEqual([]);
 });
+
+for (const width of [320, 360]) {
+  test(`a ${width} px el header entra entero, sin scroll horizontal`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.addInitScript(() => localStorage.setItem('santi:lights-seen', '1'));
+    for (const locale of ['es', 'en']) {
+      await page.goto(`/${locale}`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow, locale).toBeLessThanOrEqual(0);
+      const menu = page.getByRole('button', { name: /Menú|Menu/ });
+      const box = (await menu.boundingBox())!;
+      expect(box.x + box.width, locale).toBeLessThanOrEqual(width);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+}

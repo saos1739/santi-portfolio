@@ -20,4 +20,10 @@ test.describe('idiomas', () => {
     const response = await page.goto('/fr');
     expect(response?.status()).toBe(404);
   });
+
+  test('un archivo inexistente en la raíz (con punto) responde 404, no 500', async ({ request }) => {
+    for (const path of ['/llms.txt', '/favicon.ico', '/wp-login.php']) {
+      expect((await request.get(path)).status(), path).toBe(404);
+    }
+  });
 });

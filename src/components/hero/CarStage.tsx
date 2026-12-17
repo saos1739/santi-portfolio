@@ -24,7 +24,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   }
 }
 
-/** Escenario del auto: imagen estática siempre; el 3D se monta encima en un momento ocioso si el equipo lo banca. */
+/** Escenario del auto: imagen estática siempre; el 3D se monta encima con la primera interacción si el equipo lo banca. */
 export function CarStage({ alt }: { alt: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement | null>(null);
@@ -54,16 +54,26 @@ export function CarStage({ alt }: { alt: string }) {
       if (document.readyState === 'complete') schedule();
       else window.addEventListener('load', schedule, { once: true });
     };
-    // Mientras corre el semáforo no se carga el 3D: no le roba el hilo principal a la largada.
+    // El 3D solo suma el giro con el scroll, así que se carga con la primera interacción:
+    // hasta entonces la imagen (una foto del mismo modelo) se ve igual y no bloquea la carga.
+    const INTERACTIONS = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    const onInteract = () => {
+      INTERACTIONS.forEach((type) => window.removeEventListener(type, onInteract));
+      afterLoad();
+    };
+    const waitInteraction = () =>
+      INTERACTIONS.forEach((type) => window.addEventListener(type, onInteract, { once: true, passive: true }));
+    // Mientras corre el semáforo no se carga nada: no le roba el hilo principal a la largada.
     const lightsPlaying = shouldPlayLights({
       reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       storage: safeStorage(),
     });
-    if (lightsPlaying) window.addEventListener(LIGHTS_OUT_EVENT, afterLoad, { once: true });
-    else afterLoad();
+    if (lightsPlaying) window.addEventListener(LIGHTS_OUT_EVENT, waitInteraction, { once: true });
+    else waitInteraction();
 
     return () => {
-      window.removeEventListener(LIGHTS_OUT_EVENT, afterLoad);
+      window.removeEventListener(LIGHTS_OUT_EVENT, waitInteraction);
+      INTERACTIONS.forEach((type) => window.removeEventListener(type, onInteract));
       window.removeEventListener('load', schedule);
       if (idle !== undefined) window.cancelIdleCallback?.(idle);
       window.clearTimeout(timer);
@@ -88,7 +98,7 @@ export function CarStage({ alt }: { alt: string }) {
         }`}
       >
         <Image
-          src="/images/auto-3.webp"
+          src="/images/auto-3-negro.webp"
           alt={alt}
           width={1600}
           height={1000}

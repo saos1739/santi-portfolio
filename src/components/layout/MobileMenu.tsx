@@ -36,12 +36,13 @@ export function MobileMenu({ label, links, cv }: Props) {
         aria-expanded={open}
         aria-controls={MENU_ID}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-11 items-center gap-2 px-2 font-medium"
+        className="flex h-11 min-w-11 items-center justify-center gap-2 px-2 font-medium"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
           {open ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 7h18M3 12h18M3 17h12" />}
         </svg>
-        {label}
+        {/* en pantallas muy angostas queda solo el ícono; el nombre sigue para lectores de pantalla */}
+        <span className="max-[400px]:sr-only">{label}</span>
       </button>
       <div id={MENU_ID} hidden={!open} className="absolute inset-x-0 top-full border-b border-asphalt bg-carbon">
         <nav aria-label={label} className="wrap py-4">
