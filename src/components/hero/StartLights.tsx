@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { markLightsSeen, shouldPlayLights } from '@/lib/lights';
+import { markLightsSeen, shouldPlayLights, safeStorage } from '@/lib/lights';
 
 /** Cada luz se enciende cada 250 ms; a los 1600 ms se apagan todas juntas (< 2 s). */
 const STEP_MS = 250;
@@ -10,13 +10,6 @@ const LAMPS = [1, 2, 3, 4, 5];
 
 export const LIGHTS_OUT_EVENT = 'lights-out';
 
-function safeStorage(): Storage | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
 
 export function StartLights({ skipLabel }: { skipLabel: string }) {
   const [lit, setLit] = useState(0);

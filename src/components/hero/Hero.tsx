@@ -12,7 +12,7 @@ export async function Hero({ locale }: { locale: Locale }) {
   return (
     <section id="inicio" aria-labelledby="inicio-title" className="relative overflow-hidden">
       <div className="wrap grid gap-12 pb-16 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-8 lg:pb-24">
-        <div>
+        <div className="relative z-10">
           <StartLights skipLabel={t('skip')} />
           <h1
             id="inicio-title"

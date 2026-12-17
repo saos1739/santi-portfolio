@@ -136,7 +136,8 @@
       "tecnicatura-start": "Started the Higher Technician degree in Software Development (IFTS No. 29, Buenos Aires)"
     },
     "title": "Seasons",
-    "intro": "Education, courses and projects, from the most recent to the first."
+    "intro": "Studies, work and projects, from the most recent to the first. The detail of each course is in Certificates.",
+    "certsSummary": "{count, plural, one {# course and certificate} other {# courses and certificates}}"
   },
   "about": {
     "title": "Driver profile",
@@ -144,7 +145,6 @@
     "photoAlt": "Black and white photo of Santiago Rojas",
     "fields": {
       "driver": "Driver",
-      "number": "Number",
       "role": "Role",
       "base": "Based in",
       "degree": "Degree",
@@ -154,7 +154,6 @@
     },
     "values": {
       "driver": "Santiago “Santi” Rojas",
-      "number": "3",
       "role": "Junior Full Stack Developer",
       "base": "Buenos Aires, Argentina",
       "degree": "Higher Technician in Software Development, IFTS No. 29 (graduated November 2026)",

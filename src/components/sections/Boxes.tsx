@@ -22,7 +22,7 @@ export function Boxes() {
           <p className="mt-6 font-mono text-sm text-grey">{t('emailLabel')}</p>
           <a
             href={`mailto:${perfil.email}`}
-            className="mt-1 inline-block font-display text-[clamp(1.6rem,7.4vw,4.25rem)] font-bold leading-none underline decoration-red decoration-2 underline-offset-[0.2em] hover:text-red-text"
+            className="mt-1 inline-block font-display text-[clamp(1.5rem,6.8vw,4.25rem)] font-bold leading-none [overflow-wrap:anywhere] underline decoration-red decoration-2 underline-offset-[0.2em] hover:text-red-text"
           >
             {perfil.email}
           </a>

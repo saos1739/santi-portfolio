@@ -30,6 +30,15 @@ describe('CertGrid', () => {
     expect(screen.getByRole('status')).toHaveTextContent('3 certificados');
   });
 
+  it('la lista no muestra miniaturas: la acción de cada fila es texto (ver o verificar)', () => {
+    renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
+    const list = screen.getByRole('list', { name: /certificados|certificates/i });
+    expect(within(list).queryAllByRole('img')).toHaveLength(0);
+    expect(within(cardOf('Business Intelligence')).getByRole('button', { name: /Ver certificado: Business Intelligence/ })).toHaveTextContent('Ver certificado');
+    const credly = within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: /Verificar en Credly/ });
+    expect(credly.closest('[data-cert-action]')).not.toBeNull();
+  });
+
   it('una card sin imagen ni archivo no tiene botón "Ver"', () => {
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
     expect(within(cardOf('#SeProgramar')).queryByRole('button')).toBeNull();

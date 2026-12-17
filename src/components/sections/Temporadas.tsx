@@ -3,8 +3,18 @@ import { Checkered } from '@/components/brand/Checkered';
 import { CERTIFICATES } from '@/content/certificados';
 import { PROJECTS } from '@/content/proyectos';
 import { TEMPORADAS } from '@/content/temporadas';
-import type { Locale, SeasonItem } from '@/content/types';
+import type { Locale, Season, SeasonItem } from '@/content/types';
 import { formatPeriod } from '@/lib/format';
+
+/** Los cursos sueltos no se listan: van resumidos en una línea por año. */
+function isListed(item: SeasonItem) {
+  return item.kind !== 'cert' || Boolean(item.featured);
+}
+
+/** Cantidad de cursos que resume la línea del año (se calcula con los datos). */
+function summarized(season: Season) {
+  return season.items.filter((item) => !isListed(item)).length;
+}
 
 function useEntry() {
   const t = useTranslations();
@@ -44,17 +54,17 @@ export function Temporadas() {
             <span aria-hidden="true" className="absolute -left-[9px] top-2 size-4 border-2 border-red bg-carbon" />
             <h3 className="text-4xl font-extrabold md:text-5xl">{formatPeriod(season.year, locale)}</h3>
             <ul className="mt-5 space-y-2">
-              {season.items.map((item) => {
+              {season.items.filter(isListed).map((item) => {
                 const e = entry(item);
                 return (
                   <li
                     key={item.kind === 'milestone' ? item.key : item.id}
                     data-highlight={e.highlight}
-                    className={`grid gap-x-6 gap-y-1 py-2 sm:grid-cols-[10rem_minmax(0,1fr)] ${
-                      e.highlight ? 'border-l-4 border-red bg-carbon-3 px-4 py-4' : ''
+                    className={`grid gap-x-6 gap-y-1 py-2 md:grid-cols-[11rem_minmax(0,1fr)] ${
+                      e.highlight ? 'bg-carbon-3 py-4' : ''
                     }`}
                   >
-                    <span className="font-mono text-sm text-grey">{formatPeriod(e.date, locale)}</span>
+                    <span className="whitespace-nowrap font-mono text-sm text-grey">{formatPeriod(e.date, locale)}</span>
                     <span className="flex items-start justify-between gap-4">
                       <span>
                         <span className={e.highlight ? 'text-lg font-medium' : ''}>{e.title}</span>
@@ -65,6 +75,14 @@ export function Temporadas() {
                   </li>
                 );
               })}
+              {summarized(season) > 0 && (
+                <li data-highlight="false" className="grid gap-x-6 gap-y-1 py-2 md:grid-cols-[11rem_minmax(0,1fr)]">
+                  <span aria-hidden="true" className="whitespace-nowrap font-mono text-sm text-grey" />
+                  <a href="#certificados" className="w-fit text-grey underline underline-offset-4 hover:text-red">
+                    {t('certsSummary', { count: summarized(season) })}
+                  </a>
+                </li>
+              )}
             </ul>
           </li>
         ))}

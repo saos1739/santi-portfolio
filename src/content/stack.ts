@@ -1,6 +1,10 @@
 import type { StackGroupId, TechDef } from './types';
 
-export const STACK_GROUPS: StackGroupId[] = ['frontend', 'mobile', 'backend', 'data', 'cloud'];
+/**
+ * Orden pensado para las 3 columnas de la sección (xl): Frontend + Datos (15 filas),
+ * Backend (15) y Mobile + Cloud (13). Frontend va primero.
+ */
+export const STACK_GROUPS: StackGroupId[] = ['frontend', 'data', 'backend', 'mobile', 'cloud'];
 
 /**
  * Tecnologías por grupo. No llevan nivel ni porcentaje: la sección Stack muestra

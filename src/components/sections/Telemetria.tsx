@@ -24,9 +24,10 @@ export function Telemetria() {
   return (
     <>
       <p className="max-w-2xl text-lg text-grey">{t('intro')}</p>
-      <div className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
+      {/* columnas CSS: los grupos fluyen y se acomodan sin dejar huecos */}
+      <div className="mt-12 gap-x-12 md:columns-2 xl:columns-3">
         {STACK_GROUPS.filter((group) => index[group].length > 0).map((group) => (
-          <div key={group}>
+          <div key={group} className="mb-14 break-inside-avoid">
             <h3 className="flex items-baseline justify-between border-b-2 border-red pb-2 text-2xl font-bold uppercase">
               {t(`groups.${group}`)}
               <span className="font-mono text-sm font-normal text-grey">{index[group].length}</span>
@@ -35,7 +36,7 @@ export function Telemetria() {
               {index[group].map((usage) => (
                 <li key={usage.tech.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2.5">
                   <span>{techLabel(usage.tech, locale)}</span>
-                  <span className="flex flex-wrap justify-end gap-1.5 font-mono text-xs">
+                  <span className="flex flex-wrap gap-1.5 font-mono text-xs">
                     {usage.projects.map((project) => (
                       <a
                         key={project.id}

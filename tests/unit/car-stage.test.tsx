@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import { LIGHTS_KEY } from '@/lib/lights';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const sceneRenders = vi.fn();
@@ -20,9 +21,14 @@ describe('CarStage', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.requestIdleCallback = ((cb: IdleRequestCallback) => window.setTimeout(() => cb({} as IdleDeadline), 0)) as typeof window.requestIdleCallback;
   });
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+    sceneRenders.mockClear();
+  });
 
   it('si el 3D falla, queda la imagen estática con su alt', async () => {
+    localStorage.setItem(LIGHTS_KEY, '1');
     const { CarStage } = await import('@/components/hero/CarStage');
     render(<CarStage alt="Auto de carrera rojo y negro con el número 3" />);
 
@@ -31,5 +37,19 @@ describe('CarStage', () => {
     expect(image.tagName).toBe('IMG');
     expect(image).toBeVisible();
     expect(image.getAttribute('src')).toContain('auto-3');
+  });
+
+  it('no carga el 3D mientras corre el semáforo; lo carga cuando se apaga', async () => {
+    const { CarStage } = await import('@/components/hero/CarStage');
+    const { LIGHTS_OUT_EVENT } = await import('@/components/hero/StartLights');
+    render(<CarStage alt="Auto" />);
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(sceneRenders).not.toHaveBeenCalled();
+
+    act(() => {
+      window.dispatchEvent(new Event(LIGHTS_OUT_EVENT));
+    });
+    await waitFor(() => expect(sceneRenders).toHaveBeenCalled());
   });
 });

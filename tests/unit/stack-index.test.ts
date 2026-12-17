@@ -8,10 +8,10 @@ const index = buildTechIndex(TECHS, PROJECTS, CERTIFICATES);
 const find = (id: string) => Object.values(index).flat().find((usage) => usage.tech.id === id);
 
 describe('buildTechIndex', () => {
-  it('React Native apunta a Rodando X MZA (P1) e Innova Lab (P3), en orden de posición', () => {
+  it('React Native apunta a Innova Lab (P1, experiencia laboral) y Rodando X MZA (P2), en orden de posición', () => {
     expect(find('react-native')?.projects).toEqual([
-      { id: 'rodando', position: 1 },
-      { id: 'innova', position: 3 },
+      { id: 'innova', position: 1 },
+      { id: 'rodando', position: 2 },
     ]);
   });
 

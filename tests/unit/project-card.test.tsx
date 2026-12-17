@@ -10,8 +10,8 @@ describe('ProjectCard', () => {
   it('muestra la posición, los rótulos y el ancla de la card', () => {
     const { container } = renderWithIntl(<ProjectCard project={byId('rodando')} />);
     const card = container.querySelector('article')!;
-    expect(card.id).toBe('p1');
-    expect(within(card).getByText('P1')).toBeInTheDocument();
+    expect(card.id).toBe('p2');
+    expect(within(card).getByText('P2')).toBeInTheDocument();
     for (const label of ['El problema', 'Qué hice', 'Resultado', 'Stack']) {
       expect(within(card).getByText(label)).toBeInTheDocument();
     }

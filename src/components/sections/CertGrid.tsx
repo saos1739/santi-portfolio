@@ -1,13 +1,16 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import Image from 'next/image';
 import { useRef, useState } from 'react';
 import type { CertArea, Certificate, Locale } from '@/content/types';
 import { availableAreas, filterCertificates } from '@/lib/cert-filter';
 import { formatPeriod } from '@/lib/format';
 import { CertModal, certTitle } from './CertModal';
 import { EXTERNAL } from './ext';
+
+/** Acción de fila: botón de texto con borde, 44 px de alto (táctil). */
+const ACTION =
+  'inline-flex min-h-11 items-center justify-center border border-asphalt-2 px-4 text-sm font-medium transition-colors hover:border-bone focus-visible:border-bone';
 
 export function CertGrid({ certificates }: { certificates: Certificate[] }) {
   const t = useTranslations('certs');
@@ -50,7 +53,7 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
           const title = certTitle(cert, locale);
           const viewable = Boolean(cert.image || cert.file);
           return (
-            <li key={cert.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[8rem_minmax(0,1fr)_11rem]">
+            <li key={cert.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[8rem_minmax(0,1fr)_12rem] md:items-start">
               <div className="flex items-baseline gap-3 font-mono text-sm md:flex-col md:gap-1.5">
                 <span className="text-bone">{formatPeriod(cert.date, locale)}</span>
                 <span className="text-grey">{t(`areas.${cert.area}`)}</span>
@@ -61,11 +64,6 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                   <span>{cert.issuer}</span>
                   {cert.hours && <span className="font-mono text-sm leading-6">{t('hours', { hours: cert.hours })}</span>}
                 </p>
-                {cert.verifyUrl && (
-                  <a href={cert.verifyUrl} {...EXTERNAL} className="mt-2 inline-block underline decoration-asphalt-2 underline-offset-4 hover:decoration-red">
-                    {t('verify')}
-                  </a>
-                )}
                 {cert.badges && (
                   <>
                     <p className="mt-3 font-mono text-sm text-grey">{t('badges')}</p>
@@ -81,25 +79,27 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                   </>
                 )}
               </div>
-              {viewable && (
-                <button
-                  type="button"
-                  aria-label={t('viewLabel', { title })}
-                  onClick={(event) => {
-                    trigger.current = event.currentTarget;
-                    setOpen(cert);
-                  }}
-                  className="group flex w-44 flex-col gap-2 text-left text-sm font-medium md:w-auto"
-                >
-                  {cert.image && (
-                    <span className="relative block aspect-[4/3] overflow-hidden border border-asphalt-2 bg-white group-hover:border-bone">
-                      <Image src={cert.image} alt="" fill sizes="11rem" className="object-cover object-top" />
-                    </span>
+              {(viewable || cert.verifyUrl) && (
+                <div data-cert-action className="flex flex-wrap gap-2 md:flex-col md:items-stretch">
+                  {viewable && (
+                    <button
+                      type="button"
+                      aria-label={t('viewLabel', { title })}
+                      onClick={(event) => {
+                        trigger.current = event.currentTarget;
+                        setOpen(cert);
+                      }}
+                      className={ACTION}
+                    >
+                      {t('view')}
+                    </button>
                   )}
-                  <span className="underline decoration-red decoration-2 underline-offset-4">
-                    {t('view')}
-                  </span>
-                </button>
+                  {cert.verifyUrl && (
+                    <a href={cert.verifyUrl} {...EXTERNAL} className={ACTION}>
+                      {t('verify')}
+                    </a>
+                  )}
+                </div>
               )}
             </li>
           );

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Number3 } from '@/components/brand/Number3';
 import { perfil } from '@/content/perfil';
 
-const FIELDS = ['driver', 'number', 'role', 'base', 'degree', 'english', 'seeking', 'availability'] as const;
+const FIELDS = ['driver', 'role', 'seeking', 'availability', 'degree', 'english', 'base'] as const;
 
 export function Ficha() {
   const t = useTranslations('about');

@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { Component, type ReactNode, useEffect, useRef, useState } from 'react';
 import { decideCarMode, readCarEnv } from '@/lib/car-mode';
+import { safeStorage, shouldPlayLights } from '@/lib/lights';
 import { LIGHTS_OUT_EVENT } from './StartLights';
 
 // three + R3F en un chunk aparte, solo en el cliente
@@ -49,10 +50,20 @@ export function CarStage({ alt }: { alt: string }) {
       if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(start, { timeout: 3000 });
       else timer = window.setTimeout(start, 1500);
     };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
+    const afterLoad = () => {
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
+    };
+    // Mientras corre el semáforo no se carga el 3D: no le roba el hilo principal a la largada.
+    const lightsPlaying = shouldPlayLights({
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      storage: safeStorage(),
+    });
+    if (lightsPlaying) window.addEventListener(LIGHTS_OUT_EVENT, afterLoad, { once: true });
+    else afterLoad();
 
     return () => {
+      window.removeEventListener(LIGHTS_OUT_EVENT, afterLoad);
       window.removeEventListener('load', schedule);
       if (idle !== undefined) window.cancelIdleCallback?.(idle);
       window.clearTimeout(timer);
@@ -68,7 +79,7 @@ export function CarStage({ alt }: { alt: string }) {
   return (
     <div ref={stage} className="relative">
       {/* pista en diagonal */}
-      <div aria-hidden="true" className="absolute inset-x-[-20%] bottom-[8%] h-[38%] -skew-y-6 border-y border-asphalt-2 bg-carbon-2">
+      <div aria-hidden="true" className="absolute left-[-4%] right-[-20%] bottom-[8%] h-[38%] -skew-y-6 border-y border-asphalt-2 bg-carbon-2">
         <div className="absolute inset-x-0 top-1/2 h-px border-t border-dashed border-asphalt-2" />
       </div>
       <div

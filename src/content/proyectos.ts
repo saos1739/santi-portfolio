@@ -6,8 +6,18 @@ import type { Project } from './types';
  */
 export const PROJECTS: Project[] = [
   {
-    id: 'rodando',
+    id: 'innova',
     position: 1,
+    tier: 'grid',
+    kind: 'experience',
+    period: '2026-05/2026-08',
+    team: 'Modus',
+    stack: ['react-native'],
+    links: {},
+  },
+  {
+    id: 'rodando',
+    position: 2,
     tier: 'grid',
     kind: 'project',
     period: '2026-10/2026-11',
@@ -20,22 +30,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'radar',
-    position: 2,
+    position: 3,
     tier: 'grid',
     kind: 'project',
     period: '2026',
     stack: ['python', 'flask', 'sqlite', 'github-actions'],
     links: { repo: 'https://github.com/saos1739/radar', demoKind: 'local' },
-  },
-  {
-    id: 'innova',
-    position: 3,
-    tier: 'grid',
-    kind: 'experience',
-    period: '2026-05/2026-08',
-    team: 'Modus',
-    stack: ['react-native'],
-    links: {},
   },
   {
     id: 'cimientos',

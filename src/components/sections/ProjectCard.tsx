@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {item('title')}
           </h3>
           <p className="mt-2 font-mono text-sm text-grey">
-            {project.kind === 'experience' && <span className="mr-2 text-red-text">{t('experience')}</span>}
+            {project.kind === 'experience' && <span className="mr-2 bg-red px-1.5 py-0.5 text-white">{t('experience')}</span>}
             {formatPeriod(project.period, locale)}
             {project.team && <> / {t('team', { team: project.team })}</>}
           </p>

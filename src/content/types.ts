@@ -59,7 +59,7 @@ export interface TechDef {
 }
 
 export type SeasonItem =
-  | { kind: 'cert'; id: string }
+  | { kind: 'cert'; id: string; /** Entrada propia en la línea de tiempo; si no, se resume por año. */ featured?: boolean }
   | { kind: 'project'; id: ProjectId }
   | { kind: 'milestone'; key: string; date: string; highlight?: boolean };
 

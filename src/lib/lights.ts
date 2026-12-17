@@ -21,3 +21,12 @@ export function markLightsSeen(storage: Writer): void {
     // Sin storage: la próxima visita lo vuelve a mostrar, no pasa nada.
   }
 }
+
+/** localStorage, o null si el navegador lo bloquea (Safari privado, cookies bloqueadas). */
+export function safeStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}

@@ -136,7 +136,8 @@
       "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
     },
     "title": "Temporadas",
-    "intro": "Formación, cursos y proyectos, de lo más reciente a lo primero."
+    "intro": "Estudios, trabajo y proyectos, de lo más reciente a lo primero. El detalle de cada curso está en Certificados.",
+    "certsSummary": "{count, plural, one {# curso y certificado} other {# cursos y certificados}}"
   },
   "about": {
     "title": "Ficha del piloto",
@@ -144,7 +145,6 @@
     "photoAlt": "Foto de Santiago Rojas en blanco y negro",
     "fields": {
       "driver": "Piloto",
-      "number": "Número",
       "role": "Rol",
       "base": "Base",
       "degree": "Título",
@@ -154,7 +154,6 @@
     },
     "values": {
       "driver": "Santiago “Santi” Rojas",
-      "number": "3",
       "role": "Desarrollador Full Stack Jr.",
       "base": "Buenos Aires, Argentina",
       "degree": "Técnico Superior en Desarrollo de Software, IFTS N.º 29 (egresado en noviembre de 2026)",

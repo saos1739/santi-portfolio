@@ -1,6 +1,9 @@
 import type { Season } from './types';
 
-/** Formación y experiencia por año, de la más reciente a la más vieja. */
+/**
+ * Formación y experiencia por año, de la más reciente a la más vieja.
+ * Los cursos sin `featured` no se listan: cada año los resume en un enlace a Certificados.
+ */
 export const TEMPORADAS: Season[] = [
   {
     year: '2026',
@@ -32,8 +35,8 @@ export const TEMPORADAS: Season[] = [
   {
     year: '2023/2024',
     items: [
-      { kind: 'cert', id: 'fullstack-js' },
-      { kind: 'cert', id: 'fullstack-python' },
+      { kind: 'cert', id: 'fullstack-js', featured: true },
+      { kind: 'cert', id: 'fullstack-python', featured: true },
     ],
   },
   {
