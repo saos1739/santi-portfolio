@@ -28,6 +28,8 @@ test.describe('navegación', () => {
 
   test('cambiar de idioma conserva la sección', async ({ page }) => {
     await page.goto('/es#proyectos');
+    // el link conserva la sección una vez hidratado (antes navega a /en, que igual es válido)
+    await page.waitForLoadState('networkidle');
     await page.getByRole('link', { name: 'English' }).click();
     await expect(page).toHaveURL(/\/en#proyectos$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
