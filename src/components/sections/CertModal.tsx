@@ -40,7 +40,7 @@ export function CertModal({ cert, onClose }: Props) {
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100%-2rem))] border border-asphalt-2 bg-carbon-2 p-0 text-bone backdrop:bg-carbon/85"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100%-2rem))] overscroll-contain border border-asphalt-2 bg-carbon-2 p-0 text-bone backdrop:bg-carbon/85"
     >
       {cert && (
         <div className="p-5 md:p-8">

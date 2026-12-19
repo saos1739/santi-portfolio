@@ -79,7 +79,7 @@
       }
     },
     "title": "Proyectos",
-    "intro": "Siete proyectos en orden de largada: qué problema resolvía cada uno, qué hice yo y qué salió.",
+    "intro": "Siete proyectos en orden de largada: qué problema resolvía cada uno, qué hice yo y cómo resultó.",
     "labels": {
       "problem": "El problema",
       "did": "Qué hice",
@@ -127,9 +127,9 @@
   },
   "education": {
     "milestones": {
-      "graduation": "Me recibo de Técnico Superior en Desarrollo de Software (IFTS N.º 29)",
+      "graduation": "Me recibí de Técnico Superior en Desarrollo de Software (IFTS N.º 29)",
       "gcp": "Google Cloud: Computing Foundations, 6 insignias de habilidad y Engineering Certificate",
-      "tecnicatura-start": "Empiezo la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
+      "tecnicatura-start": "Empecé la Tecnicatura Superior en Desarrollo de Software (IFTS N.º 29, CABA)"
     },
     "title": "Formación",
     "intro": "Estudios, trabajo y proyectos, de lo más reciente a lo primero. El detalle de cada curso está en Certificados.",
@@ -160,7 +160,7 @@
   },
   "stack": {
     "title": "Stack",
-    "intro": "Sin porcentajes: cada tecnología muestra dónde la usé. P1 es el primer proyecto de la parrilla; tocá la posición para ir a la card.",
+    "intro": "Sin porcentajes: cada tecnología muestra dónde la usé. P1 es el primer proyecto de la parrilla; tocá la posición para ir a su tarjeta.",
     "groups": {
       "frontend": "Frontend",
       "mobile": "Mobile",

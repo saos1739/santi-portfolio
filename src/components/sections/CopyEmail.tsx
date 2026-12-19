@@ -31,7 +31,7 @@ export function CopyEmail({ email, label, copied, failed }: Props) {
       >
         {label}
       </button>
-      <p role="status" className="basis-full font-mono text-sm text-grey sm:basis-auto">
+      <p role="status" className="min-h-5 basis-full font-mono text-sm text-grey sm:basis-auto">
         {status === 'ok' ? copied : status === 'fail' ? failed : ''}
       </p>
     </>

@@ -38,6 +38,6 @@ describe('Temporadas', () => {
     const highlighted = container.querySelector('li[data-highlight="true"]')!;
     expect(highlighted.className).toContain('md:grid-cols-[11rem_minmax(0,1fr)]');
     expect(highlighted.className).not.toMatch(/\bpx-4\b/);
-    expect(within(highlighted as HTMLElement).getByText(/Me recibo/)).toBeInTheDocument();
+    expect(within(highlighted as HTMLElement).getByText(/Me recibí/)).toBeInTheDocument();
   });
 });
