@@ -26,7 +26,6 @@ describe('GithubLive', () => {
       fetchedAt: '2026-12-01T00:00:00Z',
       source: 'live',
       repos: [{ name: 'rodando', description: null, language: null, pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/rodando' }],
-      languages: [],
       lastCommit: null,
     });
     expect(screen.getByRole('link', { name: 'rodando' })).toBeInTheDocument();
@@ -34,12 +33,22 @@ describe('GithubLive', () => {
     expect(screen.getByText('noCommit')).toBeInTheDocument();
   });
 
+  it('no muestra porcentajes de lenguajes', async () => {
+    const { container } = await renderPanel({
+      fetchedAt: '2026-12-01T00:00:00Z',
+      source: 'live',
+      repos: [{ name: 'rodando', description: null, language: 'TypeScript', pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/rodando' }],
+      lastCommit: null,
+    });
+    expect(screen.queryByText('languages')).toBeNull();
+    expect(container.textContent).not.toMatch(/\d+%/);
+  });
+
   it('los textos que vienen de GitHub pueden cortarse en cualquier punto (sin scroll horizontal en mobile)', async () => {
     await renderPanel({
       fetchedAt: '2026-12-01T00:00:00Z',
       source: 'live',
       repos: [{ name: LONG, description: LONG, language: 'TypeScript', pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/x' }],
-      languages: [{ name: 'TypeScript', percent: 100 }],
       lastCommit: { repo: `saos1739/${LONG}`, message: LONG, date: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/x/commit/abc' },
     });
     const wraps = (el: HTMLElement) => /overflow-wrap:anywhere|break-all|break-words/.test(el.className);

@@ -62,7 +62,8 @@ export const CERTIFICATES: Certificate[] = [
     title: 'Machine Learning',
     issuer: 'Talento Tech',
     area: 'data',
-    date: '2026',
+    date: '2026-08',
+    verifyUrl: 'https://openbadgefactory.com/obv3/credentials/2adee6a1c3ac065f5e131687eab7551a266c7b4b',
     stack: ['python-data'],
   },
   {

@@ -18,6 +18,18 @@ describe('Telemetria', () => {
     container.querySelectorAll('li > span:last-child').forEach((s) => expect(s.className).not.toContain('justify-end'));
   });
 
+  it('los chips de uso no llevan relleno ni borde rojo', () => {
+    const { container } = renderWithIntl(<Telemetria />);
+    const chips = container.querySelectorAll('li a[href^="#p"]');
+    expect(chips.length).toBeGreaterThan(0);
+    chips.forEach((c) => {
+      expect(c.className).not.toMatch(/(^|\s)bg-red/);
+      expect(c.className).not.toMatch(/(^|\s)border-red/);
+      expect(c.className).toContain('border-asphalt-2');
+      expect(c.className).toContain('text-grey');
+    });
+  });
+
   it('Frontend va primero', () => {
     expect(STACK_GROUPS[0]).toBe('frontend');
   });

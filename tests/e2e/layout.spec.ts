@@ -57,3 +57,23 @@ for (const width of [320, 360]) {
     }
   });
 }
+
+for (const width of [1440, 768, 320]) {
+  test(`a ${width} px el email de contacto no se corta a mitad de palabra`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/es');
+    const email = page.locator('#contacto a[data-email]');
+    const box = await email.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    const lines = await email.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    });
+    if (width >= 768) expect(lines).toBe(1);
+    else expect(lines).toBeLessThanOrEqual(2);
+    // solo puede partirse antes de la @ (hay un <wbr>), nunca a mitad de palabra
+    expect(await email.evaluate((el) => getComputedStyle(el).overflowWrap)).not.toBe('anywhere');
+  });
+}

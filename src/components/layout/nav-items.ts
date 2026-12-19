@@ -1,10 +1,8 @@
-/** Anclas de la página (iguales en ambos idiomas) y su clave de texto en messages.nav. */
+/** Anclas de la página (iguales en ambos idiomas) y su clave de texto en messages.nav. GitHub y Certificados se alcanzan con el scroll. */
 export const NAV_ITEMS = [
   { anchor: 'sobre-mi', key: 'about' },
-  { anchor: 'stack', key: 'stack' },
   { anchor: 'proyectos', key: 'projects' },
-  { anchor: 'github', key: 'github' },
-  { anchor: 'certificados', key: 'certs' },
+  { anchor: 'stack', key: 'stack' },
   { anchor: 'formacion', key: 'education' },
   { anchor: 'contacto', key: 'contact' },
 ] as const;

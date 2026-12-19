@@ -19,6 +19,7 @@ for (const locale of ['es', 'en']) {
 test('con el visor de certificados abierto tampoco hay violaciones', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('santi:lights-seen', '1'));
   await page.goto('/es');
+  await page.getByRole('button', { name: /^Ver todos \(\d+\)$/ }).click();
   await page.getByRole('button', { name: /Ver certificado: Business Intelligence/ }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).include('dialog').analyze();

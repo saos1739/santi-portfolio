@@ -8,16 +8,21 @@ import { ProjectCard } from './ProjectCard';
 export function Parrilla() {
   const t = useTranslations('projects');
   const locale = useLocale() as Locale;
-  const grid = PROJECTS.filter((p) => p.tier === 'grid');
+  const [featured, ...grid] = PROJECTS.filter((p) => p.tier === 'grid');
   const compact = PROJECTS.filter((p) => p.tier === 'compact');
 
   return (
     <>
       <p className="max-w-2xl text-lg text-grey">{t('intro')}</p>
-      {/* grilla de largada: los pares largan un poco más atrás */}
-      <ol className="mt-14 grid gap-x-14 gap-y-16 md:grid-cols-2 md:pb-28">
+      {/* P1 (experiencia laboral) destacado; P2-P5 en grilla 2x2 alineada */}
+      <ol className="mt-14">
+        <li>
+          <ProjectCard project={featured} featured />
+        </li>
+      </ol>
+      <ol className="mt-16 grid items-stretch gap-x-14 gap-y-16 md:grid-cols-2">
         {grid.map((project) => (
-          <li key={project.id} className={project.position % 2 === 0 ? 'md:translate-y-28' : ''}>
+          <li key={project.id}>
             <ProjectCard project={project} />
           </li>
         ))}
