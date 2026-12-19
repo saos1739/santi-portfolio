@@ -37,7 +37,12 @@ describe('Temporadas', () => {
     dates.forEach((d) => expect(d.className).toContain('whitespace-nowrap'));
     const highlighted = container.querySelector('li[data-highlight="true"]')!;
     expect(highlighted.className).toContain('md:grid-cols-[11rem_minmax(0,1fr)]');
-    expect(highlighted.className).not.toMatch(/\bpx-4\b/);
-    expect(within(highlighted as HTMLElement).getByText(/Me recibo/)).toBeInTheDocument();
+    const classes = highlighted.className.split(/\s+/);
+    expect(classes).not.toContain('py-2');
+    expect(classes).toContain('py-4');
+    // padding horizontal compensado con margen negativo: el texto sigue alineado con las demás filas
+    expect(classes).toContain('px-4');
+    expect(classes).toContain('-mx-4');
+    expect(within(highlighted as HTMLElement).getByText(/Me recibí/)).toBeInTheDocument();
   });
 });

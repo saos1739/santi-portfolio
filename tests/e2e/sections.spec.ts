@@ -42,7 +42,7 @@ test('en desktop los botones de las cards que comparten fila quedan alineados', 
   test.skip(isMobile, 'en mobile las cards van una debajo de otra');
   await page.goto('/es');
   const bottom = async (id: string) => {
-    const box = await page.locator(`#${id}`).getByRole('link', { name: 'Repositorio' }).boundingBox();
+    const box = await page.locator(`#${id}`).getByRole('link', { name: /^Repositorio/ }).boundingBox();
     return Math.round(box!.y + box!.height);
   };
   expect(await bottom('p2')).toBe(await bottom('p3'));

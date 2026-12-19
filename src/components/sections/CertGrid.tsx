@@ -1,11 +1,14 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useId, useRef, useState } from 'react';
+import { type ReactNode, useId, useRef, useState } from 'react';
 import type { CertArea, Certificate, Locale } from '@/content/types';
 import { availableAreas, filterCertificates } from '@/lib/cert-filter';
+import { credentialFor } from '@/lib/credentials';
 import { formatPeriod } from '@/lib/format';
 import { CertModal, certTitle } from './CertModal';
+import { CredentialModal } from './CredentialModal';
+import { isCredlyUrl } from './credly';
 import { EXTERNAL } from './ext';
 
 /** Acción de fila: botón de texto con borde, 44 px de alto (táctil). */
@@ -19,6 +22,7 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
   const locale = useLocale() as Locale;
   const [area, setArea] = useState<CertArea | 'all'>('all');
   const [open, setOpen] = useState<Certificate | null>(null);
+  const [credential, setCredential] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const listId = useId();
@@ -28,10 +32,34 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
   const visible = collapsible && !expanded ? filtered.slice(0, INITIAL) : filtered;
   const options: (CertArea | 'all')[] = ['all', ...availableAreas(certificates)];
 
+  const verifyLabel = (url: string) => (isCredlyUrl(url) ? t('verify') : t('verifyCredential'));
+
   const close = () => {
     setOpen(null);
+    setCredential(null);
     trigger.current?.focus();
   };
+
+  /** Abre la credencial en una ventana de la página; si no hay datos guardados, queda el link al sitio del emisor. */
+  const verify = (url: string, label: string, className: string, children: ReactNode) =>
+    credentialFor(url) ? (
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={label}
+        onClick={(event) => {
+          trigger.current = event.currentTarget;
+          setCredential(url);
+        }}
+        className={className}
+      >
+        {children}
+      </button>
+    ) : (
+      <a href={url} aria-label={label} {...EXTERNAL} className={className}>
+        {children}
+      </a>
+    );
 
   return (
     <>
@@ -76,9 +104,12 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                     <ul className="mt-1.5 grid gap-x-6 gap-y-1 text-sm lg:grid-cols-2">
                       {cert.badges.map((badge) => (
                         <li key={badge.verifyUrl}>
-                          <a href={badge.verifyUrl} {...EXTERNAL} className="underline decoration-asphalt-2 underline-offset-4 hover:decoration-red">
-                            {badge.title}
-                          </a>
+                          {verify(
+                            badge.verifyUrl,
+                            badge.title,
+                            'text-left underline decoration-asphalt-2 underline-offset-4 hover:decoration-red',
+                            badge.title,
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -100,11 +131,7 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                       {t('view')}
                     </button>
                   )}
-                  {cert.verifyUrl && (
-                    <a href={cert.verifyUrl} {...EXTERNAL} className={ACTION}>
-                      {new URL(cert.verifyUrl).hostname.endsWith('credly.com') ? t('verify') : t('verifyCredential')}
-                    </a>
-                  )}
+                  {cert.verifyUrl && verify(cert.verifyUrl, `${verifyLabel(cert.verifyUrl)}: ${title}`, ACTION, verifyLabel(cert.verifyUrl))}
                 </div>
               )}
             </li>
@@ -125,6 +152,7 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
       )}
 
       <CertModal cert={open} onClose={close} />
+      <CredentialModal verifyUrl={credential} onClose={close} />
     </>
   );
 }

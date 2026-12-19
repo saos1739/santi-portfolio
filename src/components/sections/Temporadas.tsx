@@ -60,8 +60,8 @@ export function Temporadas() {
                   <li
                     key={item.kind === 'milestone' ? item.key : item.id}
                     data-highlight={e.highlight}
-                    className={`grid gap-x-6 gap-y-1 py-2 md:grid-cols-[11rem_minmax(0,1fr)] ${
-                      e.highlight ? 'bg-carbon-3 py-4' : ''
+                    className={`grid gap-x-6 gap-y-1 md:grid-cols-[11rem_minmax(0,1fr)] ${
+                      e.highlight ? '-mx-4 bg-carbon-3 px-4 py-4' : 'py-2'
                     }`}
                   >
                     <span className="whitespace-nowrap font-mono text-sm text-grey">{formatPeriod(e.date, locale)}</span>
@@ -78,7 +78,7 @@ export function Temporadas() {
               {summarized(season) > 0 && (
                 <li data-highlight="false" className="grid gap-x-6 gap-y-1 py-2 md:grid-cols-[11rem_minmax(0,1fr)]">
                   <span aria-hidden="true" className="whitespace-nowrap font-mono text-sm text-grey" />
-                  <a href="#certificados" className="w-fit text-grey underline underline-offset-4 hover:text-red">
+                  <a href="#certificados" className="w-fit text-grey underline underline-offset-4 hover:text-red-text">
                     {t('certsSummary', { count: summarized(season) })}
                   </a>
                 </li>

@@ -1,0 +1,154 @@
+{
+  "https://www.credly.com/badges/52c471b1-11dd-4e6e-b776-9283c86753ea": {
+    "provider": "credly",
+    "name": "Google Cloud Engineering Certificate",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-11-10",
+    "image": "https://images.credly.com/images/0586d038-b371-48e0-ade3-e680a080a85a/image.png",
+    "skills": [
+      "Cloud Computing",
+      "Cloud Deployment",
+      "Cloud Engineering",
+      "Cloud Storage",
+      "Compute Engine",
+      "DevOps",
+      "GOOGLE KUBERNETES",
+      "Google Cloud",
+      "Google Cloud Console",
+      "IP Networking",
+      "VPC Network",
+      "Vertex AI"
+    ]
+  },
+  "https://www.credly.com/badges/d8d75362-1ae3-48dc-8a9c-e924233d748d": {
+    "provider": "credly",
+    "name": "Google Cloud Computing Foundations Certificate",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-10-11",
+    "image": "https://images.credly.com/images/4dda8ae4-99ee-476c-bca3-6f0adbab42fe/image.png",
+    "skills": [
+      "APIs",
+      "AppDev",
+      "BigQuery",
+      "Cloud Computing",
+      "Cloud Foundations",
+      "Cloud Functions",
+      "Cloud Infrastructure",
+      "Cloud Storage",
+      "Compute Engine",
+      "Data & ML",
+      "DataProc",
+      "Google Cloud",
+      "Identity And Access Management (IAM)",
+      "Network Security"
+    ]
+  },
+  "https://www.credly.com/badges/9aae842b-1e54-405e-9284-36940668ab0d": {
+    "provider": "credly",
+    "name": "Build Infrastructure with Terraform on Google Cloud Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-11-10",
+    "image": "https://images.credly.com/images/b18154fb-9bd3-47e5-a6f1-554be512947d/image.png",
+    "skills": [
+      "Google Cloud Platform (GCP)",
+      "Infrastructure as Code (IaC)",
+      "Terraform"
+    ]
+  },
+  "https://www.credly.com/badges/c4001402-5b7e-424d-b9be-329059438a56": {
+    "provider": "credly",
+    "name": "Develop Your Google Cloud Network Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-11-09",
+    "image": "https://images.credly.com/images/b126c61c-4781-4f03-9b2b-062963003abf/image.png",
+    "skills": [
+      "Cloud Functions",
+      "Cloud Storage",
+      "IAM",
+      "Monitoring",
+      "Pub/sub"
+    ]
+  },
+  "https://www.credly.com/badges/7e06bbcb-4dd1-4644-b10d-363d93080097": {
+    "provider": "credly",
+    "name": "Build a Secure Google Cloud Network Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-10-11",
+    "image": "https://images.credly.com/images/e1131ae3-4a52-4af1-9801-b7853767cf79/image.png",
+    "skills": [
+      "Cloud Security",
+      "Networking",
+      "VPC Network"
+    ]
+  },
+  "https://www.credly.com/badges/869d55ba-9da7-4a6a-b80d-ddce1ea1784f": {
+    "provider": "credly",
+    "name": "Prepare Data for ML APIs on Google Cloud Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-10-11",
+    "image": "https://images.credly.com/images/68756311-9319-4eeb-a2b7-76defc8dd8a2/image.png",
+    "skills": [
+      "Cloud Natural Language API",
+      "Data Pipeline",
+      "Data Preparation",
+      "DataProc",
+      "Dataflow",
+      "Google Cloud Speech API",
+      "Machine Learning",
+      "Python",
+      "TensorFlow",
+      "Vertex AI",
+      "Video Intelligence API"
+    ]
+  },
+  "https://www.credly.com/badges/ac8df9c9-9295-4b74-9aac-dec42ee036b6": {
+    "provider": "credly",
+    "name": "Set Up an App Dev Environment on Google Cloud Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-10-11",
+    "image": "https://images.credly.com/images/42326d44-14ff-4eda-b9c5-7d8f12919253/image.png",
+    "skills": [
+      "Cloud Functions",
+      "Cloud Storage",
+      "IAM",
+      "Monitoring",
+      "Pub/sub"
+    ]
+  },
+  "https://www.credly.com/badges/02121868-8f21-4a44-a345-b792173b36e3": {
+    "provider": "credly",
+    "name": "Implement Load Balancing on Compute Engine Skill Badge",
+    "issuer": "Google Cloud",
+    "issuedOn": "2026-10-09",
+    "image": "https://images.credly.com/images/eea11cba-2a98-4bbe-bad2-447878dd34a2/image.png",
+    "skills": [
+      "Cloud Computing",
+      "Compute Engine",
+      "GKE",
+      "Kubernetes",
+      "Networking"
+    ]
+  },
+  "https://www.credly.com/badges/0f2f0f2c-5f15-4c74-8dcc-58954030c51d": {
+    "provider": "credly",
+    "name": "AWS Academy Graduate - Cloud Foundations - Training Badge",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issuedOn": "2026-06-20",
+    "image": "https://images.credly.com/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob",
+    "skills": [
+      "AWS Architecture",
+      "AWS Cloud",
+      "AWS Core Services",
+      "AWS Pricing",
+      "AWS Support"
+    ]
+  },
+  "https://openbadgefactory.com/obv3/credentials/2adee6a1c3ac065f5e131687eab7551a266c7b4b": {
+    "provider": "obf",
+    "name": "Machine Learning | Talento Tech",
+    "issuer": "Ministerio de Educación Ciudad Autónoma de Buenos Aires",
+    "issuedOn": "2026-08-07",
+    "image": "https://openbadgefactory.com/obv3/images/badge/9338ff248101e60e1bd7695cabc54861f15f3460c1b71042c1ca211a2fdd8a4c",
+    "skills": []
+  }
+}

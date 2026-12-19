@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import type { Certificate, Locale } from '@/content/types';
 import { formatPeriod } from '@/lib/format';
+import { isCredlyUrl } from './credly';
 import { EXTERNAL } from './ext';
 
 type Props = { cert: Certificate | null; onClose: () => void };
@@ -39,7 +40,7 @@ export function CertModal({ cert, onClose }: Props) {
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100%-2rem))] border border-asphalt-2 bg-carbon-2 p-0 text-bone backdrop:bg-carbon/85"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(64rem,calc(100%-2rem))] overscroll-contain border border-asphalt-2 bg-carbon-2 p-0 text-bone backdrop:bg-carbon/85"
     >
       {cert && (
         <div className="p-5 md:p-8">
@@ -92,7 +93,7 @@ export function CertModal({ cert, onClose }: Props) {
           )}
           {cert.verifyUrl && (
             <a href={cert.verifyUrl} {...EXTERNAL} className="mt-6 inline-block underline underline-offset-4 hover:text-red-text">
-              {t('verify')}
+              {isCredlyUrl(cert.verifyUrl) ? t('verify') : t('verifyCredential')}
             </a>
           )}
         </div>

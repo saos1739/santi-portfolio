@@ -19,13 +19,13 @@ type SiteEnv = { NEXT_PUBLIC_SITE_URL?: string; VERCEL_PROJECT_PRODUCTION_URL?: 
 
 /**
  * URL pública del sitio (metadata, sitemap, Open Graph). Orden: dominio propio configurado,
- * el dominio de producción que Vercel le asignó al proyecto, y por último el previsto.
+ * el dominio de producción que Vercel le asignó al proyecto, y por último el que tiene hoy.
  */
 export function resolveSiteUrl(env: SiteEnv): string {
   const url =
     env.NEXT_PUBLIC_SITE_URL ||
     (env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-    'https://santi-portfolio.vercel.app';
+    'https://santi-portfolio-virid.vercel.app';
   return url.replace(/\/$/, '');
 }
 

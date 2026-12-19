@@ -20,9 +20,17 @@ const cardOf = (title: string) => screen.getByRole('heading', { level: 3, name: 
 describe('CertGrid', () => {
   it('Machine Learning se verifica en Open Badge Factory, con un texto que no dice Credly', () => {
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
-    const link = within(cardOf('Machine Learning')).getByRole('link', { name: /Verificar credencial/ });
-    expect(link).toHaveAttribute('href', 'https://openbadgefactory.com/obv3/credentials/2adee6a1c3ac065f5e131687eab7551a266c7b4b');
-    expect(within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: /Verificar en Credly/ })).toBeInTheDocument();
+    const button = within(cardOf('Machine Learning')).getByRole('button', { name: /Verificar credencial/ });
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(within(cardOf('Google Cloud Computing Foundations')).getByRole('button', { name: /Verificar en Credly/ })).toBeInTheDocument();
+  });
+
+  it('los links de verificación llevan el título del certificado después del texto visible', () => {
+    renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
+    expect(within(cardOf('Machine Learning')).getByRole('button', { name: 'Verificar credencial: Machine Learning' })).toBeInTheDocument();
+    expect(
+      within(cardOf('Google Cloud Computing Foundations')).getByRole('button', { name: 'Verificar en Credly: Google Cloud Computing Foundations' }),
+    ).toBeInTheDocument();
   });
 
   it('empieza con "Todas" presionado y muestra solo los 6 más recientes', () => {
@@ -72,7 +80,7 @@ describe('CertGrid', () => {
     const list = screen.getByRole('list', { name: /certificados|certificates/i });
     expect(within(list).queryAllByRole('img')).toHaveLength(0);
     expect(within(cardOf('Business Intelligence')).getByRole('button', { name: /Ver certificado: Business Intelligence/ })).toHaveTextContent('Ver certificado');
-    const credly = within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: /Verificar en Credly/ });
+    const credly = within(cardOf('Google Cloud Computing Foundations')).getByRole('button', { name: /Verificar en Credly/ });
     expect(credly.closest('[data-cert-action]')).not.toBeNull();
   });
 
@@ -92,22 +100,41 @@ describe('CertGrid', () => {
     expect(card.getByText('80 h')).toBeInTheDocument();
   });
 
-  it('las insignias de Google Cloud se ven en la card, cada una con su link de Credly', () => {
+  it('las insignias de Google Cloud se ven en la card, cada una abre su credencial en la página', () => {
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
-    const links = within(cardOf('Google Cloud: 6 insignias de habilidad')).getAllByRole('link');
-    expect(links).toHaveLength(6);
-    for (const link of links) {
-      expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/www\.credly\.com\/badges\//));
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    }
+    const card = within(cardOf('Google Cloud: 6 insignias de habilidad'));
+    expect(card.queryAllByRole('link')).toHaveLength(0);
+    const buttons = card.getAllByRole('button', { name: /Terraform|Network|ML APIs|App Dev|Load Balancing/ });
+    expect(buttons).toHaveLength(6);
+    for (const button of buttons) expect(button).toHaveAttribute('aria-haspopup', 'dialog');
   });
 
-  it('un certificado con link de verificación lo muestra', () => {
+  it('Verificar abre una ventana en la página con los datos de la credencial y el link oficial', async () => {
+    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+      this.open = false;
+    };
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
-    expect(within(cardOf('Google Cloud Engineering Certificate')).getByRole('link', { name: /Verificar en Credly/ })).toHaveAttribute(
-      'href',
-      expect.stringContaining('credly.com/badges/52c471b1'),
-    );
+    await userEvent.click(within(cardOf('Google Cloud Engineering Certificate')).getByRole('button', { name: /Verificar en Credly/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Google Cloud Engineering Certificate', hidden: true });
+    const inside = within(dialog);
+    expect(inside.getByRole('heading', { name: 'Google Cloud Engineering Certificate' })).toBeInTheDocument();
+    expect(inside.getByText('Google Cloud', { selector: 'dd' })).toBeInTheDocument();
+    expect(inside.getByText('nov. 2026')).toBeInTheDocument();
+    expect(inside.getByRole('link', { name: /Ver en Credly/ })).toHaveAttribute('href', expect.stringContaining('credly.com/badges/52c471b1'));
+  });
+
+  it('la credencial de Open Badge Factory también se abre en la página', async () => {
+    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+      this.open = true;
+    };
+    renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
+    await userEvent.click(within(cardOf('Machine Learning')).getByRole('button', { name: /Verificar credencial/ }));
+    const inside = within(screen.getByRole('dialog', { name: 'Machine Learning | Talento Tech', hidden: true }));
+    expect(inside.getByRole('heading', { name: 'Machine Learning | Talento Tech' })).toBeInTheDocument();
+    expect(inside.getByRole('link', { name: /Ver en Open Badge Factory/ })).toHaveAttribute('href', expect.stringContaining('openbadgefactory.com'));
   });
 
   it('en inglés usa titleEn si existe y si no el título original', async () => {

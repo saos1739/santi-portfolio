@@ -50,12 +50,12 @@ export function Parrilla() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.links.repo && (
-                  <a href={project.links.repo} {...EXTERNAL} className="inline-flex min-h-11 items-center border border-asphalt-2 px-4 hover:border-bone">
+                  <a href={project.links.repo} aria-label={`${t('repo')}: ${t(`items.${project.id}.title`)}`} {...EXTERNAL} className="inline-flex min-h-11 items-center border border-asphalt-2 px-4 hover:border-bone">
                     {t('repo')}
                   </a>
                 )}
                 {project.links.demo && (
-                  <a href={project.links.demo} {...EXTERNAL} className="inline-flex min-h-11 items-center border border-asphalt-2 px-4 hover:border-bone">
+                  <a href={project.links.demo} aria-label={`${t('demo')}: ${t(`items.${project.id}.title`)}`} {...EXTERNAL} className="inline-flex min-h-11 items-center border border-asphalt-2 px-4 hover:border-bone">
                     {t('demo')}
                   </a>
                 )}

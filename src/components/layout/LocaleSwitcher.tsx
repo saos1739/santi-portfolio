@@ -18,10 +18,22 @@ function sectionInView(): string {
   return current;
 }
 
+/** El elemento del # actual, o null si el # no es válido. */
+function anchoredElement(hash: string): HTMLElement | null {
+  if (!hash) return null;
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
 function targetHash(): string {
   const { hash } = window.location;
-  const anchored = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-  if (anchored && Math.abs(anchored.getBoundingClientRect().top) < window.innerHeight) return hash;
+  const anchored = anchoredElement(hash);
+  // el # sigue valiendo solo si su elemento todavía se ve bajo la barra
+  const rect = anchored?.getBoundingClientRect();
+  if (rect && rect.bottom > 120 && rect.top < window.innerHeight) return hash;
   const section = sectionInView();
   return section && section !== 'inicio' ? `#${section}` : '';
 }
