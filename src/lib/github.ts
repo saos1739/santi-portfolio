@@ -1,5 +1,5 @@
 import snapshotData from '@/content/github-snapshot.json';
-import { brandSafeOrNull } from './brand-guard';
+import { brandSafeOrNull, isBrandSafe } from './brand-guard';
 
 export const GITHUB_USER = 'saos1739';
 const API = 'https://api.github.com';
@@ -30,7 +30,11 @@ export interface GithubTelemetry {
 /** Repos que no se muestran en el panel (ni en repos, ni en lenguajes, ni como último commit). */
 export const HIDDEN_REPOS: string[] = ['radar'];
 
-const isHidden = (name: string) => HIDDEN_REPOS.includes((name.split('/').pop() ?? name).toLowerCase());
+/** Repos que no se publican: los de HIDDEN_REPOS y los que tienen en el nombre algo que rompe la regla de marca. */
+const isHidden = (name: string) => {
+  const repo = name.split('/').pop() ?? name;
+  return HIDDEN_REPOS.includes(repo.toLowerCase()) || !isBrandSafe(repo.replace(/[-_]/g, ' '));
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 const str = (value: unknown) => (typeof value === 'string' ? value : null);
@@ -87,7 +91,6 @@ type Options = {
   now?: () => Date;
 };
 
-/** Datos de GitHub para la sección GitHub. Nunca lanza: ante cualquier falla devuelve el snapshot. */
 /** Pasa los textos que vienen de GitHub por la regla de marca del sitio. */
 function brandSafe(data: GithubTelemetry): GithubTelemetry {
   return {
@@ -108,6 +111,7 @@ export function hideFromSnapshot(data: GithubTelemetry): GithubTelemetry {
 
 const TIMEOUT_MS = 5000;
 
+/** Datos de GitHub para la sección GitHub. Nunca lanza: ante cualquier falla devuelve el snapshot. */
 export async function getGithubTelemetry({
   fetchImpl = fetch,
   token = process.env.GITHUB_TOKEN,

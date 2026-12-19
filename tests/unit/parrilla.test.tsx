@@ -20,6 +20,16 @@ describe('Parrilla', () => {
     for (const n of [2, 3, 4, 5]) expect(grid.querySelector(`#p${n}`)).not.toBeNull();
   });
 
+  it('los links de las filas compactas incluyen el título del proyecto', () => {
+    const { container } = renderWithIntl(<Parrilla />);
+    for (const n of [6, 7]) {
+      const title = container.querySelector(`#p${n}-title`)!.textContent!;
+      const links = [...container.querySelectorAll(`#p${n} a`)];
+      expect(links.length).toBeGreaterThan(0);
+      for (const a of links) expect(a.getAttribute('aria-label')).toMatch(new RegExp(`^(Repositorio|Demo en vivo): ${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+    }
+  });
+
   it('mantiene los anclas p1..p7 en orden', () => {
     const { container } = renderWithIntl(<Parrilla />);
     const ids = [...container.querySelectorAll('article')].map((a) => a.id);

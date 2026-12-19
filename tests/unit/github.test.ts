@@ -57,6 +57,13 @@ describe('repos ocultos', () => {
     expect(HIDDEN_REPOS).toContain('radar');
   });
 
+  it('tampoco publica repos cuyo nombre rompe la regla de marca', () => {
+    const raw = [repo('datos-formula1', '2026-12-12T00:00:00Z'), repo('x', '2026-01-01T00:00:00Z')];
+    expect(normalizeRepos(raw).map((r) => r.name)).toEqual(['x']);
+    const events = [{ type: 'PushEvent', repo: { name: 'saos1739/datos-formula1' }, created_at: '2026-12-13T00:00:00Z', payload: { head: 'h1' } }];
+    expect(extractLastPush(events)).toBeNull();
+  });
+
   it('normalizeRepos no devuelve los repos ocultos', () => {
     const raw = [repo('radar', '2026-12-12T00:00:00Z'), repo('x', '2026-01-01T00:00:00Z')];
     expect(normalizeRepos(raw).map((r) => r.name)).toEqual(['x']);

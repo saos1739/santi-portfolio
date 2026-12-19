@@ -78,7 +78,7 @@ export function Temporadas() {
               {summarized(season) > 0 && (
                 <li data-highlight="false" className="grid gap-x-6 gap-y-1 py-2 md:grid-cols-[11rem_minmax(0,1fr)]">
                   <span aria-hidden="true" className="whitespace-nowrap font-mono text-sm text-grey" />
-                  <a href="#certificados" className="w-fit text-grey underline underline-offset-4 hover:text-red">
+                  <a href="#certificados" className="w-fit text-grey underline underline-offset-4 hover:text-red-text">
                     {t('certsSummary', { count: summarized(season) })}
                   </a>
                 </li>

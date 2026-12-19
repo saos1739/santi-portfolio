@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import type { Certificate, Locale } from '@/content/types';
 import { formatPeriod } from '@/lib/format';
+import { isCredlyUrl } from './credly';
 import { EXTERNAL } from './ext';
 
 type Props = { cert: Certificate | null; onClose: () => void };
@@ -92,7 +93,7 @@ export function CertModal({ cert, onClose }: Props) {
           )}
           {cert.verifyUrl && (
             <a href={cert.verifyUrl} {...EXTERNAL} className="mt-6 inline-block underline underline-offset-4 hover:text-red-text">
-              {t('verify')}
+              {isCredlyUrl(cert.verifyUrl) ? t('verify') : t('verifyCredential')}
             </a>
           )}
         </div>

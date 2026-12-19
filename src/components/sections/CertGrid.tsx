@@ -6,6 +6,7 @@ import type { CertArea, Certificate, Locale } from '@/content/types';
 import { availableAreas, filterCertificates } from '@/lib/cert-filter';
 import { formatPeriod } from '@/lib/format';
 import { CertModal, certTitle } from './CertModal';
+import { isCredlyUrl } from './credly';
 import { EXTERNAL } from './ext';
 
 /** Acción de fila: botón de texto con borde, 44 px de alto (táctil). */
@@ -27,6 +28,8 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
   const collapsible = area === 'all' && filtered.length > INITIAL;
   const visible = collapsible && !expanded ? filtered.slice(0, INITIAL) : filtered;
   const options: (CertArea | 'all')[] = ['all', ...availableAreas(certificates)];
+
+  const verifyLabel = (url: string) => (isCredlyUrl(url) ? t('verify') : t('verifyCredential'));
 
   const close = () => {
     setOpen(null);
@@ -101,8 +104,8 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                     </button>
                   )}
                   {cert.verifyUrl && (
-                    <a href={cert.verifyUrl} {...EXTERNAL} className={ACTION}>
-                      {new URL(cert.verifyUrl).hostname.endsWith('credly.com') ? t('verify') : t('verifyCredential')}
+                    <a href={cert.verifyUrl} aria-label={`${verifyLabel(cert.verifyUrl)}: ${title}`} {...EXTERNAL} className={ACTION}>
+                      {verifyLabel(cert.verifyUrl)}
                     </a>
                   )}
                 </div>

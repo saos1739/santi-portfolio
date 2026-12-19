@@ -25,6 +25,14 @@ describe('CertGrid', () => {
     expect(within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: /Verificar en Credly/ })).toBeInTheDocument();
   });
 
+  it('los links de verificación llevan el título del certificado después del texto visible', () => {
+    renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
+    expect(within(cardOf('Machine Learning')).getByRole('link', { name: 'Verificar credencial: Machine Learning' })).toBeInTheDocument();
+    expect(
+      within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: 'Verificar en Credly: Google Cloud Computing Foundations' }),
+    ).toBeInTheDocument();
+  });
+
   it('empieza con "Todas" presionado y muestra solo los 6 más recientes', () => {
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
     expect(screen.getByRole('button', { name: 'Todas' })).toHaveAttribute('aria-pressed', 'true');

@@ -11,6 +11,6 @@ describe('resolveSiteUrl', () => {
   });
 
   it('sin nada, cae en el dominio previsto', () => {
-    expect(resolveSiteUrl({})).toBe('https://santi-portfolio.vercel.app');
+    expect(resolveSiteUrl({})).toBe('https://santi-portfolio-virid.vercel.app');
   });
 });

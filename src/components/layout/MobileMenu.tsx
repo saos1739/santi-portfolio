@@ -14,6 +14,7 @@ const MENU_ID = 'menu-movil';
 export function MobileMenu({ label, links, cv }: Props) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -22,14 +23,27 @@ export function MobileMenu({ label, links, cv }: Props) {
       setOpen(false);
       buttonRef.current?.focus();
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [open]);
 
   const close = () => setOpen(false);
 
+  // el foco salió de todo el menú (botón + panel): se cierra sin mover el foco
+  const onBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && !event.currentTarget.contains(next)) setOpen(false);
+  };
+
   return (
-    <div className="lg:hidden">
+    <div ref={containerRef} onBlur={onBlur} className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"

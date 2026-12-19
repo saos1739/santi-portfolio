@@ -26,6 +26,12 @@ describe('ProjectCard', () => {
     expect(repo).toHaveAttribute('rel', expect.stringContaining('noreferrer'));
   });
 
+  it('los links dicen a qué proyecto pertenecen, empezando por el texto visible', () => {
+    renderWithIntl(<ProjectCard project={byId('tc-la-plata')} />);
+    expect(screen.getByRole('link', { name: /^Repositorio: \S/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Abrir en Colab: \S/ })).toBeInTheDocument();
+  });
+
   it('sin repositorio público lo dice en vez de mostrar un link roto', () => {
     renderWithIntl(<ProjectCard project={byId('innova')} />);
     expect(screen.queryByRole('link', { name: /Repositorio/ })).toBeNull();
