@@ -18,6 +18,13 @@ const expand = () => userEvent.click(screen.getByRole('button', { name: /Ver tod
 const cardOf = (title: string) => screen.getByRole('heading', { level: 3, name: title }).closest('li')!;
 
 describe('CertGrid', () => {
+  it('Machine Learning se verifica en Open Badge Factory, con un texto que no dice Credly', () => {
+    renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
+    const link = within(cardOf('Machine Learning')).getByRole('link', { name: /Verificar credencial/ });
+    expect(link).toHaveAttribute('href', 'https://openbadgefactory.com/obv3/credentials/2adee6a1c3ac065f5e131687eab7551a266c7b4b');
+    expect(within(cardOf('Google Cloud Computing Foundations')).getByRole('link', { name: /Verificar en Credly/ })).toBeInTheDocument();
+  });
+
   it('empieza con "Todas" presionado y muestra solo los 6 más recientes', () => {
     renderWithIntl(<CertGrid certificates={CERTIFICATES} />);
     expect(screen.getByRole('button', { name: 'Todas' })).toHaveAttribute('aria-pressed', 'true');

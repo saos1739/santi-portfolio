@@ -112,6 +112,7 @@
     "listLabel": "Certificates",
     "view": "View certificate",
     "verify": "Verify on Credly",
+    "verifyCredential": "Verify credential",
     "badges": "Badges, each one verifiable on Credly",
     "hours": "{hours} h",
     "close": "Close",

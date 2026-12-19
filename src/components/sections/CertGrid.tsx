@@ -102,7 +102,7 @@ export function CertGrid({ certificates }: { certificates: Certificate[] }) {
                   )}
                   {cert.verifyUrl && (
                     <a href={cert.verifyUrl} {...EXTERNAL} className={ACTION}>
-                      {t('verify')}
+                      {new URL(cert.verifyUrl).hostname.endsWith('credly.com') ? t('verify') : t('verifyCredential')}
                     </a>
                   )}
                 </div>
