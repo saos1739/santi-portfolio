@@ -24,7 +24,6 @@ export interface GithubTelemetry {
   fetchedAt: string;
   source: 'live' | 'snapshot';
   repos: RepoSummary[];
-  languages: { name: string; percent: number }[];
   lastCommit: { repo: string; message: string | null; date: string; url: string } | null;
 }
 
@@ -55,34 +54,6 @@ function parseRepos(raw: unknown): RepoSummary[] {
 /** Los 6 repos propios con push más reciente. */
 export function normalizeRepos(raw: unknown): RepoSummary[] {
   return parseRepos(raw).slice(0, 6);
-}
-
-/** Porcentaje de bytes por lenguaje: top 5 + 'other', enteros que suman 100 (resto mayor). */
-export function aggregateLanguages(perRepo: Record<string, Record<string, number>>): { name: string; percent: number }[] {
-  const totals = new Map<string, number>();
-  for (const languages of Object.values(perRepo)) {
-    if (!isRecord(languages)) continue;
-    for (const [name, bytes] of Object.entries(languages)) {
-      if (typeof bytes === 'number' && bytes > 0) totals.set(name, (totals.get(name) ?? 0) + bytes);
-    }
-  }
-  const sorted = [...totals.entries()].sort((a, b) => b[1] - a[1]);
-  const total = sorted.reduce((sum, [, bytes]) => sum + bytes, 0);
-  if (total === 0) return [];
-
-  const top = sorted.slice(0, 5);
-  const rest = sorted.slice(5).reduce((sum, [, bytes]) => sum + bytes, 0);
-  const groups = rest > 0 ? [...top, ['other', rest] as [string, number]] : top;
-
-  const exact = groups.map(([name, bytes]) => ({ name, value: (bytes / total) * 100 }));
-  const floored = exact.map((g) => ({ name: g.name, percent: Math.floor(g.value), remainder: g.value % 1 }));
-  let missing = 100 - floored.reduce((sum, g) => sum + g.percent, 0);
-  for (const g of [...floored].sort((a, b) => b.remainder - a.remainder)) {
-    if (missing <= 0) break;
-    g.percent += 1;
-    missing -= 1;
-  }
-  return floored.map(({ name, percent }) => ({ name, percent }));
 }
 
 const firstLine = (message: unknown) => (typeof message === 'string' ? message.split('\n')[0].trim().slice(0, 140) : null);
@@ -164,13 +135,7 @@ export async function getGithubTelemetry({
     const all = parseRepos(await get(`/users/${GITHUB_USER}/repos?per_page=100&sort=pushed&type=owner`));
     if (all.length === 0) throw new Error('GitHub devolvió una lista de repos vacía o inesperada');
 
-    const recent = all.slice(0, 10);
-    const [languageLists, events] = await Promise.all([
-      Promise.all(recent.map((r) => get(`/repos/${GITHUB_USER}/${r.name}/languages`).catch(() => ({})))),
-      get(`/users/${GITHUB_USER}/events/public?per_page=30`).catch(() => []),
-    ]);
-
-    const perRepo = Object.fromEntries(recent.map((r, i) => [r.name, languageLists[i] as Record<string, number>]));
+    const events = await get(`/users/${GITHUB_USER}/events/public?per_page=30`).catch(() => []);
     const push = extractLastPush(events);
     let lastCommit: GithubTelemetry['lastCommit'] = null;
     if (push) {
@@ -186,7 +151,6 @@ export async function getGithubTelemetry({
       fetchedAt: now().toISOString(),
       source: 'live',
       repos: all.slice(0, 6),
-      languages: aggregateLanguages(perRepo),
       lastCommit,
     });
   } catch {

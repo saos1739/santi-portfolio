@@ -35,42 +35,20 @@ export async function GithubLive({ locale }: { locale: Locale }) {
             </ol>
           )}
         </div>
-        <div className="grid gap-px bg-asphalt">
-          <div className="bg-carbon-2 p-5 md:p-7">
-            <h3 className="font-mono text-sm font-normal text-grey">{t('languages')}</h3>
-            {data.languages.length === 0 ? (
-              <p className="mt-4">{t('empty')}</p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {data.languages.map((language) => (
-                  <li key={language.name}>
-                    <div className="flex justify-between font-mono text-sm">
-                      <span>{language.name === 'other' ? t('other') : language.name}</span>
-                      <span className="text-grey">{language.percent}%</span>
-                    </div>
-                    <div aria-hidden="true" className="mt-1.5 h-1.5 bg-asphalt">
-                      <div className="h-full bg-red" style={{ width: `${Math.max(language.percent, 1)}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div className="bg-carbon-2 p-5 md:p-7">
-            <h3 className="font-mono text-sm font-normal text-grey">{t('lastCommit')}</h3>
-            {data.lastCommit ? (
-              <div className="mt-3">
-                <a href={data.lastCommit.url} {...EXTERNAL} className="font-mono text-[0.95rem] underline decoration-asphalt-2 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-red">
-                  {data.lastCommit.message ?? t('pushOnly')}
-                </a>
-                <p className="mt-2 font-mono text-xs text-grey [overflow-wrap:anywhere]">
-                  {data.lastCommit.repo} / {ago(data.lastCommit.date)}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-3">{t('noCommit')}</p>
-            )}
-          </div>
+        <div className="bg-carbon-2 p-5 md:p-7">
+          <h3 className="font-mono text-sm font-normal text-grey">{t('lastCommit')}</h3>
+          {data.lastCommit ? (
+            <div className="mt-3">
+              <a href={data.lastCommit.url} {...EXTERNAL} className="font-mono text-[0.95rem] underline decoration-asphalt-2 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-red">
+                {data.lastCommit.message ?? t('pushOnly')}
+              </a>
+              <p className="mt-2 font-mono text-xs text-grey [overflow-wrap:anywhere]">
+                {data.lastCommit.repo} / {ago(data.lastCommit.date)}
+              </p>
+            </div>
+          ) : (
+            <p className="mt-3">{t('noCommit')}</p>
+          )}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-sm text-grey">

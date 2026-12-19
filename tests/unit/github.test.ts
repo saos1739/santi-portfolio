@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   HIDDEN_REPOS,
-  aggregateLanguages,
   extractLastPush,
   getGithubTelemetry,
   hideFromSnapshot,
@@ -23,7 +22,6 @@ const SNAPSHOT: GithubTelemetry = {
   fetchedAt: '2026-12-01T00:00:00Z',
   source: 'snapshot',
   repos: [{ name: 'rodando', description: null, language: 'Python', pushedAt: '2026-11-30T00:00:00Z', url: 'https://github.com/saos1739/rodando' }],
-  languages: [{ name: 'Python', percent: 100 }],
   lastCommit: null,
 };
 
@@ -62,29 +60,6 @@ describe('repos ocultos', () => {
   it('normalizeRepos no devuelve los repos ocultos', () => {
     const raw = [repo('radar', '2026-12-12T00:00:00Z'), repo('x', '2026-01-01T00:00:00Z')];
     expect(normalizeRepos(raw).map((r) => r.name)).toEqual(['x']);
-  });
-});
-
-describe('aggregateLanguages', () => {
-  it('suma bytes de todos los repos y da enteros que suman 100', () => {
-    const result = aggregateLanguages({
-      a: { Python: 500, HTML: 100 },
-      b: { TypeScript: 300, Python: 100 },
-    });
-    expect(result.map((l) => l.name)).toEqual(['Python', 'TypeScript', 'HTML']);
-    expect(result.reduce((sum, l) => sum + l.percent, 0)).toBe(100);
-    expect(result.every((l) => Number.isInteger(l.percent))).toBe(true);
-  });
-
-  it('agrupa desde el sexto lenguaje en "other"', () => {
-    const result = aggregateLanguages({ a: { A: 60, B: 50, C: 40, D: 30, E: 20, F: 10, G: 5 } });
-    expect(result.map((l) => l.name)).toEqual(['A', 'B', 'C', 'D', 'E', 'other']);
-    expect(result.reduce((sum, l) => sum + l.percent, 0)).toBe(100);
-  });
-
-  it('sin datos devuelve []', () => {
-    expect(aggregateLanguages({})).toEqual([]);
-    expect(aggregateLanguages({ a: {} })).toEqual([]);
   });
 });
 
@@ -140,8 +115,7 @@ describe('hideFromSnapshot', () => {
       { name: 'radar', description: null, language: 'Python', pushedAt: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar' },
       { name: 'tc', description: null, language: null, pushedAt: '2026-12-10T00:00:00Z', url: 'https://github.com/saos1739/tc' },
     ],
-    languages: [{ name: 'Python', percent: 100 }],
-    lastCommit: { repo: 'saos1739/radar', message: 'x', date: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar/commit/a' },
+      lastCommit: { repo: 'saos1739/radar', message: 'x', date: '2026-12-12T00:00:00Z', url: 'https://github.com/saos1739/radar/commit/a' },
   };
 
   it('saca los repos ocultos y anula un lastCommit de repo oculto', () => {
@@ -159,8 +133,6 @@ describe('hideFromSnapshot', () => {
 function fakeGithub(overrides: Record<string, () => Response> = {}) {
   const routes: Record<string, () => Response> = {
     '/users/saos1739/repos': () => Response.json([repo('rodando', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { language: 'Jupyter Notebook' })]),
-    '/repos/saos1739/rodando/languages': () => Response.json({ Python: 900, HTML: 100 }),
-    '/repos/saos1739/tc/languages': () => Response.json({ 'Jupyter Notebook': 1000 }),
     '/users/saos1739/events/public': () =>
       Response.json([{ type: 'PushEvent', repo: { name: 'saos1739/rodando' }, created_at: '2026-12-12T14:00:00Z', payload: { head: 'abc' } }]),
     '/repos/saos1739/rodando/commits/abc': () => Response.json({ sha: 'abc', commit: { message: 'fix: puntajes\n\ndetalle' } }),
@@ -177,15 +149,14 @@ describe('getGithubTelemetry', () => {
   const now = () => new Date('2026-12-15T12:00:00Z');
 
   it('con la API respondiendo devuelve datos en vivo', async () => {
-    const result = await getGithubTelemetry({ fetchImpl: fakeGithub(), snapshot: SNAPSHOT, now });
+    const fetchImpl = fakeGithub();
+    const result = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, now });
+    expect(fetchImpl.mock.calls.some(([url]) => String(url).includes('/languages'))).toBe(false);
     expect(result.source).toBe('live');
     expect(result.fetchedAt).toBe('2026-12-15T12:00:00.000Z');
     expect(result.repos.map((r) => r.name)).toEqual(['rodando', 'tc']);
-    expect(result.languages).toEqual([
-      { name: 'Jupyter Notebook', percent: 50 },
-      { name: 'Python', percent: 45 },
-      { name: 'HTML', percent: 5 },
-    ]);
+    // sin porcentaje de lenguajes: no se pide ni se devuelve
+    expect(result).not.toHaveProperty('languages');
     expect(result.lastCommit).toEqual({
       repo: 'saos1739/rodando',
       message: 'fix: puntajes',
@@ -194,11 +165,10 @@ describe('getGithubTelemetry', () => {
     });
   });
 
-  it('excluye los repos ocultos de repos, lenguajes y último commit (en vivo)', async () => {
+  it('excluye los repos ocultos de repos y último commit (en vivo)', async () => {
     const fetchImpl = fakeGithub({
       '/users/saos1739/repos': () =>
         Response.json([repo('radar', '2026-12-13T00:00:00Z'), repo('rodando', '2026-12-12T00:00:00Z'), repo('tc', '2026-12-10T00:00:00Z', { language: 'Jupyter Notebook' })]),
-      '/repos/saos1739/radar/languages': () => Response.json({ Ruby: 100000 }),
       '/users/saos1739/events/public': () =>
         Response.json([
           { type: 'PushEvent', repo: { name: 'saos1739/radar' }, created_at: '2026-12-13T14:00:00Z', payload: { head: 'zzz' } },
@@ -207,7 +177,6 @@ describe('getGithubTelemetry', () => {
     });
     const result = await getGithubTelemetry({ fetchImpl, snapshot: SNAPSHOT, now });
     expect(result.repos.map((r) => r.name)).toEqual(['rodando', 'tc']);
-    expect(result.languages.map((l) => l.name)).not.toContain('Ruby');
     expect(result.lastCommit?.repo).toBe('saos1739/rodando');
     expect(fetchImpl.mock.calls.some(([url]) => String(url).includes('/repos/saos1739/radar'))).toBe(false);
   });

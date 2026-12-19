@@ -9,4 +9,4 @@ if (data.source !== 'live') {
   process.exit(1);
 }
 writeFileSync('src/content/github-snapshot.json', JSON.stringify({ ...data, source: 'snapshot' }, null, 2) + '\n');
-console.log(`Snapshot guardado: ${data.repos.length} repos, ${data.languages.length} lenguajes, último commit: ${data.lastCommit?.repo ?? 'ninguno'}`);
+console.log(`Snapshot guardado: ${data.repos.length} repos, último commit: ${data.lastCommit?.repo ?? 'ninguno'}`);
