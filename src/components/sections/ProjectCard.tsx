@@ -17,7 +17,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   const { repo, demo, demoKind } = project.links;
 
   return (
-    <article id={anchor} aria-labelledby={`${anchor}-title`} className="relative scroll-mt-24 pt-7">
+    <article id={anchor} aria-labelledby={`${anchor}-title`} className={`relative scroll-mt-24 pt-7 ${featured ? '' : 'flex h-full flex-col'}`}>
       {/* caja de grilla pintada en el asfalto */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-5 border-x-2 border-t-2 border-bone/60" />
       <div className="flex items-start gap-5 px-1 sm:px-5">
@@ -33,7 +33,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           </p>
         </div>
       </div>
-      <div className={`mt-5 px-1 sm:px-5 ${featured ? 'space-y-5 md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-5 md:space-y-0' : 'space-y-5'}`}>
+      <div className={`mt-5 px-1 sm:px-5 ${featured ? 'space-y-5 md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14 md:gap-y-5 md:space-y-0' : 'flex flex-1 flex-col space-y-5'}`}>
         <p className={`text-grey ${featured ? 'md:col-start-1' : ''}`}>{item('context')}</p>
         <dl className={`space-y-4 ${featured ? 'md:col-start-2 md:row-span-2 md:row-start-1' : ''}`}>
           {(['problem', 'did', 'result'] as const).map((field) => (
@@ -55,7 +55,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             </dd>
           </div>
         </dl>
-        <div className={`flex flex-wrap items-center gap-2 ${featured ? 'md:col-start-1 md:self-start' : ''}`}>
+        <div className={`flex flex-wrap items-center gap-2 ${featured ? 'md:col-start-1 md:self-start' : 'mt-auto'}`}>
           {repo ? (
             <a href={repo} {...EXTERNAL} className={linkClass}>
               {t('repo')}

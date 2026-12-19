@@ -27,11 +27,11 @@ export default async function HomePage({ params }: Props) {
         <Section id="sobre-mi" title={t('about.title')}>
           <Ficha />
         </Section>
-        <Section id="stack" title={t('stack.title')}>
-          <Telemetria />
-        </Section>
         <Section id="proyectos" title={t('projects.title')}>
           <Parrilla />
+        </Section>
+        <Section id="stack" title={t('stack.title')}>
+          <Telemetria />
         </Section>
         <Section id="github" title={t('github.title')}>
           <GithubLive locale={locale} />

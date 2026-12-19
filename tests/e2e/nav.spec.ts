@@ -42,6 +42,13 @@ test.describe('navegación', () => {
     }
   });
 
+  test('las secciones aparecen en el mismo orden que la barra superior', async ({ page }) => {
+    await page.goto('/es');
+    const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((el) => el.id));
+    const navOrder = ['sobre-mi', 'proyectos', 'stack', 'formacion', 'contacto'];
+    expect(ids.filter((id) => navOrder.includes(id))).toEqual(navOrder);
+  });
+
   test('en mobile el menú abre con teclado y Esc lo cierra devolviendo el foco', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'solo mobile');
     await page.goto('/es');

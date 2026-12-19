@@ -37,3 +37,14 @@ test.describe('secciones', () => {
     await expect(page.locator('#formacion [data-highlight="true"]')).toContainText('Técnico Superior en Desarrollo de Software');
   });
 });
+
+test('en desktop los botones de las cards que comparten fila quedan alineados', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en mobile las cards van una debajo de otra');
+  await page.goto('/es');
+  const bottom = async (id: string) => {
+    const box = await page.locator(`#${id}`).getByRole('link', { name: 'Repositorio' }).boundingBox();
+    return Math.round(box!.y + box!.height);
+  };
+  expect(await bottom('p2')).toBe(await bottom('p3'));
+  expect(await bottom('p4')).toBe(await bottom('p5'));
+});
