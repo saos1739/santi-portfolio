@@ -120,6 +120,12 @@
     "issuer": "Emisor",
     "date": "Fecha",
     "duration": "Duración",
+    "credential": {
+      "issuedOn": "Emitida",
+      "skills": "Habilidades",
+      "source": "Datos públicos de la credencial, con el estándar Open Badges. La verificación oficial está en {provider}.",
+      "open": "Ver en {provider}"
+    },
     "imageAlt": "Certificado de {title}, emitido por {issuer}. El número de documento está tapado.",
     "viewLabel": "Ver certificado: {title}",
     "showAll": "Ver todos ({count})",

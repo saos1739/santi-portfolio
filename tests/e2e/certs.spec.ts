@@ -45,15 +45,12 @@ test('el botón Cerrar también cierra y devuelve el foco', async ({ page }) => 
   await expect(trigger).toBeFocused();
 });
 
-test('el filtro Cloud deja las insignias de Google Cloud con sus 6 links', async ({ page }) => {
+test('el filtro Cloud deja las insignias de Google Cloud, cada una con su credencial', async ({ page }) => {
   await page.getByRole('button', { name: 'Cloud', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Cloud', exact: true })).toHaveAttribute('aria-pressed', 'true');
   const card = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Google Cloud: 6 insignias de habilidad' }) });
-  const links = card.getByRole('link');
-  await expect(links).toHaveCount(6);
-  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
-    expect(href).toMatch(/^https:\/\/www\.credly\.com\/badges\//);
-  }
+  await expect(card.getByRole('button', { name: /Google Cloud|Compute Engine/ })).toHaveCount(6);
+  await expect(card.getByRole('link')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Business Intelligence' })).toHaveCount(0);
 });
 
@@ -63,4 +60,31 @@ test('las imágenes publicadas responden y son WebP', async ({ request }) => {
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('image/webp');
   }
+});
+
+test('Verificar abre la credencial en una ventana de la página, sin salir del sitio', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Verificar credencial: Machine Learning' });
+  await trigger.click();
+
+  const dialog = page.getByRole('dialog', { name: 'Machine Learning | Talento Tech' });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/es#certificados$/);
+  await expect(dialog.getByRole('button', { name: 'Cerrar' })).toBeFocused();
+  const badge = dialog.locator('img');
+  await expect.poll(() => badge.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  await expect(dialog.getByRole('link', { name: 'Ver en Open Badge Factory' })).toHaveAttribute('target', '_blank');
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test('cada insignia de Google Cloud abre su credencial con habilidades', async ({ page }) => {
+  await page.getByRole('button', { name: 'Build Infrastructure with Terraform on Google Cloud' }).click();
+  const dialog = page.getByRole('dialog', { name: /Terraform/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Habilidades' })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Ver en Credly' })).toHaveAttribute('href', /credly\.com\/badges\//);
+  await dialog.getByRole('button', { name: 'Cerrar' }).click();
+  await expect(dialog).toBeHidden();
 });

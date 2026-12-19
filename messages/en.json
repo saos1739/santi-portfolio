@@ -120,6 +120,12 @@
     "issuer": "Issuer",
     "date": "Date",
     "duration": "Duration",
+    "credential": {
+      "issuedOn": "Issued",
+      "skills": "Skills",
+      "source": "Public credential data, in the Open Badges standard. The official verification is on {provider}.",
+      "open": "View on {provider}"
+    },
     "imageAlt": "{title} certificate, issued by {issuer}. The ID number is covered.",
     "viewLabel": "View certificate: {title}",
     "showAll": "See all ({count})",

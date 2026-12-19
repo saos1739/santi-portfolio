@@ -13,6 +13,13 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  images: {
+    // imágenes de las insignias que muestra la ventana de cada credencial
+    remotePatterns: [
+      { protocol: 'https', hostname: 'images.credly.com', pathname: '/images/**' },
+      { protocol: 'https', hostname: 'openbadgefactory.com', pathname: '/obv3/images/**' },
+    ],
+  },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];
   },

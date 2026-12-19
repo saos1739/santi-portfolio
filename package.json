@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "snapshot:github": "tsx scripts/snapshot-github.mts",
+    "snapshot:credentials": "tsx scripts/snapshot-credentials.mts",
     "cv": "node scripts/build-cv.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },

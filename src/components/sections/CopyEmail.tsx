@@ -1,23 +1,24 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Props = { email: string; label: string; copied: string; failed: string };
 
 export function CopyEmail({ email, label, copied, failed }: Props) {
   const [status, setStatus] = useState<'idle' | 'ok' | 'fail'>('idle');
 
-  useEffect(() => {
-    if (status !== 'ok') return;
-    const id = window.setTimeout(() => setStatus('idle'), 3000);
-    return () => window.clearTimeout(id);
-  }, [status]);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setStatus('ok');
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setStatus('idle'), 3000);
     } catch {
+      window.clearTimeout(timer.current);
       setStatus('fail');
     }
   };
