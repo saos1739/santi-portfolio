@@ -51,7 +51,7 @@ export function StartLights({ skipLabel }: { skipLabel: string }) {
   }, [finish]);
 
   return (
-    <div className="flex h-12 items-center gap-4">
+    <div className="flex h-12 items-center gap-3 sm:gap-4">
       <div
         data-lights
         data-state={running ? 'running' : 'off'}
@@ -61,11 +61,11 @@ export function StartLights({ skipLabel }: { skipLabel: string }) {
         {LAMPS.map((n) => {
           const on = running && n <= lit;
           return (
-            <span key={n} data-on={on} className="flex flex-col gap-1 bg-carbon px-1.5 py-1">
+            <span key={n} data-on={on} className="flex flex-col gap-1 bg-carbon px-1 py-1 sm:px-1.5">
               {[0, 1].map((bulb) => (
                 <span
                   key={bulb}
-                  className={`block size-3.5 rounded-full transition-[background-color,box-shadow] duration-75 ${
+                  className={`block size-3 rounded-full sm:size-3.5 transition-[background-color,box-shadow] duration-75 ${
                     on ? 'bg-red shadow-[0_0_14px_2px_rgb(225_6_0/0.75)]' : 'bg-asphalt'
                   }`}
                 />
@@ -78,7 +78,7 @@ export function StartLights({ skipLabel }: { skipLabel: string }) {
         <button
           type="button"
           onClick={finish}
-          className="h-10 border border-asphalt-2 px-3 font-mono text-sm text-grey hover:border-bone hover:text-bone"
+          className="h-11 whitespace-nowrap border border-asphalt-2 px-2.5 font-mono text-xs text-grey hover:border-bone hover:text-bone sm:px-3 sm:text-sm"
         >
           {skipLabel}
         </button>

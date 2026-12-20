@@ -35,7 +35,7 @@
       "rodando": {
         "title": "Rodando X MZA",
         "context": "Team project at IFTS No. 29",
-        "problem": "An app with accessible routes for wheelchair users in Mendoza, Argentina, made of a mobile app, a moderation portal and an API.",
+        "problem": "An app with accessible routes for wheelchair users in Mendoza, Argentina, with a mobile app, a moderation portal and an API.",
         "did": "All the authentication across the three parts: the sign-up, login, logout and profile API (Express 5 and TypeScript, input validated with Zod, passwords hashed with scrypt and session tokens stored only as SHA-256 hashes); the welcome, sign-up, login and guest screens in React Native, with the session in expo-secure-store; and the portal's login and sign-up in Next.js with Server Actions and a session cookie.",
         "result": "22 unit and integration tests with Vitest and Supertest, and the module documented."
       },
@@ -120,6 +120,12 @@
     "issuer": "Issuer",
     "date": "Date",
     "duration": "Duration",
+    "credential": {
+      "issuedOn": "Issued",
+      "skills": "Skills",
+      "source": "Public credential data, in the Open Badges standard. The official verification is on {provider}.",
+      "open": "View on {provider}"
+    },
     "imageAlt": "{title} certificate, issued by {issuer}. The ID number is covered.",
     "viewLabel": "View certificate: {title}",
     "showAll": "See all ({count})",
@@ -196,7 +202,7 @@
     "elsewhere": "Also on",
     "cvEs": "CV in Spanish (PDF)",
     "cvEn": "CV in English (PDF)",
-    "finish": "Chequered flag #3"
+    "finish": "Checkered flag #3"
   },
   "footer": {
     "built": "Built with Next.js, TypeScript and Tailwind CSS.",

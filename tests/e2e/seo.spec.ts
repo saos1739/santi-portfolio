@@ -34,10 +34,22 @@ test.describe('SEO', () => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toMatch(/<loc>[^<]*\/es<\/loc>/);
     expect(sitemap).toMatch(/<loc>[^<]*\/en<\/loc>/);
+    expect(sitemap).toMatch(/hreflang="x-default"/);
+    // sin fecha de modificación inventada en cada build
+    expect(sitemap).not.toContain('<lastmod>');
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toMatch(/Sitemap: \S+\/sitemap\.xml/);
     expect(robots).not.toMatch(/car-preview/);
     const manifest = await (await request.get('/manifest.webmanifest')).json();
     expect(manifest.icons.some((icon: { sizes: string }) => icon.sizes === '512x512')).toBe(true);
   });
+});
+
+test('las páginas salen con los headers de seguridad básicos', async ({ request }) => {
+  const response = await request.get('/es');
+  const headers = response.headers();
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(headers['x-frame-options']).toBe('SAMEORIGIN');
+  expect(headers['permissions-policy']).toContain('camera=()');
 });

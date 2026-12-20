@@ -15,6 +15,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   const anchor = `p${project.position}`;
   const stack = project.stack.map((id) => TECHS.find((tech) => tech.id === id)).filter((tech) => tech !== undefined);
   const { repo, demo, demoKind } = project.links;
+  const demoLabel = demoKind === 'colab' ? t('colab') : t('demo');
 
   return (
     <article id={anchor} aria-labelledby={`${anchor}-title`} className={`relative scroll-mt-24 pt-7 ${featured ? '' : 'flex h-full flex-col'}`}>
@@ -57,15 +58,15 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         </dl>
         <div className={`flex flex-wrap items-center gap-2 ${featured ? 'md:col-start-1 md:self-start' : 'mt-auto'}`}>
           {repo ? (
-            <a href={repo} {...EXTERNAL} className={linkClass}>
+            <a href={repo} aria-label={`${t('repo')}: ${item('title')}`} {...EXTERNAL} className={linkClass}>
               {t('repo')}
             </a>
           ) : (
             <p className="font-mono text-sm text-grey">{t('noRepo')}</p>
           )}
           {demo && (
-            <a href={demo} {...EXTERNAL} className={linkClass}>
-              {demoKind === 'colab' ? t('colab') : t('demo')}
+            <a href={demo} aria-label={`${demoLabel}: ${item('title')}`} {...EXTERNAL} className={linkClass}>
+              {demoLabel}
             </a>
           )}
           {!demo && demoKind === 'local' && <p className="px-2 font-mono text-sm text-grey">{t('local')}</p>}
